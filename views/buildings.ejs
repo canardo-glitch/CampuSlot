@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<main class="container public-buildings-page">
+	<header class="user-page-heading"><div><p class="dashboard-kicker">CAMPUS</p><h1>Buildings &amp; Rooms</h1><p class="uph-sub">Browse the buildings and open one to see the rooms and laboratories on every floor.</p></div></header>
+	<div class="public-building-grid">
+		<% buildings.forEach(function(b){ %>
+			<article class="public-building-card">
+				<a class="public-building-photo-link" href="/building.php?id=<%= b.id %>" aria-label="View rooms in <%= b.name %>">
+					<% if(b.image){ %>
+						<img class="public-building-photo" src="<%= b.image %>" alt="<%= b.name %> building">
+					<% } else { %>
+						<div class="public-building-photo public-building-photo-empty" aria-hidden="true"><span><%= b.name %></span></div>
+					<% } %>
+				</a>
+				<div class="public-building-copy">
+					<h2><%= b.name %></h2>
+					<p class="public-building-room-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-5h6v5"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01"/></svg><%= b.room_count %> <%= Number(b.room_count)===1 ? 'room' : 'rooms' %></p>
+					<a class="button" href="/building.php?id=<%= b.id %>">View rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</article>
+		<% }) %>
+	</div>
+</main>
+<%- include('partials/user-footer') %>

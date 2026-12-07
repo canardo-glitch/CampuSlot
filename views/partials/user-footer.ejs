@@ -1,0 +1,28 @@
+</main>
+<footer class="u-footer">
+  <div class="u-footer-inner">
+    <div class="u-footer-brand">
+      <a class="sz-brand" href="<%= (typeof user !== 'undefined' && user) ? '/dashboard.php' : '/index.php' %>"><img src="/assets/images/logo-mark.svg" alt="" width="36" height="36"><span class="sz-wordmark">CampuSlot</span></a>
+      <p>Room &amp; laboratory reservations made simple: search, reserve, and get notified in one place.</p>
+    </div>
+    <nav class="u-footer-col" aria-label="Reserve">
+      <h4>Reserve</h4>
+      <a href="/search.php">Find a room or lab</a>
+      <a href="/buildings.php">Buildings &amp; rooms</a>
+      <a href="/reservations.php">My reservations</a>
+    </nav>
+    <nav class="u-footer-col" aria-label="Account">
+      <h4>Account</h4>
+      <a href="/notifications.php">Notifications</a>
+      <a href="/profile.php">My profile</a>
+    </nav>
+    <nav class="u-footer-col" aria-label="Help">
+      <h4>Help</h4>
+      <a href="/feedback.php">Send feedback</a>
+      <a href="/report-issue.php">Report an issue</a>
+      <a href="#" data-open-chat>Ask the assistant</a>
+    </nav>
+  </div>
+  <div class="u-footer-bottom"><span>&copy; <%= new Date().getFullYear() %> CampuSlot &middot; Room &amp; Laboratory Reservation System</span></div>
+</footer>
+</body></html>

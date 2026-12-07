@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<div class="container user-reservation-detail">
+  <section class="user-data-panel">
+    <header class="user-page-heading"><div><p class="dashboard-kicker">RESERVATION</p><h1><%= r.reservation_no %></h1></div><span class="reservation-status-badge status-<%= r.status %>"><%= r.status %></span></header>
+    <div class="form-grid user-reservation-detail-grid">
+      <% if(isAdmin){ %><div><strong>Requester</strong><p><%= r.user_name %></p></div><% } %>
+      <div><strong>Facility</strong><p><%= r.room_name %> · <%= r.room_number %></p></div>
+      <div><strong>Building</strong><p><%= r.building_name %></p></div>
+      <div><strong>Date</strong><p><%= new Date(r.reservation_date_display+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) %></p></div>
+      <div><strong>Time</strong><p><%= String(r.start_time).slice(0,5) %> – <%= String(r.end_time).slice(0,5) %></p></div>
+      <div><strong>Purpose</strong><p><%= r.purpose %></p></div>
+      <% if(r.people_count != null){ %><div><strong>Students / Users</strong><p><%= r.people_count %></p></div><% } %>
+    </div>
+    <% if(r.rejection_reason){ %><div class="alert error"><strong>Reason:</strong> <%= r.rejection_reason %></div><% } %>
+    <div class="user-profile-actions">
+      <a class="secondary-btn" href="/reservations.php">Back to Reservations</a>
+    </div>
+  </section>
+  <% if(r.status==='completed'){ %>
+    <section class="user-completion-panel">
+      <div><p class="dashboard-kicker">RESERVATION COMPLETED</p><h2>How was your experience?</h2><p>Share feedback or report a problem with this reservation.</p></div>
+      <div class="user-profile-actions"><% if(r.has_feedback){ %><span class="secondary-btn" aria-label="Feedback already submitted">Feedback submitted</span><% } else { %><a class="primary-action" href="/feedback.php?reservation_id=<%= r.id %>">Write Feedback</a><% } %><% if(r.has_issue_report){ %><a class="secondary-btn" href="/report-issue.php?reservation_id=<%= r.id %>">Issue status: <%= String(r.issue_report_status||'open').replace('_',' ') %></a><% } else { %><a class="secondary-btn" href="/report-issue.php?reservation_id=<%= r.id %>">Report an Issue</a><% } %></div>
+    </section>
+  <% } %>
+  <% if(issueReport){ %>
+    <section class="user-data-panel user-reservation-issue-panel" aria-labelledby="reservation-issue-heading">
+      <header class="user-page-heading">
+        <div><p class="dashboard-kicker">ISSUE REPORT</p><h2 id="reservation-issue-heading"><%= issueReport.title || 'Reservation issue' %></h2></div>
+        <span class="reservation-status-badge issue-status-badge status-<%= issueReport.status %>"><%= String(issueReport.status).replace('_',' ') %></span>
+      </header>
+      <dl class="user-reservation-issue-facts">
+        <div><dt>Priority</dt><dd><%= issueReport.priority %></dd></div>
+        <div><dt>Submitted</dt><dd><%= new Date(issueReport.created_at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}) %></dd></div>
+      </dl>
+      <p class="user-reservation-issue-description"><%= issueReport.description %></p>
+      <% if(!isAdmin){ %><a class="secondary-btn" href="/report-issue.php?reservation_id=<%= r.id %>">View issue report</a><% } %>
+    </section>
+  <% } %>
+</div>
+<%- include('partials/user-footer') %>

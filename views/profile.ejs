@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<div class="container user-profile-page">
+  <header class="user-page-heading"><div><p class="dashboard-kicker">ACCOUNT</p><h1>My Profile</h1></div></header>
+  <section class="user-data-panel profile-panel">
+    <form method="post" class="user-profile-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field"><label for="profile-name">Name</label><input id="profile-name" name="name" value="<%= profile.name %>" maxlength="150" required></div>
+      <div class="field"><label for="profile-email">Email</label><input id="profile-email" type="email" name="email" value="<%= profile.email %>" maxlength="150" required></div>
+      <div class="field"><label for="profile-code">User Code</label><input id="profile-code" value="<%= profile.user_code || 'N/A' %>" readonly></div>
+      <div class="field"><label for="profile-department">Department</label><input id="profile-department" name="department" value="<%= profile.department || '' %>" maxlength="150"></div>
+      <div class="field"><label for="profile-year">Year &amp; Section</label><input id="profile-year" name="year_section" value="<%= profile.year_section || '' %>" maxlength="100"></div>
+      <div class="field"><label for="profile-contact">Contact Number</label><input id="profile-contact" name="contact_number" value="<%= profile.contact_number || '' %>" maxlength="50"></div>
+      <div class="user-profile-actions">
+        <button class="primary-action" type="submit">Save Profile</button>
+        <a class="secondary-btn" href="/change-password.php">Change Password</a>
+      </div>
+    </form>
+  </section>
+</div>
+<%- include('partials/user-footer') %>

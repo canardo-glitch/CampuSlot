@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<div class="container user-reservations-page">
+  <header class="user-page-heading"><div><p class="dashboard-kicker">ACCOUNT</p><h1>My Reservations</h1></div></header>
+  <section class="user-data-panel">
+    <div class="table-wrap">
+      <table class="table user-data-table">
+        <thead><tr><th>ID</th><th>Facility</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% if(!rows.length){ %><tr><td colspan="6" class="user-empty-cell">No reservations yet. <a class="user-table-link" href="/search.php">Find a room or lab</a></td></tr><% } %>
+          <% rows.forEach(function(r){ %>
+            <tr>
+              <td><strong><%= r.reservation_no %></strong></td>
+              <td><strong><%= r.room_name %></strong><small><%= r.building_name %></small></td>
+              <td><%= new Date(r.reservation_date_display+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) %></td>
+              <td><%= String(r.start_time).slice(0,5) %> – <%= String(r.end_time).slice(0,5) %></td>
+              <td><span class="reservation-status-badge status-<%= r.status %>"><%= r.status %></span></td>
+              <td>
+                <div class="user-reservation-actions">
+                  <a href="/reservation.php?id=<%= r.id %>">View</a>
+                  <% if(['pending','approved'].includes(r.status)){ %>
+                    <form method="post" onsubmit="return confirm('Cancel this reservation?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= r.id %>"><button type="submit" class="user-cancel-action">Cancel</button></form>
+                  <% } %>
+                  <% if(r.status==='completed'){ %>
+                    <% if(r.has_feedback){ %><span class="user-table-link" aria-label="Feedback already submitted">Feedback submitted</span><% } else { %><a href="/feedback.php?reservation_id=<%= r.id %>">Write Feedback</a><% } %>
+                    <% if(r.has_issue_report){ %><a class="user-table-link" href="/report-issue.php?reservation_id=<%= r.id %>">Issue status: <%= String(r.issue_report_status||'open').replace('_',' ') %></a><% } else { %><a href="/report-issue.php?reservation_id=<%= r.id %>">Report an Issue</a><% } %>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('partials/user-footer') %>

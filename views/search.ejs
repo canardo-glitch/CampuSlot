@@ -1,0 +1,123 @@
+<%- include('partials/header') %>
+<%
+  var hasSearched = typeof searched !== 'undefined' && searched === true;
+  function maintenanceDurationLabel(totalMinutes){
+    var remaining=Number(totalMinutes)||0;
+    var units=[['day',1440],['hour',60],['minute',1]];
+    var parts=[];
+    units.forEach(function(unit){
+      var amount=Math.floor(remaining/unit[1]);
+      if(amount){parts.push(amount+' '+unit[0]+(amount===1?'':'s'));remaining%=unit[1];}
+    });
+    return parts.join(' ')||'Less than a minute';
+  }
+%>
+<section class="availability-page">
+  <header class="user-page-heading"><div><p class="dashboard-kicker">RESERVE</p><h1>Search availability</h1><p class="uph-sub">Pick a date and time to see which spaces are available, reserved, or scheduled for maintenance.</p></div></header>
+  <div class="card search-card">
+    <form class="search-box" method="get" action="/search.php#availability-results">
+    <input type="hidden" name="searched" value="1">
+    <% if(roomId){ %><input type="hidden" name="room_id" value="<%= roomId %>"><% } %>
+    <div class="field"><label for="availability-type">Space Type</label><select id="availability-type" name="type"><option value="all" <%= spaceType==='all'?'selected':'' %>>Rooms &amp; Laboratories</option><option value="room" <%= spaceType==='room'?'selected':'' %>>Rooms</option><option value="laboratory" <%= spaceType==='laboratory'?'selected':'' %>>Laboratories</option></select></div>
+      <div class="field"><label for="availability-building">Building</label><select id="availability-building" name="building_id"><option value="0">All Buildings</option><% buildings.forEach(function(b){ %><option value="<%= b.id %>" <%= building===b.id?'selected':'' %>><%= b.name %></option><% }) %></select></div>
+      <div class="field"><label for="availability-date">Date</label><input id="availability-date" type="date" name="date" value="<%= date %>" min="<%= today %>" required></div>
+      <div class="field"><label for="availability-start">Start</label><input id="availability-start" type="time" name="start_time" value="<%= start %>" required></div>
+      <div class="field"><label for="availability-end">End</label><input id="availability-end" type="time" name="end_time" value="<%= end %>" required></div>
+      <div class="field"><label for="availability-capacity">Number of Students / Users</label><input id="availability-capacity" type="number" min="1" step="1" name="capacity" value="<%= capacity || '' %>" required></div>
+      <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Search</button>
+    </form>
+  </div>
+
+  <% var resultNoun=spaceType==='laboratory'?(rooms.length===1?'Laboratory':'Laboratories'):spaceType==='room'?(rooms.length===1?'Room':'Rooms'):(rooms.length===1?'Space':'Spaces'); %>
+  <div class="availability-results-heading">
+    <div>
+      <h2 id="availability-results" class="av-count" tabindex="-1" aria-live="polite"><span><%= rooms.length %></span> <%= hasSearched ? 'Matching ' + resultNoun : 'Rooms & Laboratories' %></h2>
+      <p><%= hasSearched ? 'Availability for ' + date + ' · ' + start + '–' + end : 'Find a space that fits your schedule and group.' %></p>
+    </div>
+  </div>
+  <% if(!rooms.length){ %>
+    <section class="availability-empty-state" role="status">
+      <h3><%= hasSearched ? 'No spaces match these filters' : 'No rooms or laboratories to display' %></h3>
+      <p><%= hasSearched ? 'Try another date or time, a smaller capacity, a different building or space type, or a shorter search.' : 'There are currently no spaces available to browse.' %></p>
+      <% if(hasSearched){ %>
+      <a class="secondary-btn" href="/search.php#availability-results">Clear search filters</a>
+      <% } %>
+    </section>
+  <% } else { %>
+    <div class="availability-grid">
+      <% rooms.forEach(function(r){ %>
+        <article class="availability-card">
+          <div class="availability-photo-frame">
+            <% if(r.image){ %><img class="availability-photo" src="<%= r.image %>" alt="<%= r.name %> photo" loading="lazy"><% } else { %><div class="availability-photo-placeholder" aria-hidden="true">Photo unavailable</div><% } %>
+            <span class="availability-type-badge"><%= r.room_type || 'Room' %></span>
+          </div>
+          <% if(r.next_maintenance_start_iso && r.next_maintenance_start_time && !r.is_maintenance){ %>
+            <details class="public-maintenance-window availability-maintenance-details">
+              <summary>Upcoming maintenance &middot; <%= maintenanceTimingLabel(r.next_maintenance_start_iso,today) %> &middot; <%= r.next_maintenance_start_time %></summary>
+              <div class="availability-maintenance-detail-content">
+                <strong>Upcoming maintenance</strong>
+                <span>This <%= r.room_type || 'space' %> is scheduled for maintenance <b><%= maintenanceTimingLabel(r.next_maintenance_start_iso,today) %></b> at <b><%= r.next_maintenance_start_time %></b>.</span>
+              </div>
+            </details>
+          <% } %>
+          <% if(r.is_maintenance && r.maintenance_start_date && r.maintenance_start_time && r.maintenance_end_date && r.maintenance_end_time){ %>
+            <details class="public-maintenance-window availability-maintenance-details">
+              <summary>Maintenance details</summary>
+              <div class="availability-maintenance-detail-content">
+                <strong><%= r.is_maintenance_now?'Under Maintenance':'Scheduled maintenance' %></strong>
+                <span><b>Maintenance date:</b> <%= r.maintenance_start_date %></span>
+                <span><b>Start time:</b> <%= r.maintenance_start_time %></span>
+                <% if(r.maintenance_end_date!==r.maintenance_start_date){ %><span><b>End date:</b> <%= r.maintenance_end_date %></span><% } %>
+                <span><b>End time:</b> <%= r.maintenance_end_time %></span>
+                <span><b>Duration:</b> <%= maintenanceDurationLabel(r.maintenance_duration) %></span>
+              </div>
+            </details>
+          <% } %>
+          <div class="availability-card-body">
+            <h3><%= r.name %></h3>
+            <p class="availability-location">
+              <span class="availability-building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h4v4"/></svg><%= r.building_name %></span>
+              <span class="availability-room-number">Room <%= r.room_number %></span>
+            </p>
+            <% if(r.has_reservation_tomorrow){ %>
+              <div class="public-maintenance-window public-reservation-notice" role="status">
+                <strong>Reservation tomorrow</strong>
+                <span>This space has a reservation tomorrow. Other time slots may still be available.</span>
+              </div>
+            <% } %>
+            <div class="av-chips">
+              <span class="av-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg>Up to <%= r.capacity %></span>
+            </div>
+            <% if(!hasSearched){ %>
+              <% if(r.is_maintenance){ %>
+                <p class="availability-status is-maintenance"><i></i><span>Under Maintenance</span><% if(r.maintenance_start_time && r.maintenance_end_time){ %><b class="availability-time"><%= r.maintenance_start_time %>–<%= r.maintenance_end_time %></b><% } %></p>
+              <% } else if(r.status==='maintenance' && r.next_maintenance_start_iso){ %>
+                <p class="availability-status is-scheduled-maintenance"><i></i>Maintenance scheduled</p>
+              <% } else if(r.status==='available'){ %>
+                <p class="availability-status is-available"><i></i>Available</p>
+              <% } else { %>
+                <p class="availability-status is-unavailable"><i></i>Unavailable</p>
+              <% } %>
+              <% if(r.status==='available' && !r.is_maintenance){ %>
+                <a class="button" href="/reserve.php?room_id=<%= r.id %>">Reserve this <%= /laboratory/i.test(r.room_type||'')?'Laboratory':'Room' %></a>
+              <% } else { %>
+                <button class="button" type="button" disabled aria-disabled="true"><%= r.is_maintenance?'Unavailable during maintenance':'Unavailable' %></button>
+              <% } %>
+            <% } else if(r.is_maintenance){ %>
+              <% var maintenanceStarted=Boolean(r.is_maintenance_now); %>
+              <p class="availability-status <%= maintenanceStarted?'is-maintenance':'is-scheduled-maintenance' %>"><i></i><span><%= maintenanceStarted?'Under Maintenance':'Maintenance scheduled' %></span><% if(r.maintenance_start_time && r.maintenance_end_time){ %><b class="availability-time"><%= r.maintenance_start_time %>–<%= r.maintenance_end_time %></b><% } %></p>
+              <button class="button" type="button" disabled aria-disabled="true"><%= maintenanceStarted?'Under maintenance':'Unavailable during maintenance' %></button>
+            <% } else if(r.is_reserved){ %>
+              <p class="availability-status is-reserved"><i></i>Reserved · <%= date %>, <%= start %>–<%= end %></p>
+              <button class="button" type="button" disabled aria-disabled="true">Reserved</button>
+            <% } else { %>
+              <p class="availability-status is-available"><i></i><span>Available</span><b class="availability-time"><%= start %>–<%= end %></b><small><%= date %></small></p>
+              <a class="button" href="/reserve.php?from=availability&amp;room_id=<%= r.id %>&amp;date=<%= date %>&amp;start_time=<%= start %>&amp;end_time=<%= end %><% if(capacity){ %>&amp;people_count=<%= capacity %><% } %>">Reserve this <%= /laboratory/i.test(r.room_type||'')?'Laboratory':'Room' %></a>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/user-footer') %>

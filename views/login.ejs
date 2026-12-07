@@ -1,0 +1,111 @@
+<%- include('partials/public-header') %>
+<div class="auth-layout <%= typeof is_admin !== 'undefined' && is_admin ? 'auth-layout-admin' : 'auth-layout-login' %>">
+  <section class="auth-visual" aria-label="CampuSlot room reservations">
+    <a class="auth-brand" href="/index.php" aria-label="CampuSlot home">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <span>CampuSlot</span>
+    </a>
+
+    <div class="auth-story">
+      <span class="auth-eyebrow"><span aria-hidden="true"><%= typeof is_admin !== 'undefined' && is_admin ? '◆' : '⌂' %></span>
+        <%= typeof is_admin !== 'undefined' && is_admin ? 'Administrator access' : 'Room & Laboratory Reservation' %>
+      </span>
+      <% if (typeof is_admin !== 'undefined' && is_admin) { %>
+        <h1>Run every room<br>from one place.</h1>
+        <p>Review reservations and keep your facilities in shape.</p>
+        <ul class="auth-benefits">
+          <li><span aria-hidden="true">▣</span>Review and approve reservations</li>
+          <li><span aria-hidden="true">▥</span>See reports and room usage</li>
+        </ul>
+      <% } else { %>
+        <h1>Welcome back.<br>Your next room is a few clicks away.</h1>
+        <p>Find free classrooms and laboratories, reserve them and follow the approval, all in one place.</p>
+        <ul class="auth-benefits">
+          <li><span aria-hidden="true">⌕</span>See which rooms are free right now</li>
+          <li><span aria-hidden="true">▦</span>Reserve for the date and time you need</li>
+          <li><span aria-hidden="true">♧</span>Get updates as soon as it is approved</li>
+        </ul>
+      <% } %>
+    </div>
+
+  </section>
+
+  <section class="auth-main">
+    <div class="auth-top-actions"><%- include('partials/theme-toggle') %><a class="auth-top-link" href="/index.php">← Back to home</a></div>
+    <div class="auth-card">
+      <h1 class="auth-title"><%= typeof is_admin !== 'undefined' && is_admin ? 'Admin sign in' : 'Sign in to CampuSlot' %></h1>
+      <p class="auth-intro"><%= typeof is_admin !== 'undefined' && is_admin ? 'Use your administrator or staff account to open the admin panel.' : 'Enter your account details to continue.' %></p>
+
+      <% if (flash && flash.error) { %>
+        <div class="alert error" role="alert"><%= flash.error %></div>
+      <% } %>
+
+      <form class="auth-form" method="post" action="<%= typeof form_action !== 'undefined' ? form_action : '/login.php' %>" id="loginForm" autocomplete="on">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+        <div class="field auth-field">
+          <label for="emailInput">Email</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">✉</span>
+            <input type="email" name="email" id="emailInput" list="loginEmailSuggestions" required autocomplete="email" placeholder="Enter your email">
+            <datalist id="loginEmailSuggestions"></datalist>
+          </div>
+        </div>
+
+        <div class="field auth-field">
+          <label for="passwordInput">Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">♙</span>
+            <input type="password" name="password" id="passwordInput" required autocomplete="current-password" placeholder="Enter your password">
+            <button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false">◉</button>
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit"><%= typeof is_admin !== 'undefined' && is_admin ? 'Sign in to admin panel' : 'Sign in' %><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <% if (!(typeof is_admin !== 'undefined' && is_admin)) { %>
+        <div class="auth-divider" aria-hidden="true"><span>or</span></div>
+        <a class="google-login-button" href="/auth/google">
+          <svg class="google-login-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#4285F4" d="M21.6 12.25c0-.71-.06-1.4-.18-2.07H12v3.91h5.38a4.6 4.6 0 0 1-2 3.02v2.53h3.25c1.9-1.75 2.97-4.33 2.97-7.39z"/>
+            <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.44l-3.25-2.53c-.9.6-2.05.97-3.37.97-2.6 0-4.8-1.76-5.58-4.13H3.06v2.6A10 10 0 0 0 12 22z"/>
+            <path fill="#FBBC05" d="M6.42 13.87a6 6 0 0 1 0-3.74v-2.6H3.06a10 10 0 0 0 0 8.94l3.36-2.6z"/>
+            <path fill="#EA4335" d="M12 6c1.47 0 2.79.5 3.83 1.5l2.87-2.87C16.96 2.96 14.7 2 12 2a10 10 0 0 0-8.94 5.53l3.36 2.6C7.2 7.76 9.4 6 12 6z"/>
+          </svg>
+          Continue with Google
+        </a>
+        <p class="auth-switch">New to CampuSlot? <a href="/register.php">Create an account</a></p>
+        <p class="auth-switch auth-switch-secondary">Are you an administrator? <a href="/admin/login.php">Admin login</a></p>
+      <% } else { %>
+        <p class="auth-switch">Not an administrator? <a href="/login.php">Go to user login</a></p>
+      <% } %>
+    </div>
+  </section>
+</div>
+<script>
+var savedEmailSuggestions = document.getElementById('loginEmailSuggestions');
+try {
+  var savedLoginEmails = JSON.parse(localStorage.getItem('campuslot_login_emails') || '[]');
+  if (Array.isArray(savedLoginEmails)) {
+    savedLoginEmails.filter(function (email) { return typeof email === 'string' && email.includes('@'); }).forEach(function (email) {
+      var option = document.createElement('option');
+      option.value = email;
+      savedEmailSuggestions.appendChild(option);
+    });
+  }
+} catch (error) {}
+
+document.querySelectorAll('.auth-password-toggle').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var input = button.parentElement.querySelector('input');
+    var showing = input.type === 'password';
+    input.type = showing ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(showing));
+    button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+  });
+});
+</script>
+<%- include('partials/footer') %>

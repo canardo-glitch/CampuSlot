@@ -1,0 +1,27 @@
+<%- include('../partials/admin-header') %>
+<%
+  var _all = (typeof rows !== 'undefined' && rows) ? rows : [];
+  var _active = _all.filter(function(u){ return u.status === 'active'; }).length;
+  var _inactive = _all.length - _active;
+%>
+<div class="admin-management-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">SYSTEM</div>
+      <h1>Users</h1>
+      <p class="muted">Change a user's role or deactivate an account. Changes apply as soon as you press Save.</p>
+    </div>
+  </div>
+
+  <section class="ad-kpis ad-kpis-3" aria-label="User summary">
+    <div class="ad-kpi k-blue"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></span><div><p>Total users</p><strong data-count="<%= _all.length %>"><%= _all.length %></strong><small>Registered accounts</small></div></div>
+    <div class="ad-kpi k-teal"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg></span><div><p>Active</p><strong data-count="<%= _active %>"><%= _active %></strong><small>Can log in</small></div></div>
+    <div class="ad-kpi k-rose"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><div><p>Inactive</p><strong data-count="<%= _inactive %>"><%= _inactive %></strong><small>Access disabled</small></div></div>
+  </section>
+
+  <section class="ad-panel">
+    <div class="ad-panel-head"><div class="ad-panel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></div><div><h2>All users</h2><p>Update roles and account status.</p></div></div>
+    <div class="table-wrap"><table class="table users-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Update</th></tr></thead><tbody><% rows.forEach(u=>{ %><tr><td><span class="user-cell"><span class="u-avatar"><%= String(u.name||'?').trim().charAt(0).toUpperCase() %></span><strong><%= u.name %></strong></span></td><td class="cell-muted"><%= u.email %></td><td><form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= u.id %>"><select name="role"><% ['student','faculty','staff','admin'].forEach(role=>{ %><option <%= u.role===role?'selected':'' %>><%= role %></option><% }) %></select></td><td><select name="status"><option <%= u.status==='active'?'selected':'' %>>active</option><option <%= u.status==='inactive'?'selected':'' %>>inactive</option></select></td><td><button class="action-btn edit-btn">Save</button></form></td></tr><% }) %></tbody></table></div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

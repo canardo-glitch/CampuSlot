@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check csrf.js
+          node --check image-upload.js
+          node --check session-auth.js
+          node --check public/assets/js/csrf.js
+      - name: Compile EJS templates
+        run: node -e "const fs=require('fs'),path=require('path'),ejs=require('ejs');let count=0;function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(file.endsWith('.ejs')){ejs.compile(fs.readFileSync(file,'utf8'),{filename:file});count++;}}}walk('views');console.log('Compiled '+count+' EJS templates.');"
+      - name: Audit production dependencies
+        run: npm audit

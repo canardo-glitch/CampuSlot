@@ -1,0 +1,66 @@
+<%- include('../partials/admin-header') %>
+<%
+  var totalReservations=statusCounts.pending+statusCounts.approved+statusCounts.rejected+statusCounts.cancelled+statusCounts.completed;
+%>
+<div class="admin-management-page reservations-management-page">
+  <header class="reservations-page-heading">
+    <div>
+      <div class="admin-kicker">RESERVATION MANAGEMENT</div>
+      <h1>Reservations</h1>
+      <p class="muted">Review reservation activity and manage requests.</p>
+    </div>
+  </header>
+  <% if (flash && flash.error) { %><div class="alert error flash-error" role="alert"><%= flash.error %></div><% } %>
+  <% if (flash && flash.success) { %><div class="alert success flash-success" role="status"><%= flash.success %></div><% } %>
+
+  <section class="reservation-summary-panel" aria-label="Reservation summary">
+    <div class="reports-overview-heading">
+      <div><h2>Reservation Summary</h2><p>Current system totals across all records.</p></div>
+    </div>
+    <div class="reference-metric-grid reservation-summary-grid">
+      <article class="reference-metric-card metric-blue"><div class="reference-metric-title"><span class="metric-symbol" aria-hidden="true">▤</span><span>Total Reservations</span></div><strong><%= totalReservations %></strong><small>All reservation records</small></article>
+      <article class="reference-metric-card metric-amber"><div class="reference-metric-title"><span class="metric-symbol" aria-hidden="true">▣</span><span>Active Bookings</span></div><strong><%= statusCounts.pending + statusCounts.approved %></strong><small>Pending or approved</small></article>
+      <article class="reference-metric-card metric-rose"><div class="reference-metric-title"><span class="metric-symbol" aria-hidden="true">×</span><span>Cancelled / Rejected</span></div><strong><%= statusCounts.cancelled + statusCounts.rejected %></strong><small>Closed requests</small></article>
+      <article class="reference-metric-card metric-lilac"><div class="reference-metric-title"><span class="metric-symbol" aria-hidden="true">✓</span><span>Completed</span></div><strong><%= statusCounts.completed %></strong><small>Completed reservations</small></article>
+    </div>
+  </section>
+
+  <section class="reservations-records-panel">
+    <div class="reservations-records-heading">
+      <div><h2>Reservation Records</h2><p>Search, review, and update reservation requests.</p></div>
+      <form class="reservations-search-form" method="get" action="/admin/reservations.php">
+        <label class="visually-hidden" for="reservation-search">Search reservations</label>
+        <input id="reservation-search" type="search" name="search" value="<%= search %>" placeholder="Search reservation, user, room, or status">
+        <button class="primary-btn" type="submit">Search</button>
+        <% if(search){ %><a class="secondary-btn" href="/admin/reservations.php">Reset</a><% } %>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="table reservations-table">
+        <thead><tr><th>No.</th><th>User</th><th>Room</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% if(!rows.length){ %><tr><td colspan="7" class="reservations-empty">No reservations match your search.</td></tr><% } %>
+          <% rows.forEach(function(r){ %>
+            <tr>
+              <td><strong><%= r.reservation_no %></strong></td>
+              <td><%= r.user_name %></td>
+              <td><strong><%= r.room_name %></strong><small><%= r.building_name %></small></td>
+              <td><%= String(r.reservation_date).slice(0,10) %></td>
+              <td><%= String(r.start_time).slice(0,5) %> – <%= String(r.end_time).slice(0,5) %></td>
+              <td><span class="badge reservation-status reservation-status-<%= r.status %>"><%= r.status %></span></td>
+              <td class="reservation-actions">
+                <% if(r.status==='pending'){ %>
+                  <form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= r.id %>"><input type="hidden" name="action" value="approve"><button type="submit" class="reservation-action-approve">Approve</button></form>
+                  <form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= r.id %>"><input type="hidden" name="action" value="reject"><input name="reason" aria-label="Rejection reason" placeholder="Reason"><button type="submit" class="reservation-action-reject">Reject</button></form>
+                <% } %>
+                <% if(['pending','approved'].includes(r.status)){ %><form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= r.id %>"><input type="hidden" name="action" value="cancel"><button type="submit" class="reservation-action-cancel">Cancel</button></form><% } %>
+                <% if(r.status==='approved' && r.can_complete){ %><form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= r.id %>"><input type="hidden" name="action" value="complete"><button type="submit" class="reservation-action-complete">Mark Completed</button></form><% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

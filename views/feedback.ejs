@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<div class="container user-feedback-page">
+  <section class="user-data-panel profile-panel">
+    <header class="user-page-heading"><div><p class="dashboard-kicker">COMPLETED RESERVATION</p><h1>How was your experience?</h1></div></header>
+    <form method="post" class="user-profile-form feedback-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field full"><label for="feedback-reservation">Completed reservation</label><select id="feedback-reservation" name="reservation_id" required><option value="">Select a completed reservation</option><% reservations.forEach(function(r){ %><option value="<%= r.id %>" <%= selectedReservationId===r.id?'selected':'' %>><%= r.reservation_no %></option><% }) %></select></div>
+      <% if(!hasEligibleReservation){ %><div class="alert error" role="status">You can submit feedback after a room or laboratory reservation is completed.</div><% } %>
+      <%
+        var ratingQuestions = [
+          { name: 'cleanliness_rating', label: '1. Facility Cleanliness', question: 'How would you rate the cleanliness of the laboratory or room?' },
+          { name: 'comfort_environment_rating', label: '2. Comfort and Environment', question: 'How would you rate the comfort, lighting, ventilation, and overall environment of the room or laboratory?' },
+          { name: 'reservation_process_rating', label: '3. Reservation Process', question: 'How would you rate the ease of reserving a laboratory or room through the reservation system?' },
+          { name: 'rating', label: '4. Overall Satisfaction', question: 'How satisfied are you with your overall experience using the laboratory or room?' }
+        ];
+      %>
+      <% ratingQuestions.forEach(function(item){ %>
+        <fieldset class="feedback-rating-field">
+          <legend><%= item.label %></legend>
+          <p class="feedback-rating-question"><%= item.question %></p>
+          <div class="feedback-rating-options">
+            <% [5,4,3,2,1].forEach(function(rating){ %>
+              <label><input type="radio" name="<%= item.name %>" value="<%= rating %>" required><span aria-label="<%= rating %> out of 5 stars"><%= '★'.repeat(rating) %></span><small><%= rating %></small></label>
+            <% }) %>
+          </div>
+        </fieldset>
+      <% }) %>
+      <div class="field full"><label for="feedback-comment">Comment</label><textarea id="feedback-comment" name="comment" rows="4" placeholder="Tell us about your experience"></textarea></div>
+      <div class="user-profile-actions"><button type="submit" class="primary-action" <%= hasEligibleReservation?'':'disabled' %>>Submit Feedback</button><a class="secondary-btn" href="/reservations.php">Cancel</a></div>
+    </form>
+  </section>
+</div>
+<%- include('partials/user-footer') %>

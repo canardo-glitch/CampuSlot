@@ -1,0 +1,29 @@
+<%# CampuSlot assistant: floating chat widget (markup only; behaviour in /assets/js/chatbot.js) %>
+<div class="szc" id="szChat" data-logged-in="<%= (typeof user !== 'undefined' && user) ? '1' : '0' %>" data-name="<%= (typeof user !== 'undefined' && user && user.name) ? String(user.name).split(' ')[0] : '' %>">
+  <button class="szc-launch" id="szcLaunch" type="button" aria-label="Open CampuSlot assistant" aria-expanded="false" aria-controls="szcPanel">
+    <span class="szc-launch-ico szc-ico-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+    <span class="szc-launch-ico szc-ico-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+    <span class="szc-badge" id="szcBadge" aria-hidden="true"></span>
+  </button>
+
+  <section class="szc-panel" id="szcPanel" role="dialog" aria-label="CampuSlot assistant" aria-hidden="true">
+    <header class="szc-head">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <div class="szc-head-t">
+        <strong>CampuSlot assistant</strong>
+        <span><i></i>Online &middot; ask or reserve</span>
+      </div>
+      <button class="szc-reset" id="szcReset" type="button" title="Start over" aria-label="Start a new chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button class="szc-x" id="szcClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+
+    <div class="szc-log" id="szcLog" aria-live="polite"></div>
+    <div class="szc-chips" id="szcChips"></div>
+
+    <form class="szc-form" id="szcForm" autocomplete="off">
+      <input id="szcInput" type="text" maxlength="400" placeholder="Try: lab for 30 people tomorrow 2pm to 4pm" aria-label="Message">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </section>
+</div>
+<script src="/assets/js/chatbot.js" defer></script>

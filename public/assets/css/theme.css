@@ -1,0 +1,324 @@
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --sz-ink:#edf1f5;
+  --sz-ink-2:#304354;
+  --sz-paper:#151a21;
+  --sz-card:#202832;
+  --sz-line:#394653;
+  --sz-text:#edf1f5;
+  --sz-muted:#b0bbc7;
+  --sz-mint:#2a3641;
+  --sz-mint-2:#252f39;
+  --sz-leaf:#a2c4f2;
+  --sz-forest:#396892;
+  --sz-shadow:0 1px 2px rgba(0,0,0,.22),0 16px 38px -18px rgba(0,0,0,.42);
+}
+
+.theme-toggle{display:inline-grid;width:42px;height:42px;flex:0 0 42px;place-items:center;padding:0;border:1px solid var(--sz-line);border-radius:13px;background:rgba(255,255,255,.92);color:var(--sz-ink);cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.theme-toggle:hover{transform:translateY(-1px);background:#fff;box-shadow:0 8px 18px -12px rgba(10,23,42,.45)}
+.theme-toggle svg{width:20px;height:20px}
+.theme-icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle{border-color:#465563;background:#252f39;color:#f5c64c}
+:root[data-theme="dark"] .theme-toggle:hover{background:#303d49}
+:root[data-theme="dark"] .theme-icon-moon{display:none}
+:root[data-theme="dark"] .theme-icon-sun{display:block}
+.auth-top-actions{position:absolute;top:24px;right:28px;z-index:3;display:flex;align-items:center;gap:9px}
+.auth-top-actions .auth-top-link{position:static;top:auto;right:auto}
+.auth-theme-toggle{border-radius:999px}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] body.user-body,
+:root[data-theme="dark"] body.admin-dashboard-body,
+:root[data-theme="dark"] .auth-page{background-color:var(--sz-paper)!important;color:var(--sz-text)}
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] .auth-title,
+:root[data-theme="dark"] .ud-stat strong,
+:root[data-theme="dark"] .reference-metric-card strong{color:var(--sz-text)!important}
+
+:root[data-theme="dark"] .user-body,
+:root[data-theme="dark"] .admin-main-panel,
+:root[data-theme="dark"] .admin-dashboard-main,
+:root[data-theme="dark"] .auth-main,
+:root[data-theme="dark"] .landing-main{background-color:var(--sz-paper)!important;color:var(--sz-text)}
+:root[data-theme="dark"] .sz-about,
+:root[data-theme="dark"] .sz-how,
+:root[data-theme="dark"] .sz-services,
+:root[data-theme="dark"] .landing-section.sz-about,
+:root[data-theme="dark"] .landing-section.sz-how,
+:root[data-theme="dark"] .landing-section.sz-services{background:var(--sz-paper)!important}
+:root[data-theme="dark"] .sz-cta{background:var(--sz-paper)}
+:root[data-theme="dark"] .sz-stat,
+:root[data-theme="dark"] .sz-svc:not(:first-child),
+:root[data-theme="dark"] .sz-step:hover{background:var(--sz-card);border-color:var(--sz-line)}
+:root[data-theme="dark"] .sz-stat span,
+:root[data-theme="dark"] .sz-svc p,
+:root[data-theme="dark"] .sz-sub,
+:root[data-theme="dark"] .sz-step p{color:var(--sz-muted)}
+
+:root[data-theme="dark"] .u-topbar,
+:root[data-theme="dark"] .admin-dashboard-header{background:rgba(21,26,33,.96);border-color:var(--sz-line);color:var(--sz-text)}
+:root[data-theme="dark"] .u-topbar .sz-wordmark,
+:root[data-theme="dark"] .u-nav-link,
+:root[data-theme="dark"] .sz-crumb strong,
+:root[data-theme="dark"] .sz-crumb small a{color:var(--sz-text)}
+:root[data-theme="dark"] .u-nav,
+:root[data-theme="dark"] .u-menu,
+:root[data-theme="dark"] .sz-menu,
+:root[data-theme="dark"] .u-dropdown-menu{background:#252f39;border-color:var(--sz-line);color:var(--sz-text)}
+:root[data-theme="dark"] .u-nav-link:not(.active):hover,
+:root[data-theme="dark"] .u-menu a:hover,
+:root[data-theme="dark"] .sz-menu a:hover{background:#344452;color:#fff}
+:root[data-theme="dark"] .u-guest .in{background:#2a3641;color:var(--sz-text);border-color:var(--sz-line)}
+:root[data-theme="dark"] .u-toggle,
+:root[data-theme="dark"] .sz-menu-btn,
+:root[data-theme="dark"] .u-avatar-btn{
+  background:var(--sz-card)!important;
+  border-color:var(--sz-line)!important;
+  color:var(--sz-text)!important;
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .ud-card,
+:root[data-theme="dark"] .ud-stat:not(.accent),
+:root[data-theme="dark"] .ud-ticket,
+:root[data-theme="dark"] .user-data-panel,
+:root[data-theme="dark"] .user-notification,
+:root[data-theme="dark"] .availability-card,
+:root[data-theme="dark"] .availability-empty-state,
+:root[data-theme="dark"] .public-building-card,
+:root[data-theme="dark"] .public-floor-column,
+:root[data-theme="dark"] .public-floor-room,
+:root[data-theme="dark"] .reserve-form-card,
+:root[data-theme="dark"] .reserve-aside,
+:root[data-theme="dark"] .room-info,
+:root[data-theme="dark"] .invoice-card,
+:root[data-theme="dark"] .pay-main,
+:root[data-theme="dark"] .pay-note,
+:root[data-theme="dark"] .ad-card,
+:root[data-theme="dark"] .ad-kpi,
+:root[data-theme="dark"] .reference-metric-card,
+:root[data-theme="dark"] .reservation-summary-panel,
+:root[data-theme="dark"] .reservations-records-panel,
+:root[data-theme="dark"] .admin-form-panel,
+:root[data-theme="dark"] .report-data-section,
+:root[data-theme="dark"] .billing-reference-panel,
+:root[data-theme="dark"] .billing-detail-panel,
+:root[data-theme="dark"] .admin-management-page>.card,
+:root[data-theme="dark"] .admin-management-page .card,
+:root[data-theme="dark"] .user-reservation-issue-panel{
+  background-color:var(--sz-card)!important;
+  border-color:var(--sz-line)!important;
+  color:var(--sz-text)!important;
+  box-shadow:var(--sz-shadow)!important;
+}
+:root[data-theme="dark"] .public-floor-heading,
+:root[data-theme="dark"] .ud-ticket-body,
+:root[data-theme="dark"] .ud-empty,
+:root[data-theme="dark"] .user-reservation-issue-description,
+:root[data-theme="dark"] .ri-report-status,
+:root[data-theme="dark"] .ri-report-description,
+:root[data-theme="dark"] .public-floor-room-number,
+:root[data-theme="dark"] .availability-room-number,
+:root[data-theme="dark"] .ud-action-list a,
+:root[data-theme="dark"] .public-floor-scroll-controls button{
+  background-color:var(--sz-mint)!important;
+  border-color:var(--sz-line)!important;
+  color:var(--sz-text)!important;
+}
+:root[data-theme="dark"] .public-building-copy h2,
+:root[data-theme="dark"] .availability-card-body h3,
+:root[data-theme="dark"] .public-floor-heading h2,
+:root[data-theme="dark"] .public-floor-room h3,
+:root[data-theme="dark"] .ud-card-head h2,
+:root[data-theme="dark"] .ud-ticket-top h3,
+:root[data-theme="dark"] .ad-card-head h3,
+:root[data-theme="dark"] .ad-panel-head h2{color:var(--sz-text)}
+:root[data-theme="dark"] .user-body p,
+:root[data-theme="dark"] .user-body small,
+:root[data-theme="dark"] .public-building-copy,
+:root[data-theme="dark"] .availability-location,
+:root[data-theme="dark"] .ad-card p,
+:root[data-theme="dark"] .ad-kpi small,
+:root[data-theme="dark"] .reference-metric-card small,
+:root[data-theme="dark"] .admin-management-page .muted{color:var(--sz-muted)}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea{
+  background-color:#171e26!important;
+  border-color:#465360!important;
+  color:var(--sz-text)!important;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#a1adba}
+:root[data-theme="dark"] option{background:var(--sz-card);color:var(--sz-text)}
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .user-data-panel .table-wrap,
+:root[data-theme="dark"] .admin-management-page .table-wrap{background:var(--sz-card);border-color:var(--sz-line)}
+:root[data-theme="dark"] .table,
+:root[data-theme="dark"] .table th,
+:root[data-theme="dark"] .table td,
+:root[data-theme="dark"] .ud-table th,
+:root[data-theme="dark"] .ud-table td,
+:root[data-theme="dark"] .user-data-table th,
+:root[data-theme="dark"] .user-data-table td{background-color:transparent;color:var(--sz-text);border-color:var(--sz-line)}
+:root[data-theme="dark"] .table th,
+:root[data-theme="dark"] .ud-table th,
+:root[data-theme="dark"] .user-data-table th{background-color:var(--sz-mint);color:#e0e7ef}
+:root[data-theme="dark"] .table tbody tr:hover,
+:root[data-theme="dark"] .ud-table tbody tr:hover{background:var(--sz-mint)}
+
+:root[data-theme="dark"] .auth-main{background:radial-gradient(ellipse at 90% 0%,rgba(91,132,180,.16),transparent 40%),var(--sz-paper)}
+:root[data-theme="dark"] .auth-page .auth-card,
+:root[data-theme="dark"] .auth-policy-dialog{background:var(--sz-card)!important;border-color:var(--sz-line)!important;color:var(--sz-text)!important}
+:root[data-theme="dark"] .auth-page .auth-title,
+:root[data-theme="dark"] .auth-page .auth-field label,
+:root[data-theme="dark"] .auth-policy-heading h2,
+:root[data-theme="dark"] .auth-policy-content h3{color:var(--sz-text)!important}
+:root[data-theme="dark"] .auth-intro,
+:root[data-theme="dark"] .auth-policy-heading p,
+:root[data-theme="dark"] .auth-policy-content p{color:var(--sz-muted)}
+:root[data-theme="dark"] .auth-page .auth-switch,
+:root[data-theme="dark"] .auth-page .auth-terms{color:var(--sz-muted)!important}
+:root[data-theme="dark"] .auth-policy-tabs{border-color:var(--sz-line)}
+:root[data-theme="dark"] .auth-policy-tabs button[aria-selected="true"]{background:var(--sz-mint)!important}
+:root[data-theme="dark"] .auth-top-link{background:#252f39;border-color:var(--sz-line);color:var(--sz-text)}
+:root[data-theme="dark"] .auth-switch,
+:root[data-theme="dark"] .auth-terms{color:var(--sz-muted)}
+
+:root[data-theme="dark"] .szc-panel,
+:root[data-theme="dark"] .szc-msg.bot,
+:root[data-theme="dark"] .szc-room,
+:root[data-theme="dark"] .szc-summary,
+:root[data-theme="dark"] .szc-list{background:var(--sz-card);border-color:var(--sz-line);color:var(--sz-text)}
+:root[data-theme="dark"] .szc-log,
+:root[data-theme="dark"] .szc-chips,
+:root[data-theme="dark"] .szc-form{background:var(--sz-paper);border-color:var(--sz-line)}
+:root[data-theme="dark"] .szc-room b,
+:root[data-theme="dark"] .szc-summary h4,
+:root[data-theme="dark"] .szc-summary dd{color:var(--sz-text)}
+:root[data-theme="dark"] .szc-room small,
+:root[data-theme="dark"] .szc-summary dt,
+:root[data-theme="dark"] .szc-list small{color:var(--sz-muted)}
+:root[data-theme="dark"] .szc-form input{background:#171e26;color:var(--sz-text);border-color:var(--sz-line)}
+
+:root[data-theme="dark"] .button.secondary,
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .ud-btn:not(.solid){
+  background:#2b3641!important;
+  border-color:var(--sz-line)!important;
+  color:var(--sz-text)!important;
+}
+:root[data-theme="dark"] .button.secondary:hover,
+:root[data-theme="dark"] .secondary-btn:hover,
+:root[data-theme="dark"] .ud-btn:not(.solid):hover{background:#374653!important}
+:root[data-theme="dark"] .hero-button,
+:root[data-theme="dark"] .hero-button.primary,
+:root[data-theme="dark"] .lp-nav-link.active,
+:root[data-theme="dark"] .lp-signup-link,
+:root[data-theme="dark"] .sz-btn.gold,
+:root[data-theme="dark"] .sz-float.f4 .fi,
+:root[data-theme="dark"] .sz-step.on .n,
+:root[data-theme="dark"] .u-guest .up,
+:root[data-theme="dark"] .u-avatar,
+:root[data-theme="dark"] .auth-steps li>span,
+:root[data-theme="dark"] .auth-layout-admin .auth-actions button,
+:root[data-theme="dark"] .auth-layout-admin .auth-submit,
+:root[data-theme="dark"] .search-box button,
+:root[data-theme="dark"] .reserve-submit,
+:root[data-theme="dark"] .room-cta,
+:root[data-theme="dark"] .user-balance-panel .primary-action,
+:root[data-theme="dark"] .form-actions .primary-btn,
+:root[data-theme="dark"] .user-notification.is-unread .user-notification-icon,
+:root[data-theme="dark"] .pay-track li.now span,
+:root[data-theme="dark"] .pay-submit,
+:root[data-theme="dark"] .review-reservations-btn,
+:root[data-theme="dark"] .sz-stage-tag,
+:root[data-theme="dark"] .ad-hero-btn.gold,
+:root[data-theme="dark"] .ad-cal-grid .day i{
+  color:#18232e!important;
+}
+:root[data-theme="dark"] .sz-stat:first-child,
+:root[data-theme="dark"] .sz-svc:nth-child(1),
+:root[data-theme="dark"] .sz-cta-box,
+:root[data-theme="dark"] .sz-footer,
+:root[data-theme="dark"] .u-footer,
+:root[data-theme="dark"] .admin-sidebar,
+:root[data-theme="dark"] .public-building-photo-link,
+:root[data-theme="dark"] .public-building-detail .public-floor-heading>span,
+:root[data-theme="dark"] .av-count span,
+:root[data-theme="dark"] .room-week-day-heading.is-today b,
+:root[data-theme="dark"] .pay-head-ico,
+:root[data-theme="dark"] .ad-cal-head a:hover,
+:root[data-theme="dark"] .ad-cal-grid .day.is-selected,
+:root[data-theme="dark"] .ad-date,
+:root[data-theme="dark"] .reports-nav a.is-active,
+:root[data-theme="dark"] .admin-tabs a.is-active,
+:root[data-theme="dark"] .feedback-tabs a.is-active,
+:root[data-theme="dark"] .billing-back-link:hover,
+:root[data-theme="dark"] .admin-back:hover,
+:root[data-theme="dark"] .billing-pagination a.is-current,
+:root[data-theme="dark"] .role-admin,
+:root[data-theme="dark"] .report-data-section h3 span{
+  background:var(--sz-forest)!important;
+  border-color:var(--sz-forest)!important;
+}
+:root[data-theme="dark"] .sz-stat:first-child,
+:root[data-theme="dark"] .sz-svc:nth-child(1),
+:root[data-theme="dark"] .sz-cta-box,
+:root[data-theme="dark"] .sz-footer,
+:root[data-theme="dark"] .u-footer,
+:root[data-theme="dark"] .admin-sidebar{color:var(--sz-text)!important}
+:root[data-theme="dark"] .sz-photo-main,
+:root[data-theme="dark"] .sz-stage-bg{background:var(--sz-mint)}
+:root[data-theme="dark"] .sz-rail .sz-nav-link::after,
+:root[data-theme="dark"] .u-nav-ind,
+:root[data-theme="dark"] .u-nav-link.active{background:var(--sz-forest)}
+:root[data-theme="dark"] .public-building-photo-empty{background:linear-gradient(135deg,var(--sz-forest),var(--sz-card))}
+:root[data-theme="dark"] .dashboard-hero-box{background:linear-gradient(120deg,#1b2a38 0%,#203d58 60%,#315b82 100%)}
+:root[data-theme="dark"] .ud-ticket-date{background:var(--sz-forest)}
+:root[data-theme="dark"] .availability-photo-frame{background:#28333e}
+:root[data-theme="dark"] .availability-photo-placeholder{
+  background:repeating-linear-gradient(45deg,#28333e 0 6px,#303c47 6px 12px);
+  color:#c0cad4;
+}
+:root[data-theme="dark"] .availability-page .av-chip{
+  background:var(--sz-mint-2)!important;
+  border-color:var(--sz-line)!important;
+  color:var(--sz-text)!important;
+}
+:root[data-theme="dark"] .availability-page .av-chip svg{color:var(--sz-leaf)}
+:root[data-theme="dark"] .availability-card-body>button.button:disabled{
+  background:#303a44!important;
+  border-color:#485561!important;
+  color:#c5ced8!important;
+}
+:root[data-theme="dark"] .room-week-card{background:var(--sz-card);border-color:var(--sz-line)}
+:root[data-theme="dark"] .room-week-block.is-free{
+  background:#2a3540;
+  border-color:#b58d37;
+  color:#f0d48b;
+}
+:root[data-theme="dark"] .room-week-block.is-free:hover{background:#37424b}
+
+@media(max-width:600px){
+  .auth-top-actions{top:calc(10px + env(safe-area-inset-top));right:14px;gap:7px}
+  .auth-top-actions .theme-toggle{width:40px;height:40px;flex-basis:40px}
+  .admin-dashboard-body .theme-toggle{width:40px;height:40px;flex-basis:40px}
+  .u-guest a{padding-right:9px;padding-left:9px;font-size:.76rem}
+}
+
+@media(max-width:380px){
+  .u-topbar .sz-wordmark{display:none}
+  .u-topbar-inner{gap:8px}
+  .u-right{gap:4px}
+  .u-guest{gap:4px}
+  .u-guest a{padding-right:10px;padding-left:10px;font-size:.8rem}
+  .u-right .theme-toggle{width:38px;height:38px;flex-basis:38px}
+}

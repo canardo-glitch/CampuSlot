@@ -1,0 +1,86 @@
+<%- include('partials/header') %>
+<%
+  function maintenanceDurationLabel(totalMinutes){
+    var remaining=Number(totalMinutes)||0;
+    var units=[['day',1440],['hour',60],['minute',1]];
+    var parts=[];
+    units.forEach(function(unit){
+      var amount=Math.floor(remaining/unit[1]);
+      if(amount){parts.push(amount+' '+unit[0]+(amount===1?'':'s'));remaining%=unit[1];}
+    });
+    return parts.join(' ')||'Less than a minute';
+  }
+%>
+<div class="container room-page">
+  <header class="user-page-heading"><div><p class="dashboard-kicker"><%= r.room_type || 'ROOM' %></p><h1><%= r.name %></h1><p class="uph-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><%= r.building_name %> &middot; Room <%= r.room_number %></p></div><a class="sz-btn ghost" href="javascript:history.back()">Back</a></header>
+  <section class="room-week-card" aria-labelledby="room-week-title">
+    <div class="room-week-heading">
+      <h2 id="room-week-title">Week view</h2>
+      <p class="room-week-legend"><span class="legend-approved">Approved</span><span class="legend-pending">Pending</span><span class="legend-maintenance">Maintenance</span><span class="legend-free">Free</span></p>
+    </div>
+    <div class="room-week-scroll">
+      <div class="room-week-grid" style="--week-hours:<%= schedule.hourLabels.length - 1 %>">
+        <div class="room-week-days">
+          <div class="room-week-axis-heading"></div>
+          <% schedule.days.forEach(function(day){ %>
+            <div class="room-week-day-heading<%= day.isToday?' is-today':'' %>"><span><%= day.label %></span><b><%= day.dayNumber %></b></div>
+          <% }); %>
+        </div>
+        <div class="room-week-tracks">
+          <div class="room-week-axis">
+            <% schedule.hourLabels.forEach(function(label,index){ %>
+              <span style="top:<%= (index / (schedule.hourLabels.length - 1)) * 100 %>%"><%= label %></span>
+            <% }); %>
+          </div>
+          <% schedule.days.forEach(function(day){ %>
+            <div class="room-week-track<%= day.isToday?' is-today':'' %>">
+              <% day.blocks.forEach(function(block){ %>
+                <article class="room-week-block is-<%= block.type %>" style="top:<%= block.top %>%;height:<%= block.height %>%">
+                  <strong><%= block.type==='maintenance'?'Maintenance':block.type==='approved'?'Approved':'Pending' %></strong>
+                  <% if(block.type!=='maintenance'){ %><span><%= block.title %></span><% } %>
+                  <small><%= block.displayTime %></small>
+                  <% if(block.type==='pending'||block.type==='approved'){ %>
+                    <form method="post" action="/waitlist.php">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <input type="hidden" name="room_id" value="<%= r.id %>">
+                      <input type="hidden" name="reservation_date" value="<%= day.date %>">
+                      <input type="hidden" name="start_time" value="<%= block.startTime %>">
+                      <input type="hidden" name="end_time" value="<%= block.endTime %>">
+                      <button class="waitlist-link" type="submit">Join waitlist</button>
+                    </form>
+                  <% } %>
+                </article>
+              <% }); %>
+              <% day.freeSlots.forEach(function(slot){ %>
+                <% if(r.is_reservable){ %>
+                  <a class="room-week-block is-free" href="/reserve.php?room_id=<%= r.id %>&amp;date=<%= day.date %>&amp;start_time=<%= slot.startTime %>&amp;end_time=<%= slot.endTime %>" style="top:<%= slot.top %>%;height:<%= slot.height %>%">
+                    <strong>Free slot</strong><span>Tap to book</span><small><%= slot.displayTime %></small>
+                  </a>
+                <% } else { %>
+                  <div class="room-week-block is-unavailable" style="top:<%= slot.top %>%;height:<%= slot.height %>%"><strong>Unavailable</strong></div>
+                <% } %>
+              <% }); %>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="room-layout">
+    <div class="room-photo"><% if(r.image){ %><img src="<%= r.image %>" alt="<%= r.name %> photo"><% } else { %><div class="room-photo-empty">Photo unavailable</div><% } %></div>
+    <div class="room-info">
+      <div class="room-facts">
+        <div><span>Floor</span><b><%= r.floor || '-' %></b></div>
+        <div><span>Type</span><b><%= r.room_type || '-' %></b></div>
+        <div><span>Capacity</span><b><%= r.capacity %> people</b></div>
+        <div><span>Hours</span><b><%= String(r.operating_start).slice(0,5) %> &ndash; <%= String(r.operating_end).slice(0,5) %></b></div>
+        <div><span>Status</span><b><span class="reservation-status-badge status-<%= r.is_maintenance_now?'maintenance':r.is_reservable?'available':r.status %>"><%= r.is_maintenance_now?'Under Maintenance':r.is_reservable?'Available':r.status %></span></b></div>
+      </div>
+      <% if(r.description){ %><div class="room-desc"><h2>About this space</h2><p><%= r.description %></p></div><% } %>
+      <% if(r.maintenance_start_date){ %><div class="public-maintenance-window"><strong><%= r.is_maintenance_now?'Under Maintenance':'Upcoming Maintenance' %></strong><% if(!r.is_maintenance_now){ %><span>Maintenance is scheduled <b><%= maintenanceTimingLabel(r.maintenance_start_iso,today) %></b> at <b><%= r.maintenance_start_time %></b>.</span><% } %><span><b>Maintenance date:</b> <%= r.maintenance_start_date %></span><span><b>Start time:</b> <%= r.maintenance_start_time %></span><% if(r.maintenance_end_date!==r.maintenance_start_date){ %><span><b>End date:</b> <%= r.maintenance_end_date %></span><% } %><span><b>End time:</b> <%= r.maintenance_end_time %></span><span><b>Duration:</b> <%= maintenanceDurationLabel(r.maintenance_duration) %></span><small><%= r.is_maintenance_now?'This room cannot be reserved during this time.':'This room will be unavailable during this scheduled period.' %></small></div><% } %>
+      <% if(r.has_reservation_tomorrow){ %><div class="public-maintenance-window public-reservation-notice" role="status"><strong>Reservation tomorrow</strong><span>This space has a reservation tomorrow. Other time slots may still be available.</span></div><% } %>
+      <% if(r.is_reservable){ %><a class="button room-cta" href="/reserve.php?room_id=<%= r.id %>">Reserve this room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/user-footer') %>

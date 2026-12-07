@@ -1,0 +1,45 @@
+<%- include('partials/public-header') %>
+<div class="auth-layout auth-layout-register">
+  <section class="auth-visual" aria-label="CampuSlot account verification">
+    <a class="auth-brand" href="/index.php" aria-label="CampuSlot home">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <span>CampuSlot</span>
+    </a>
+    <div class="auth-story">
+      <span class="auth-eyebrow">One more step</span>
+      <h1>Verify your email<br>to finish signing up.</h1>
+      <p>Enter the six-digit code sent to your email address to activate your CampuSlot account.</p>
+    </div>
+  </section>
+
+  <section class="auth-main auth-main-register">
+    <div class="auth-top-actions"><%- include('partials/theme-toggle') %><a class="auth-top-link" href="/register.php">Back to registration</a></div>
+    <div class="auth-card auth-card-register">
+      <h1 class="auth-title">Check your inbox</h1>
+      <p class="auth-intro">We sent a verification code to <strong><%= email %></strong>.</p>
+
+      <% if (flash && flash.error) { %>
+        <div class="alert error" role="alert"><%= flash.error %></div>
+      <% } %>
+      <% if (flash && flash.success) { %>
+        <div class="alert success" role="status"><%= flash.success %></div>
+      <% } %>
+
+      <form class="auth-form" method="post" action="/register/verify.php">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field auth-field">
+          <label for="verification_code">Six-digit code</label>
+          <input id="verification_code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required autofocus>
+        </div>
+        <button class="auth-submit" type="submit">Verify email <span aria-hidden="true">→</span></button>
+      </form>
+
+      <form class="auth-form" method="post" action="/register/verify/resend.php">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="auth-submit" type="submit" <%= canResend ? '' : 'disabled' %>>Send a new code</button>
+        <% if (!canResend) { %><p class="auth-password-hint">You can request another code in a minute.</p><% } %>
+      </form>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

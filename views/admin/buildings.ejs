@@ -1,0 +1,101 @@
+<%- include('../partials/admin-header') %>
+<div class="admin-management-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">FACILITIES</div>
+      <h1>Manage Buildings</h1>
+    </div>
+    <button type="button" class="add-btn js-toggle-form" data-toggle-form="building-form-panel">+ Add</button>
+  </div>
+
+  <% if (flash && flash.error) { %><div class="alert error flash-error"><%= flash.error %></div><% } %>
+  <% if (flash && flash.success) { %><div class="alert success flash-success"><%= flash.success %></div><% } %>
+
+  <div id="building-form-panel" class="admin-form-panel <%= edit ? 'is-open' : '' %>">
+    <h2><%= edit ? 'Edit Building' : 'Add Building' %></h2>
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="id" value="<%= edit?.id || 0 %>">
+      <div class="form-grid">
+        <div class="field">
+          <label>Building Name</label>
+          <input name="name" value="<%= edit?.name || '' %>" required>
+        </div>
+        <div class="field">
+          <label>Building Code</label>
+          <input name="code" value="<%= edit?.code || '' %>" required>
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input name="location" value="<%= edit?.location || '' %>">
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select name="status">
+            <option value="active" <%= (edit?.status || 'active') === 'active' ? 'selected' : '' %>>Active</option>
+            <option value="inactive" <%= edit?.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea name="description"><%= edit?.description || '' %></textarea>
+        </div>
+        <div class="field full">
+          <label>Building Photo</label>
+          <% if (edit && edit.image) { %>
+            <div style="margin-bottom:10px">
+              <img src="<%= edit.image %>" alt="Current photo" style="height:100px;border-radius:8px;object-fit:cover;border:1px solid #e2e8f0">
+              <p style="font-size:.78rem;color:#474c54;margin:4px 0 0">Current photo. Upload a new one to replace it.</p>
+            </div>
+          <% } %>
+          <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp">
+          <p style="font-size:.75rem;color:#474c54;margin:4px 0 0">JPG, PNG, GIF or WebP. Max 10MB.</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn"><%= edit ? 'Save Changes' : 'Save Building' %></button>
+        <% if (edit) { %>
+          <a href="/admin/buildings.php" class="secondary-btn">Cancel</a>
+        <% } %>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table buildings-table">
+      <tr>
+        <th>Photo</th>
+        <th>ID</th>
+        <th>Building</th>
+        <th>Code</th>
+        <th>Rooms</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+      <% rows.forEach(r => { %>
+        <tr>
+          <td><% if(r.image){ %><img src="<%= r.image %>" style="height:40px;width:56px;object-fit:cover;border-radius:6px"><% } else { %><span style="color:#9ca4af;font-size:.75rem">No photo</span><% } %></td>
+          <td><%= r.id %></td>
+          <td><strong><%= r.name %></strong></td>
+          <td><%= r.code %></td>
+          <td><%= r.room_count %></td>
+          <td><%= r.status %></td>
+          <td>
+            <div class="action-group building-actions">
+              <a href="/admin/building-view.php?id=<%= r.id %>" class="action-btn">View Rooms</a>
+              <a href="?edit=<%= r.id %>" class="action-btn edit-btn">Edit</a>
+              <form method="post" onsubmit="return confirm('Delete this building?');">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="<%= r.id %>">
+                <button type="submit" class="action-btn delete-btn">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

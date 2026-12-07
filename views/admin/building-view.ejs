@@ -1,0 +1,246 @@
+<%- include('../partials/admin-header') %>
+<%
+  var labTypes = ['Laboratory','Computer Laboratory','Engineering Laboratory','Innovation Laboratory','Networking Laboratory','Research Laboratory','Science Laboratory'];
+  var roomsList = rooms.filter(function(room){ return !labTypes.includes(room.room_type); });
+  var labsList = rooms.filter(function(room){ return labTypes.includes(room.room_type); });
+  function isLaboratory(room){ return labTypes.includes(room.room_type); }
+  var availableCount = rooms.filter(function(room){ return room.status === 'available'; }).length;
+  var totalCapacity = rooms.reduce(function(total, room){ return total + (Number(room.capacity) || 0); }, 0);
+  var statusLabel = { available: 'Available', maintenance: 'Maintenance', unavailable: 'Unavailable' };
+%>
+<div class="admin-management-page building-detail-page">
+  <div class="admin-panel-topbar building-detail-topbar">
+    <div>
+      <div class="admin-kicker building-breadcrumb">
+        <a href="/admin/buildings.php">Buildings</a>
+        <span aria-hidden="true">›</span>
+        <span><%= building.name %></span>
+      </div>
+      <h1><%= building.name %></h1>
+      <div class="building-detail-tags">
+        <% if(building.code){ %><span>▦ <%= building.code %></span><% } %>
+        <% if(building.location){ %><span>⌖ <%= building.location %></span><% } %>
+        <span>▣ <%= rooms.length %> spaces</span>
+      </div>
+    </div>
+    <div class="action-group building-detail-actions">
+      <a href="/admin/rooms.php?from_building=<%= building.id %>&amp;new_type=Room" class="add-btn">+ Add room</a>
+      <a href="/admin/rooms.php?from_building=<%= building.id %>&amp;new_type=Laboratory" class="add-btn">+ Add laboratory</a>
+      <a href="/admin/buildings.php" class="secondary-btn">← Back</a>
+    </div>
+  </div>
+
+  <section class="building-overview" aria-label="Building overview">
+    <div class="building-cover">
+      <% if(building.image){ %>
+        <img src="<%= building.image %>" alt="<%= building.name %>">
+      <% } else { %>
+        <div class="building-cover-placeholder" aria-label="No building photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01"/></svg>
+          <span>No building photo</span>
+        </div>
+      <% } %>
+    </div>
+    <div class="building-about card">
+      <span class="building-overline">About this building</span>
+      <p><%= building.description || 'Room and laboratory spaces available in this building.' %></p>
+      <% if(building.location){ %><span class="building-location">⌖ <%= building.location %></span><% } %>
+    </div>
+  </section>
+
+  <section class="building-stat-grid" aria-label="Building statistics">
+    <div class="building-stat-card stat-spaces">
+      <span class="building-stat-icon" aria-hidden="true">▦</span>
+      <div><small>Total spaces</small><strong><%= rooms.length %></strong><span>Rooms and laboratories</span></div>
+    </div>
+    <div class="building-stat-card stat-labs">
+      <span class="building-stat-icon" aria-hidden="true">♧</span>
+      <div><small>Laboratories</small><strong><%= labsList.length %></strong><span>Specialized lab spaces</span></div>
+    </div>
+    <div class="building-stat-card stat-available">
+      <span class="building-stat-icon" aria-hidden="true">◷</span>
+      <div><small>Available</small><strong><%= availableCount %></strong><span>Open for reservations</span></div>
+    </div>
+    <div class="building-stat-card stat-capacity">
+      <span class="building-stat-icon" aria-hidden="true">♙</span>
+      <div><small>Total capacity</small><strong><%= totalCapacity.toLocaleString() %></strong><span>Across all spaces</span></div>
+    </div>
+  </section>
+
+  <% if (flash && flash.error) { %><div class="alert error flash-error"><%= flash.error %></div><% } %>
+  <% if (flash && flash.success) { %><div class="alert success flash-success"><%= flash.success %></div><% } %>
+
+  <section class="building-spaces-panel" aria-label="Rooms and laboratories">
+    <div class="building-space-toolbar">
+      <div class="building-space-tabs" role="group" aria-label="Filter spaces">
+        <button type="button" class="building-filter is-active" data-building-filter="all" aria-pressed="true">All <span><%= rooms.length %></span></button>
+        <button type="button" class="building-filter" data-building-filter="room" aria-pressed="false">Rooms <span><%= roomsList.length %></span></button>
+        <button type="button" class="building-filter" data-building-filter="lab" aria-pressed="false">Laboratories <span><%= labsList.length %></span></button>
+      </div>
+      <label class="building-space-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input type="search" id="buildingSpaceSearch" placeholder="Search name, room no. or floor" aria-label="Search rooms and laboratories">
+      </label>
+      <div class="building-view-toggle" role="group" aria-label="Choose space layout">
+        <button type="button" class="is-active" data-building-view="grid" aria-label="Grid view" aria-pressed="true">▦</button>
+        <button type="button" data-building-view="list" aria-label="List view" aria-pressed="false">☷</button>
+      </div>
+    </div>
+
+    <div class="building-floor-grid">
+    <% floorSections.forEach(function(section){
+      var floorRooms = rooms.filter(function(room){ return String(room.floor || '').trim().toLocaleLowerCase() === section.key.toLocaleLowerCase(); }).sort(function(a,b){ return String(a.room_number || '').localeCompare(String(b.room_number || ''), undefined, {numeric:true,sensitivity:'base'}); });
+    %>
+      <section class="building-space-section building-floor-section" data-building-floor="<%= section.number %>">
+        <div class="building-section-heading">
+          <div>
+            <span class="building-section-icon" aria-hidden="true">⌂</span>
+            <h2><%= section.label %></h2>
+            <span class="building-section-count"><%= floorRooms.length %></span>
+          </div>
+        </div>
+
+        <% if(!floorRooms.length){ %>
+          <div class="building-empty-state"><span aria-hidden="true">⌂</span><p>No spaces on this floor yet.</p></div>
+        <% } else { %>
+          <% if(floorRooms.length > 1){ %>
+            <div class="building-floor-scroll-controls" data-floor-scroll-controls="floorRooms<%= section.number %>">
+              <span>Rooms &amp; laboratories</span>
+              <div>
+                <button type="button" data-floor-scroll="-1" data-floor-scroll-target="floorRooms<%= section.number %>" aria-label="Show previous spaces on <%= section.label %>" aria-controls="floorRooms<%= section.number %>">‹</button>
+                <button type="button" data-floor-scroll="1" data-floor-scroll-target="floorRooms<%= section.number %>" aria-label="Show next spaces on <%= section.label %>" aria-controls="floorRooms<%= section.number %>">›</button>
+              </div>
+            </div>
+          <% } %>
+          <div class="building-room-grid building-floor-room-scroll" id="floorRooms<%= section.number %>" tabindex="0" aria-label="<%= section.label %> rooms and laboratories">
+            <% floorRooms.forEach(function(room){ %>
+              <article id="space-<%= room.id %>" class="building-room-card" data-space-card data-space-kind="<%= isLaboratory(room) ? 'lab' : 'room' %>" data-space-search="<%= [room.name, room.room_number, room.floor, room.room_type].filter(Boolean).join(' ').toLowerCase() %>">
+                <div class="building-room-photo">
+                  <% if(room.image){ %>
+                    <img src="<%= room.image %>" alt="<%= room.name %>" loading="lazy">
+                  <% } else { %>
+                    <div class="building-room-placeholder">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01"/></svg>
+                      <span>No photo yet</span>
+                    </div>
+                  <% } %>
+                  <span class="building-room-number">Room <%= room.room_number %></span>
+                  <span class="building-room-status status-<%= room.status || 'unavailable' %>"><%= statusLabel[room.status] || room.status || 'Unavailable' %></span>
+                </div>
+                <div class="building-room-content">
+                  <h3><%= room.name %></h3>
+                  <span class="building-room-type"><%= room.room_type || 'Room' %></span>
+                  <% if(room.description){ %><p class="building-room-description"><%= room.description %></p><% } %>
+                  <div class="building-room-meta">
+                    <span><b aria-hidden="true">⌂</b> <%= room.floor || 'Floor not set' %></span>
+                    <span><b aria-hidden="true">♙</b> Up to <%= room.capacity %></span>
+                  </div>
+                  <div class="building-room-actions">
+                    <a href="/admin/rooms.php?edit=<%= room.id %>&amp;from_building=<%= building.id %>" class="action-btn edit-btn">✎ &nbsp;Edit</a>
+                    <form method="post" action="/admin/rooms.php" onsubmit="return confirm('Delete this room? This cannot be undone.')">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <input type="hidden" name="action" value="delete">
+                      <input type="hidden" name="id" value="<%= room.id %>">
+                      <input type="hidden" name="from_building" value="<%= building.id %>">
+                      <button type="submit" class="action-btn delete-btn">▤ &nbsp;Delete</button>
+                    </form>
+                  </div>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    <% }) %>
+    </div>
+    <p class="building-no-filter-results" id="buildingNoFilterResults" hidden>No spaces match your search.</p>
+  </section>
+</div>
+<script>
+  (function(){
+    var panel = document.querySelector('.building-spaces-panel');
+    if (!panel) return;
+    var filter = 'all';
+    var search = document.getElementById('buildingSpaceSearch');
+    var noResults = document.getElementById('buildingNoFilterResults');
+    var sections = Array.from(panel.querySelectorAll('[data-building-floor]'));
+    var floorScrollButtons = Array.from(panel.querySelectorAll('[data-floor-scroll]'));
+
+    function updateFloorScrollButtons(){
+      floorScrollButtons.forEach(function(button){
+        var scroller = document.getElementById(button.dataset.floorScrollTarget);
+        var maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        var direction = Number(button.dataset.floorScroll);
+        button.disabled = direction < 0 ? scroller.scrollLeft <= 1 : scroller.scrollLeft >= maxScroll - 1;
+        if (direction > 0) {
+          var controls = panel.querySelector('[data-floor-scroll-controls="' + button.dataset.floorScrollTarget + '"]');
+          controls.hidden = maxScroll <= 1;
+        }
+      });
+    }
+
+    function updateSpaces(){
+      var query = (search.value || '').trim().toLowerCase();
+      var visibleTotal = 0;
+      sections.forEach(function(section){
+        var sectionVisible = 0;
+        section.querySelectorAll('[data-space-card]').forEach(function(card){
+          var visible = (filter === 'all' || filter === card.dataset.spaceKind) && (!query || card.dataset.spaceSearch.includes(query));
+          card.hidden = !visible;
+          if (visible) { sectionVisible++; visibleTotal++; }
+        });
+        section.hidden = (filter !== 'all' || query.length > 0) && sectionVisible === 0;
+      });
+      noResults.hidden = !(query && visibleTotal === 0);
+      updateFloorScrollButtons();
+    }
+
+    floorScrollButtons.forEach(function(button){
+      button.addEventListener('click', function(){
+        var scroller = document.getElementById(button.dataset.floorScrollTarget);
+        scroller.scrollBy({
+          left: Number(button.dataset.floorScroll) * scroller.clientWidth * 0.85,
+          behavior: 'smooth'
+        });
+      });
+    });
+    panel.querySelectorAll('.building-floor-room-scroll').forEach(function(scroller){
+      scroller.addEventListener('scroll', updateFloorScrollButtons, { passive: true });
+    });
+    window.addEventListener('resize', updateFloorScrollButtons);
+    panel.querySelectorAll('[data-building-filter]').forEach(function(button){
+      button.addEventListener('click', function(){
+        filter = button.dataset.buildingFilter;
+        panel.querySelectorAll('[data-building-filter]').forEach(function(item){
+          var active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        updateSpaces();
+      });
+    });
+    panel.querySelectorAll('[data-building-view]').forEach(function(button){
+      button.addEventListener('click', function(){
+        var list = button.dataset.buildingView === 'list';
+        panel.classList.toggle('is-list-view', list);
+        panel.querySelectorAll('[data-building-view]').forEach(function(item){
+          var active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+    search.addEventListener('input', updateSpaces);
+    updateSpaces();
+    var savedRoomId = new URLSearchParams(window.location.search).get('saved_room');
+    if (/^\d+$/.test(savedRoomId || '')) {
+      var savedCard = document.getElementById('space-' + savedRoomId);
+      if (savedCard && panel.contains(savedCard)) {
+        panel.querySelector('[data-building-filter="' + savedCard.dataset.spaceKind + '"]').click();
+        savedCard.classList.add('is-recently-saved');
+        savedCard.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      }
+    }
+  }());
+</script>
+<%- include('../partials/footer') %>

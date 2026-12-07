@@ -1,0 +1,95 @@
+<%- include('partials/public-header') %>
+<%
+  var _b = (typeof buildings !== 'undefined' && buildings) ? buildings : [];
+  var _r = (typeof rooms !== 'undefined' && rooms) ? rooms : [];
+  var _roomTotal = _b.reduce(function(n, x){ return n + Number(x.room_count || 0); }, 0);
+  var _imgs = _b.filter(function(x){ return x.image; }).map(function(x){ return x.image; });
+  _r.forEach(function(x){ if (x.image && _imgs.indexOf(x.image) === -1) _imgs.push(x.image); });
+  var _photo1 = _imgs[0] || '/assets/images/hero-bg.png';
+  var _photo2 = _imgs[1] || _imgs[0] || '/assets/images/hero-bg.png';
+%>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="sz-hero" data-nav-section="home">
+  <div class="sz-hero-bg" aria-hidden="true"></div>
+  <div class="sz-hero-grid">
+    <div>
+      <h1><span class="ln"><span>Reserve the right room</span></span><span class="ln"><span>for your activity.</span></span></h1>
+      <p class="lead">Easily find and reserve classrooms, laboratories, and academic facilities based on your schedule and requirements.</p>
+      <div class="sz-cta-row">
+        <a class="sz-btn gold" href="/search.php?require_login=1">Find available rooms</a>
+        <a class="sz-btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="sz-section sz-about landing-section" data-nav-section="about">
+  <div class="sz-wrap sz-about-grid">
+    <div>
+      <h2 class="sz-h2">Manage room bookings with ease.</h2>
+      <p class="sz-sub">CampuSlot is a centralized reservation platform that helps students, faculty, and authorized users discover available classrooms and laboratories, then schedule reservations efficiently and without the usual office delays.</p>
+    </div>
+    <div class="sz-stats">
+      <div class="sz-stat"><b data-count="<%= _roomTotal %>">0</b><span>rooms and laboratories you can reserve online</span></div>
+      <div class="sz-stat"><b data-count="<%= _b.length %>">0</b><span>campus buildings</span></div>
+      <div class="sz-stat"><b data-count="4">0</b><span>steps from search to confirmation</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="sz-section sz-services landing-section" data-nav-section="services">
+  <div class="sz-wrap">
+    <h2 class="sz-h2">Everything you need for room and lab reservations</h2>
+    <div class="sz-svc-grid">
+      <article class="sz-svc"><span class="sheen"></span><div class="sz-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h3>Room &amp; laboratory search</h3><p>Find available classrooms and laboratories for your preferred date and need.</p></article>
+      <article class="sz-svc"><span class="sheen"></span><div class="sz-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Real-time availability</h3><p>Check whether a space is available within your selected schedule and time slot.</p></article>
+      <article class="sz-svc"><span class="sheen"></span><div class="sz-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></div><h3>Online reservation</h3><p>Reserve a room without manually visiting an office or waiting in line.</p></article>
+      <article class="sz-svc"><span class="sheen"></span><div class="sz-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Reservation notifications</h3><p>Receive updates about reservation status, approvals, and changes.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="sz-section sz-how landing-section" data-nav-section="how">
+  <div class="sz-wrap">
+    <h2 class="sz-h2">Reserve in four simple steps</h2>
+    <p class="sz-sub">Tap a step to see exactly what you will do on screen. Reservations are free — there is no booking fee for rooms or laboratories.</p>
+
+    <div class="sz-how-grid">
+      <%- include('partials/how-art', {photo: _photo1}) %>
+
+      <ol class="sz-steps">
+        <span class="sz-steps-fill" aria-hidden="true"></span>
+        <li class="sz-step on" tabindex="0"><span class="n">1</span><div><h3>Search</h3><p>Filter rooms and laboratories by building, type, and schedule.</p></div></li>
+        <li class="sz-step" tabindex="0"><span class="n">2</span><div><h3>Select room</h3><p>Choose the room that best fits your class, event, or activity.</p></div></li>
+        <li class="sz-step" tabindex="0"><span class="n">3</span><div><h3>Reserve</h3><p>Submit your reservation details and request approval — no payment is required to book the room.</p></div></li>
+        <li class="sz-step" tabindex="0"><span class="n">4</span><div><h3>Confirm</h3><p>Receive updates and confirmation once the request is approved.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / CTA ============ -->
+<section id="contact" class="sz-cta landing-section" data-nav-section="contact">
+  <div class="sz-cta-box">
+    <div style="position:relative;z-index:1">
+      <h2>Ready to reserve a room?</h2>
+      <p>Find an available classroom or laboratory and make your reservation today. Not sure where to start? Ask the assistant in the corner.</p>
+    </div>
+    <div class="sz-cta-row" style="opacity:1;animation:none;position:relative;z-index:1">
+      <a class="sz-btn gold" href="/search.php?require_login=1">Find available rooms</a>
+      <a class="sz-btn ghost" href="#" data-open-chat data-chat-message="I want to reserve a room">Ask the assistant</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sz-footer">
+  <a class="sz-brand" href="/index.php"><img src="/assets/images/logo-mark.svg" alt="" width="30" height="30"><span class="sz-wordmark">CampuSlot</span></a>
+  <span>Room &amp; Laboratory Reservation System</span>
+</footer>
+</body></html>

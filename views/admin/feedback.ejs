@@ -1,0 +1,185 @@
+<%- include('../partials/admin-header') %>
+<div class="admin-management-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">FEEDBACK &amp; ISSUES</div>
+      <h1>Customer Experience &amp; Facility Reports</h1>
+      <p class="muted">Read what users say about the rooms, and follow up on reported problems.</p>
+    </div>
+  </div>
+  <% if (flash && flash.error) { %><div class="alert error flash-error" role="alert"><%= flash.error %></div><% } %>
+  <% if (flash && flash.success) { %><div class="alert success flash-success" role="status"><%= flash.success %></div><% } %>
+
+  <section class="ad-kpis ad-kpis-4" aria-label="Feedback summary">
+    <div class="ad-kpi k-blue"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><p>Total feedback</p><strong data-count="<%= summary.totalFeedback %>"><%= summary.totalFeedback %></strong><small>Comments and ratings</small></div></div>
+    <div class="ad-kpi k-teal"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><p>Issues reported</p><strong data-count="<%= summary.totalIssues %>"><%= summary.totalIssues %></strong><small>All time</small></div></div>
+    <div class="ad-kpi k-gold"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><p>Pending issues</p><strong data-count="<%= summary.pendingIssues %>"><%= summary.pendingIssues %></strong><small>Open or in progress</small></div></div>
+    <div class="ad-kpi k-blue"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg></span><div><p>Resolved issues</p><strong data-count="<%= summary.resolvedIssues %>"><%= summary.resolvedIssues %></strong><small>Closed out</small></div></div>
+  </section>
+
+    <nav class="admin-tabs" aria-label="Feedback sections">
+      <a class="<%= tab === 'feedback' ? 'is-active' : '' %>" href="/admin/feedback.php?tab=feedback" <%= tab === 'feedback' ? 'aria-current="page"' : '' %>><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Feedback</a>
+      <a class="<%= tab === 'issues' ? 'is-active' : '' %>" href="/admin/feedback.php?tab=issues" <%= tab === 'issues' ? 'aria-current="page"' : '' %>><svg viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>Issues</a>
+    </nav>
+
+  <section class="ad-panel">
+
+    <% if(tab === 'feedback'){ %>
+      <div class="ad-toolbar">
+        <div class="ad-toolbar-row">
+          <div class="ad-rating"><span>Average rating</span><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><%= ratingSummary.avg_rating %> <small>/ 5</small></strong></div>
+        </div>
+        <div class="ad-toolbar-row">
+          <form method="get" class="ad-filter">
+            <input type="hidden" name="tab" value="feedback">
+            <input type="search" name="search" value="<%= search %>" placeholder="Search user / room / feedback..." style="padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;min-width:260px;">
+            <select name="rating">
+              <option value="">All Ratings</option>
+              <option value="5" <%= ratingFilter === '5' ? 'selected' : '' %>>5 Stars</option>
+              <option value="4" <%= ratingFilter === '4' ? 'selected' : '' %>>4 Stars</option>
+              <option value="3" <%= ratingFilter === '3' ? 'selected' : '' %>>3 Stars</option>
+              <option value="2" <%= ratingFilter === '2' ? 'selected' : '' %>>2 Stars</option>
+              <option value="1" <%= ratingFilter === '1' ? 'selected' : '' %>>1 Star</option>
+            </select>
+            <button type="submit" class="primary-btn">Filter</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Room / Lab</th>
+              <th>Rating</th>
+              <th>Feedback</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if(!feedbackRows || feedbackRows.length === 0){ %>
+              <tr><td colspan="6" class="ad-empty-row">No feedback found.</td></tr>
+            <% } else { %>
+              <% feedbackRows.forEach(function(item){ %>
+                <tr>
+                  <td><strong><%= item.user_name %></strong></td>
+                  <td><%= item.room_name || '—' %></td>
+                  <td>
+                    <span class="stars" title="Overall performance: <%= item.rating %>/5"><%= '★'.repeat(item.rating) %><i><%= '★'.repeat(Math.max(0,5-item.rating)) %></i></span>
+                    <% if(item.cleanliness_rating != null || item.comfort_environment_rating != null || item.reservation_process_rating != null){ %>
+                      <small style="display:block;line-height:1.6">
+                        Facility Cleanliness: <%= item.cleanliness_rating == null ? '—' : item.cleanliness_rating + '/5' %><br>
+                        Comfort and Environment: <%= item.comfort_environment_rating == null ? '—' : item.comfort_environment_rating + '/5' %><br>
+                        Reservation Process: <%= item.reservation_process_rating == null ? '—' : item.reservation_process_rating + '/5' %><br>
+                        Overall Satisfaction: <%= item.rating %>/5
+                      </small>
+                    <% } %>
+                  </td>
+                  <td><%= item.comment || 'No comment provided.' %></td>
+                  <td><%= new Date(item.created_at).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}) %>                  </td>
+                  <td>
+                    <div class="action-group">
+                      <form method="post" class="inline-form">
+                        <input type="hidden" name="_csrf" value="<%= csrf %>">
+                        <input type="hidden" name="action" value="delete_feedback">
+                        <input type="hidden" name="id" value="<%= item.id %>">
+                        <input type="hidden" name="tab" value="feedback">
+                        <button class="action-btn delete-btn" type="submit">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="ad-toolbar">
+        <form method="get" class="ad-filter">
+          <input type="hidden" name="tab" value="issues">
+          <input type="search" name="search" value="<%= search %>" placeholder="Search issue / user / room..." style="padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;min-width:270px;">
+          <select name="priority">
+            <option value="">All Priorities</option>
+            <option value="urgent" <%= issuePriority === 'urgent' ? 'selected' : '' %>>Urgent</option>
+            <option value="high" <%= issuePriority === 'high' ? 'selected' : '' %>>High</option>
+            <option value="normal" <%= issuePriority === 'normal' ? 'selected' : '' %>>Normal</option>
+            <option value="low" <%= issuePriority === 'low' ? 'selected' : '' %>>Low</option>
+          </select>
+          <select name="status">
+            <option value="">All Statuses</option>
+            <option value="open" <%= issueStatus === 'open' ? 'selected' : '' %>>Open</option>
+            <option value="in_progress" <%= issueStatus === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="resolved" <%= issueStatus === 'resolved' ? 'selected' : '' %>>Resolved</option>
+            <option value="closed" <%= issueStatus === 'closed' ? 'selected' : '' %>>Closed</option>
+          </select>
+          <button type="submit" class="primary-btn">Filter</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Issue ID</th>
+              <th>Reported By</th>
+              <th>Location</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if(!issueRows || issueRows.length === 0){ %>
+              <tr><td colspan="6" class="ad-empty-row">No issues found.</td></tr>
+            <% } else { %>
+              <% issueRows.forEach(function(item){ %>
+                <tr>
+                  <td><strong>ISS-<%= item.id %></strong></td>
+                  <td><%= item.user_name %></td>
+                  <td><%= item.room_name || 'N/A' %></td>
+                  <td>
+                    <span class="pill pr-<%= item.priority %>"><%= item.priority %></span>
+                  </td>
+                  <td>
+                    <span class="badge issue-status-badge status-<%= item.status %>"><%= String(item.status).replace('_',' ') %></span>
+                  </td>
+                  <td>
+                    <div class="issue-action-group">
+                      <div class="issue-action-links">
+                        <a class="action-btn edit-btn" href="/admin/issue-report.php?id=<%= item.id %>">View</a>
+                        <form method="post" class="inline-form">
+                          <input type="hidden" name="_csrf" value="<%= csrf %>">
+                          <input type="hidden" name="action" value="delete_issue">
+                          <input type="hidden" name="id" value="<%= item.id %>">
+                          <input type="hidden" name="tab" value="issues">
+                          <button class="action-btn delete-btn" type="submit">Delete</button>
+                        </form>
+                      </div>
+                      <form method="post" class="inline-form issue-status-form">
+                        <input type="hidden" name="_csrf" value="<%= csrf %>">
+                        <input type="hidden" name="action" value="issue_status">
+                        <input type="hidden" name="id" value="<%= item.id %>">
+                        <input type="hidden" name="tab" value="issues">
+                        <select name="status">
+                          <option value="open" <%= item.status === 'open' ? 'selected' : '' %>>Open</option>
+                          <option value="in_progress" <%= item.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+                          <option value="resolved" <%= item.status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+                          <option value="closed" <%= item.status === 'closed' ? 'selected' : '' %>>Closed</option>
+                        </select>
+                        <button type="submit" class="action-btn edit-btn">Update</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<div class="container user-notifications-page">
+	<header class="user-page-heading"><div><p class="dashboard-kicker">ACCOUNT</p><h1>Notifications</h1></div></header>
+	<% if(!rows.length){ %>
+		<section class="user-data-panel user-empty-notifications"><h2>You’re all caught up</h2><p>Reservation and issue report updates will appear here.</p></section>
+	<% } else { %>
+		<div class="user-notification-list">
+			<% rows.forEach(function(notification){
+				var notificationDate=new Date(notification.created_at);
+				var ageMinutes=Math.max(0,Math.floor((Date.now()-notificationDate.getTime())/60000));
+				var ageLabel=ageMinutes<1?'Just now':ageMinutes<60?ageMinutes+' minute'+(ageMinutes===1?'':'s')+' ago':ageMinutes<1440?Math.floor(ageMinutes/60)+' hour'+(Math.floor(ageMinutes/60)===1?'':'s')+' ago':Math.floor(ageMinutes/1440)+' day'+(Math.floor(ageMinutes/1440)===1?'':'s')+' ago';
+			%>
+				<article class="user-notification <%= notification.is_read ? '' : 'is-unread' %>">
+					<span class="user-notification-icon" aria-hidden="true">•</span>
+					<div><h2><%= notification.title %></h2><p><%= notification.message %></p><time datetime="<%= notificationDate.toISOString() %>"><%= ageLabel %></time></div>
+				</article>
+			<% }) %>
+		</div>
+	<% } %>
+</div>
+<%- include('partials/user-footer') %>

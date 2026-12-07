@@ -1,0 +1,234 @@
+<%- include('../partials/admin-header') %>
+<% if (flash && flash.error) { %><div class="alert error flash-error"><%= flash.error %></div><% } %>
+<% if (flash && flash.success) { %><div class="alert success flash-success"><%= flash.success %></div><% } %>
+<%
+  var editFloorText = String(edit?.floor || '').trim().toLowerCase();
+  var editFloorMatch = editFloorText.match(/\b([1-4])(?:st|nd|rd|th)?\b/);
+  var editFloorNumber = editFloorText.indexOf('ground') !== -1 ? '1' : (editFloorMatch ? editFloorMatch[1] : ({ first: '1', second: '2', third: '3', fourth: '4' }[editFloorText.split(/\s+/)[0]] || ''));
+  var initialFloorMatch = String(initialFloor || '').match(/\b([1-4])(?:st|nd|rd|th)?\b/);
+  var selectedFloorNumber = edit ? (editFloorNumber || 'not-set') : (initialFloorMatch ? initialFloorMatch[1] : '');
+  var allowedRoomTypes = ['Room','Laboratory','Computer Laboratory'];
+  var editType = edit && edit.room_type ? (allowedRoomTypes.includes(edit.room_type) ? edit.room_type : (/laboratory/i.test(edit.room_type) ? 'Laboratory' : 'Room')) : (initialRoomType || 'Room');
+%>
+<div class="admin-management-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">FACILITIES</div>
+      <h1>Rooms &amp; Laboratories</h1>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="add-btn js-toggle-form" data-toggle-form="room-form-panel" data-room-type="Room">+ Add Room</button>
+      <button type="button" class="add-btn js-toggle-form" data-toggle-form="room-form-panel" data-room-type="Laboratory">+ Add Lab</button>
+    </div>
+  </div>
+
+  <div id="room-form-panel" class="admin-form-panel <%= edit || showRoomForm ? 'is-open' : '' %>">
+    <h2><%= edit ? (edit.room_type && ['Laboratory','Computer Laboratory','Engineering Laboratory','Innovation Laboratory','Networking Laboratory','Research Laboratory','Science Laboratory'].includes(edit.room_type) ? 'Edit Laboratory' : 'Edit Room') : (initialRoomType === 'Laboratory' ? 'Add Laboratory' : 'Add Room') %></h2>
+    <p class="muted">The room ID stays the same when you rename it, so existing reservations remain connected.</p>
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="id" value="<%= edit?.id || 0 %>">
+      <input type="hidden" name="from_building" value="<%= fromBuilding || '' %>">
+      <div class="form-grid">
+        <div class="field">
+          <label>Building</label>
+          <select name="building_id" required>
+            <% buildings.forEach(b => { %>
+              <option value="<%= b.id %>" data-building-code="<%= b.code %>" <%= (edit?.building_id || fromBuilding || 0) == b.id ? 'selected' : '' %>><%= b.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label>Room / Laboratory Name</label>
+          <input name="name" value="<%= edit?.name || '' %>" required>
+        </div>
+        <div class="field">
+          <label>Room Number</label>
+          <input name="room_number" value="<%= edit?.room_number || '' %>" required>
+        </div>
+        <div class="field">
+          <label>Floor</label>
+          <select name="floor" required>
+            <option value="">Select a floor</option>
+            <option value="not-set" <%= selectedFloorNumber === 'not-set' ? 'selected' : '' %>>Floor not set</option>
+            <% [['1','1st Floor'],['2','2nd Floor'],['3','3rd Floor'],['4','4th Floor']].forEach(function(floor){ %>
+              <option value="<%= floor[0] %>" data-floor-number="<%= floor[0] %>" <%= selectedFloorNumber === floor[0] ? 'selected' : '' %>><%= floor[1] %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select name="room_type" id="roomTypeSelect">
+            <% allowedRoomTypes.forEach(function(type){ %>
+              <option value="<%= type %>" <%= editType === type ? 'selected' : '' %>><%= type %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label>Capacity</label>
+          <input type="number" min="1" name="capacity" value="<%= edit?.capacity || 40 %>" required>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select name="status">
+            <% ['available','maintenance','unavailable'].forEach(s => { %>
+              <option <%= (edit?.status || 'available') === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label>Opening Time</label>
+          <input type="time" name="operating_start" value="<%= edit?.operating_start || '07:00:00' %>">
+        </div>
+        <div class="field">
+          <label>Closing Time</label>
+          <input type="time" name="operating_end" value="<%= edit?.operating_end || '21:00:00' %>">
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea name="description"><%= edit?.description || '' %></textarea>
+        </div>
+        <div class="field full">
+          <label>Room / Lab Photo</label>
+          <% if (edit && edit.image) { %>
+            <div style="margin-bottom:10px">
+              <img src="<%= edit.image %>" alt="Current photo" style="height:100px;border-radius:8px;object-fit:cover;border:1px solid #e2e8f0">
+              <p style="font-size:.78rem;color:#474c54;margin:4px 0 0">Current photo. Upload a new one to replace it.</p>
+            </div>
+          <% } %>
+          <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp">
+          <p style="font-size:.75rem;color:#474c54;margin:4px 0 0">JPG, PNG, GIF or WebP. Max 10MB.</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn"><%= edit ? 'Save Changes' : (initialRoomType === 'Laboratory' ? 'Save Laboratory' : 'Save Room') %></button>
+        <% if (edit && fromBuilding) { %>
+          <a href="/admin/building-view.php?id=<%= fromBuilding %>" class="secondary-btn">← Back to Building</a>
+        <% } else if (edit) { %>
+          <a href="/admin/rooms.php" class="secondary-btn">Cancel</a>
+        <% } %>
+      </div>
+    </form>
+  </div>
+
+  <%
+    var labTypes = ['Laboratory','Computer Laboratory','Engineering Laboratory','Innovation Laboratory','Networking Laboratory','Research Laboratory','Science Laboratory'];
+    var roomsList = rows.filter(function(r){ return !labTypes.includes(r.room_type); });
+    var labsList = rows.filter(function(r){ return labTypes.includes(r.room_type); });
+  %>
+
+  <div style="margin-bottom:26px">
+    <h2 style="margin:0 0 12px;font-size:1.2rem">Rooms</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <tr>
+          <th>Photo</th>
+          <th>Room</th>
+          <th>Building</th>
+          <th>Capacity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        <% if (!roomsList.length) { %>
+          <tr><td colspan="6" style="text-align:center;padding:28px;color:#9ca4af">No rooms available.</td></tr>
+        <% } else { %>
+          <% roomsList.forEach(r => { %>
+            <tr>
+              <td><% if(r.image){ %><img src="<%= r.image %>" style="height:40px;width:56px;object-fit:cover;border-radius:6px"><% } else { %><span style="color:#9ca4af;font-size:.75rem">No photo</span><% } %></td>
+              <td><%= r.name %><br><%= r.room_number %></td>
+              <td><%= r.building_name %></td>
+              <td><%= r.capacity %></td>
+              <td><%= r.status %></td>
+              <td>
+                <div class="action-group">
+                  <a href="?edit=<%= r.id %>" class="action-btn edit-btn">Edit</a>
+                  <form method="post" onsubmit="return confirm('Delete this room?');">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="<%= r.id %>">
+                    <button type="submit" class="action-btn delete-btn">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="margin:0 0 12px;font-size:1.2rem">Laboratories</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <tr>
+          <th>Photo</th>
+          <th>Laboratory</th>
+          <th>Building</th>
+          <th>Capacity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        <% if (!labsList.length) { %>
+          <tr><td colspan="6" style="text-align:center;padding:28px;color:#9ca4af">No laboratories available.</td></tr>
+        <% } else { %>
+          <% labsList.forEach(r => { %>
+            <tr>
+              <td><% if(r.image){ %><img src="<%= r.image %>" style="height:40px;width:56px;object-fit:cover;border-radius:6px"><% } else { %><span style="color:#9ca4af;font-size:.75rem">No photo</span><% } %></td>
+              <td><%= r.name %><br><%= r.room_number %></td>
+              <td><%= r.building_name %></td>
+              <td><%= r.capacity %></td>
+              <td><%= r.status %></td>
+              <td>
+                <div class="action-group">
+                  <a href="?edit=<%= r.id %>" class="action-btn edit-btn">Edit</a>
+                  <form method="post" onsubmit="return confirm('Delete this laboratory?');">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="<%= r.id %>">
+                    <button type="submit" class="action-btn delete-btn">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var buildingSelect = document.querySelector('select[name="building_id"]');
+    var floorSelect = document.querySelector('select[name="floor"]');
+    if (!buildingSelect || !floorSelect) return;
+    function updateFloorOptions() {
+      var selectedBuilding = buildingSelect.options[buildingSelect.selectedIndex];
+      var maxFloor = selectedBuilding && selectedBuilding.getAttribute('data-building-code') === 'CTHBM' ? 2 : 4;
+      Array.prototype.forEach.call(floorSelect.options, function (option) {
+        var floorNumber = Number(option.getAttribute('data-floor-number') || 0);
+        option.disabled = floorNumber > maxFloor;
+      });
+      if (floorSelect.selectedOptions[0] && floorSelect.selectedOptions[0].disabled) {
+        floorSelect.value = '';
+      }
+    }
+    buildingSelect.addEventListener('change', updateFloorOptions);
+    updateFloorOptions();
+  }());
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-room-type]');
+    if (!button) return;
+    var panel = document.getElementById('room-form-panel');
+    var select = document.getElementById('roomTypeSelect');
+    if (!panel || !select) return;
+    var type = button.getAttribute('data-room-type') || 'Room';
+    select.value = type;
+    var title = document.querySelector('#room-form-panel h2');
+    if (title) {
+      title.textContent = type === 'Laboratory' ? 'Add Laboratory' : 'Add Room';
+    }
+  });
+</script>
+<%- include('../partials/footer') %>

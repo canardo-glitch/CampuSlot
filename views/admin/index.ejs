@@ -1,0 +1,127 @@
+<%- include('../partials/admin-header') %>
+<%
+  var hr = Number(new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',hour:'numeric',hourCycle:'h23'}).format(new Date()));
+  var greet = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+  var mix = stats.room_mix || {labs:0,rooms:0,other:0};
+  var labsEnd = mix.labs;
+  var roomsEnd = mix.labs + mix.rooms;
+  var maxTotal = Math.max(1, Math.max.apply(null, monthlyStats.map(function(v){ return v.total; })));
+  var monthTotal = monthlyStats.reduce(function(n,v){ return n + Number(v.total||0); }, 0);
+%>
+<div class="ad-page">
+
+  <!-- greeting banner -->
+  <section class="ad-hero">
+    <div class="ad-hero-copy">
+      <p class="ad-eyebrow"><%= new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Manila'}) %></p>
+      <h2><%= greet %>, Admin.</h2>
+      <p class="ad-hero-sub">Here is what is happening across your rooms and laboratories today.</p>
+      <form class="ad-search" method="get" action="/admin/reservations.php" role="search">
+        <label class="visually-hidden" for="dashboardSearch">Search reservations</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="dashboardSearch" name="search" type="search" placeholder="Search reservations, users or rooms">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="ad-hero-actions">
+      <a class="ad-hero-btn gold" href="/admin/reservations.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg>Review reservations</a>
+      <a class="ad-hero-btn" href="/admin/rooms.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Manage rooms</a>
+      <a class="ad-hero-btn" href="/admin/reports.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>View reports</a>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="ad-kpis" aria-label="Reservation overview">
+    <a class="ad-kpi k-blue" href="/admin/rooms.php">
+      <span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-5h6v5"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01"/></svg></span>
+      <div><p>Total rooms &amp; laboratories</p><strong data-count="<%= stats.total_rooms %>"><%= stats.total_rooms %></strong><small>All registered spaces</small></div>
+    </a>
+    <a class="ad-kpi k-gold" href="/admin/rooms.php">
+      <span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+      <div><p>Total labs</p><strong data-count="<%= stats.laboratories %>"><%= stats.laboratories %></strong><small>Laboratory spaces</small></div>
+    </a>
+    <a class="ad-kpi k-rose" href="/admin/reservations.php">
+      <span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span>
+      <div><p>Active bookings</p><strong data-count="<%= stats.active_bookings %>"><%= stats.active_bookings %></strong><small>Pending or approved</small></div>
+    </a>
+    <div class="ad-kpi k-teal">
+      <span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.2"/></svg></span>
+      <div><p>Utilization</p><strong data-count="<%= stats.utilization %>" data-suffix="%"><%= stats.utilization %>%</strong><small>Spaces with pending/approved bookings in <%= monthLabel %></small>
+        <div class="ad-meter" aria-hidden="true"><i style="--w:<%= Math.min(100, Number(stats.utilization)||0) %>%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- chart + donut -->
+  <section class="ad-row ad-row-2">
+    <article class="ad-card">
+      <div class="ad-card-head"><div><h3>Booking statistics</h3><p><%= monthTotal %> bookings in the last 6 months</p></div><span class="ad-chip">Last 6 months</span></div>
+      <div class="ad-bars" role="img" aria-label="Monthly bookings: <%= monthlyStats.map(function(item){ return item.label + ' ' + item.total; }).join(', ') %>">
+        <% monthlyStats.forEach(function(item, i){ %>
+          <div class="ad-bar" style="--h:<%= Math.round(item.total / maxTotal * 100) %>;--i:<%= i %>">
+            <b><%= item.total %></b><i></i><small><%= item.label %></small>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+
+    <article class="ad-card">
+      <div class="ad-card-head"><div><h3>Space type mix</h3><p>Share of all registered spaces by type. Center: spaces with pending/approved bookings in <%= monthLabel %>.</p></div></div>
+      <div class="ad-donut-wrap">
+        <div class="ad-donut" role="img" aria-label="Space type mix: laboratories <%= mix.labs %> percent, classrooms <%= mix.rooms %> percent, other <%= mix.other %> percent. <%= stats.utilization %> percent of spaces have pending or approved bookings in <%= monthLabel %>." style="--labs-end:<%= labsEnd %>%;--rooms-end:<%= roomsEnd %>%"><div><strong><%= stats.utilization %>%</strong><span>spaces booked</span></div></div>
+        <ul class="ad-legend">
+          <li><i class="c1"></i><span>Laboratories</span><strong><%= mix.labs %>%</strong></li>
+          <li><i class="c2"></i><span>Classrooms</span><strong><%= mix.rooms %>%</strong></li>
+          <li><i class="c3"></i><span>Other</span><strong><%= mix.other %>%</strong></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- calendar + recent -->
+  <section class="ad-row ad-row-2b">
+    <article class="ad-card ad-cal">
+      <div class="ad-card-head ad-cal-head">
+        <a href="/admin/index.php?month=<%= previousMonth %>" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+        <h3><%= monthLabel %></h3>
+        <a href="/admin/index.php?month=<%= nextMonth %>" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="ad-cal-grid" aria-label="<%= monthLabel %> calendar">
+        <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(day){ %><span class="wd"><%= day %></span><% }) %>
+        <% calendarCells.forEach(function(cell){ if(!cell){ %><span class="empty"></span><% } else { %>
+          <a class="day <%= cell.selected ? 'is-selected' : '' %> <%= cell.today ? 'is-today' : '' %>" href="/admin/index.php?month=<%= monthValue %>&amp;day=<%= cell.day %>" aria-label="<%= cell.day %> <%= monthLabel %>, <%= cell.count || 0 %> bookings">
+            <span><%= cell.day %></span><% if(cell.count){ %><i><%= cell.count %></i><% } %>
+          </a>
+        <% } }) %>
+      </div>
+      <div class="ad-schedule">
+        <div class="ad-schedule-head"><h4>Schedule &middot; <%= selectedDay %> <%= monthLabel %></h4><a href="/admin/reservations.php">See all</a></div>
+        <% if(!selectedDayReservations.length){ %>
+          <p class="ad-empty">No bookings scheduled for this day.</p>
+        <% } else { selectedDayReservations.slice(0,3).forEach(function(item){ %>
+          <div class="ad-schedule-item">
+            <strong><%= item.room_name %><% if(item.room_number){ %> &middot; <%= item.room_number %><% } %></strong>
+            <span><%= item.start_label %> &ndash; <%= item.end_label %></span>
+          </div>
+        <% }) } %>
+      </div>
+    </article>
+
+    <article class="ad-card">
+      <div class="ad-card-head"><div><h3>Recent reservations</h3><p>Latest requests from users</p></div><a class="ad-link" href="/admin/reservations.php">See all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="ad-list">
+        <% if(!recentReservations.length){ %>
+          <p class="ad-empty">No reservations have been submitted yet.</p>
+        <% } else { recentReservations.forEach(function(item){ %>
+          <a class="ad-row-item" href="/admin/reservations.php">
+            <span class="ad-date"><strong><%= new Date(item.reservation_date).getDate() %></strong><small><%= new Date(item.reservation_date).toLocaleDateString('en-US',{month:'short'}) %></small></span>
+            <span class="ad-row-main"><strong><%= item.room_name %></strong><small><%= item.user_name %> &middot; <%= item.building_name %></small></span>
+            <span class="ad-row-time"><%= String(item.start_time).slice(0,5) %> &ndash; <%= String(item.end_time).slice(0,5) %></span>
+            <span class="booking-status status-<%= item.status %>"><%= item.status %></span>
+          </a>
+        <% }) } %>
+      </div>
+    </article>
+  </section>
+
+</div>
+<%- include('../partials/footer') %>

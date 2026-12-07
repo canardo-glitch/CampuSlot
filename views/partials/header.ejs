@@ -1,0 +1,88 @@
+<% var _userNavBadges = typeof userNavBadges !== 'undefined' && userNavBadges ? userNavBadges : {notifications:0}; %>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page_title || 'CampuSlot' %></title>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/spacezy.css">
+<link rel="stylesheet" href="/assets/css/spacezy-user.css">
+<link rel="stylesheet" href="/assets/css/chatbot.css">
+<link rel="stylesheet" href="/assets/css/theme.css">
+<meta name="csrf-token" content="<%= csrf %>">
+<script src="/assets/js/csrf.js" defer></script>
+</head><body class="user-body">
+<header class="u-topbar">
+  <div class="u-topbar-inner">
+
+    <a class="sz-brand" href="<%= user ? '/dashboard.php' : '/index.php' %>" aria-label="CampuSlot">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <span class="sz-wordmark">CampuSlot</span>
+    </a>
+
+    <nav class="u-nav" id="uNav" aria-label="Main navigation">
+      <span class="u-nav-ind" id="uNavInd" aria-hidden="true"></span>
+      <% if (user) { %>
+        <a class="u-nav-link <%= page_title === 'Dashboard' ? 'active' : '' %>" href="/dashboard.php">Dashboard</a>
+        <a class="u-nav-link <%= ['Buildings & Rooms','Building','Room Details'].includes(page_title) ? 'active' : '' %>" href="/buildings.php">Buildings &amp; rooms</a>
+        <a class="u-nav-link <%= (page_title === 'Availability' || page_title === 'New Reservation') ? 'active' : '' %>" href="/search.php">Availability</a>
+        <a class="u-nav-link <%= page_title === 'My Reservations' || page_title === 'Reservation Details' ? 'active' : '' %>" href="/reservations.php">My reservations</a>
+        <a class="u-nav-link <%= page_title === 'Notifications' ? 'active' : '' %>" href="/notifications.php" aria-label="Notifications<% if(_userNavBadges.notifications>0){ %>, <%= _userNavBadges.notifications %> unread<% } %>">Notifications<% if(_userNavBadges.notifications>0){ %><span class="user-nav-badge"><%= _userNavBadges.notifications>99?'99+':_userNavBadges.notifications %></span><% } %></a>
+      <% } else { %>
+        <a class="u-nav-link" href="/buildings.php">Buildings &amp; rooms</a>
+        <a class="u-nav-link <%= page_title === 'Availability' ? 'active' : '' %>" href="/search.php">Availability</a>
+      <% } %>
+    </nav>
+
+    <div class="u-right">
+      <% if (user) { %>
+      <div class="u-dropdown-wrap">
+        <button class="u-avatar-btn" id="uAccountBtn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="u-avatar"><%= String(user.name || user.email || 'U').trim().charAt(0).toUpperCase() %></span>
+          <span class="nm"><%= String(user.name || 'Account').split(' ')[0] %></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="u-menu" id="uAccountDropdown" role="menu">
+          <div class="u-menu-head"><strong><%= user.name || 'Your account' %></strong><small><%= user.email || '' %></small></div>
+          <a role="menuitem" href="/profile.php">Profile</a>
+          <a role="menuitem" href="/change-password.php">Change password</a>
+          <a role="menuitem" href="/feedback.php">Send feedback</a>
+          <a role="menuitem" href="/report-issue.php">Report an issue</a>
+          <form method="post" action="/logout.php"><input type="hidden" name="_csrf" value="<%= csrf %>"><button type="submit" role="menuitem" class="out">Log out</button></form>
+        </div>
+      </div>
+      <% } else { %>
+      <div class="u-guest">
+        <a class="in" href="/login.php">Log in</a>
+        <a class="up" href="/register.php">Sign up</a>
+      </div>
+      <% } %>
+      <%- include('theme-toggle') %>
+      <button class="u-toggle" id="uToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+<% if(flash && flash.success){ %><div class="alert success"><%= flash.success %></div><% } %>
+<% if(flash && flash.error){ %><div class="alert error"><%= flash.error %></div><% } %>
+<% if(user && user.email){ %>
+<script>
+(function(){
+  try{
+    var key='campuslot_login_emails';
+    var email=<%- JSON.stringify(user.email) %>;
+    var saved=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!Array.isArray(saved))saved=[];
+    saved=saved.filter(function(item){return typeof item==='string'&&item.toLowerCase()!==email.toLowerCase();});
+    saved.unshift(email);
+    localStorage.setItem(key,JSON.stringify(saved.slice(0,5)));
+  }catch(error){}
+})();
+</script>
+<% } %>
+<%- include('chatbot') %>
+<script src="/assets/js/spacezy.js" defer></script>

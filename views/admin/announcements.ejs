@@ -1,0 +1,115 @@
+<%- include('../partials/admin-header') %>
+<div class="admin-management-page">
+
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">
+        <a href="/admin/communications.php">Communications</a>
+        <span>›</span> Announcements
+      </div>
+      <h1>Announcements</h1>
+      <p class="muted">Publish notices for students, faculty and staff, or keep them as drafts.</p>
+    </div>
+    <div class="action-group">
+      <button type="button" class="add-btn js-toggle-form" data-toggle-form="ann-form-panel">+ Create Announcement</button>
+      <a href="/admin/communications.php" class="secondary-btn">← Back</a>
+    </div>
+  </div>
+
+
+  <% var _rows = (typeof rows !== 'undefined' && rows) ? rows : [];
+     var _pub = _rows.filter(function(a){ return a.status === 'published'; }).length;
+     var _draft = _rows.length - _pub; %>
+  <section class="ad-kpis ad-kpis-3" aria-label="Announcement summary">
+    <div class="ad-kpi k-blue"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span><div><p>Total announcements</p><strong data-count="<%= _rows.length %>"><%= _rows.length %></strong><small>All records</small></div></div>
+    <div class="ad-kpi k-teal"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg></span><div><p>Published</p><strong data-count="<%= _pub %>"><%= _pub %></strong><small>Visible to users</small></div></div>
+    <div class="ad-kpi k-gold"><span class="ad-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span><div><p>Drafts</p><strong data-count="<%= _draft %>"><%= _draft %></strong><small>Not published yet</small></div></div>
+  </section>
+
+  <!-- Create form -->
+  <div id="ann-form-panel" class="admin-form-panel">
+    <h2>Create Announcement</h2>
+    <form method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="form-grid">
+        <div class="field full"><label>Title</label><input name="title" placeholder="e.g. Lab Maintenance Notice" required></div>
+        <div class="field full"><label>Message / Content</label><textarea name="content" rows="4" placeholder="Enter your announcement message..." required></textarea></div>
+        <div class="field">
+          <label>Audience</label><select name="audience"><option value="all_users">All Users</option><option value="students">Students</option><option value="faculty">Faculty</option><option value="staff">Staff</option></select>
+        </div>
+        <div class="field">
+          <label>Priority</label><select name="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option></select>
+        </div>
+        <div class="field"><label>Publish Date</label><input type="date" name="publish_date"></div>
+        <div class="field"><label>Expiration Date</label><input type="date" name="expiration_date"></div>
+        <div class="field">
+          <label>Status</label>
+          <select name="status">
+            <option value="published">Publish Now</option>
+            <option value="draft">Save as Draft</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Publish Announcement</button>
+        <button type="button" class="secondary-btn js-toggle-form" data-toggle-form="ann-form-panel">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Announcements list -->
+  <section class="ad-panel">
+  <div class="ad-panel-head"><div class="ad-panel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></div><div><h2>All announcements</h2><p>Newest first.</p></div></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Audience</th>
+          <th>Content Preview</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if(!rows||rows.length===0){ %>
+          <tr><td colspan="6" class="ad-empty-row">No announcements yet.</td></tr>
+        <% } %>
+        <% rows.forEach(function(a){ %>
+          <tr>
+            <td><strong><%= a.title %></strong></td>
+            <td><span class="pill type-chip"><%= a.audience==='all_users'?'All Users':a.audience %></span></td>
+            <td class="cell-preview"><%= a.content.substring(0,80) %><%= a.content.length>80?'…':'' %></td>
+            <td>
+              <span class="badge status-<%= a.status %>">
+                <%= a.status.charAt(0).toUpperCase()+a.status.slice(1) %>
+              </span>
+            </td>
+            <td class="cell-muted"><%= new Date(a.created_at).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}) %></td>
+            <td>
+              <div class="action-group">
+                <form method="post" style="display:inline">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <input type="hidden" name="action" value="toggle">
+                  <input type="hidden" name="id" value="<%= a.id %>">
+                  <input type="hidden" name="status" value="<%= a.status==='published'?'draft':'published' %>">
+                  <button type="submit" class="action-btn edit-btn"><%= a.status==='published'?'Unpublish':'Publish' %></button>
+                </form>
+                <form method="post" onsubmit="return confirm('Delete this announcement?')">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="id" value="<%= a.id %>">
+                  <button type="submit" class="action-btn delete-btn">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  </section>
+
+</div>
+<%- include('../partials/footer') %>

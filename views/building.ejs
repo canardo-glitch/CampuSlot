@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+<%
+  function maintenanceDurationLabel(totalMinutes){
+    var remaining=Number(totalMinutes)||0;
+    var units=[['day',1440],['hour',60],['minute',1]];
+    var parts=[];
+    units.forEach(function(unit){
+      var amount=Math.floor(remaining/unit[1]);
+      if(amount){parts.push(amount+' '+unit[0]+(amount===1?'':'s'));remaining%=unit[1];}
+    });
+    return parts.join(' ')||'Less than a minute';
+  }
+%>
+<main class="container public-building-detail">
+  <header class="user-page-heading"><div><p class="dashboard-kicker">BUILDING</p><h1><%= b.name %></h1><% if(b.location){ %><p class="uph-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><%= b.location %></p><% } %></div><a class="sz-btn ghost" href="/buildings.php">All buildings</a></header>
+
+  <label class="public-floor-filter" for="publicFloorFilter">
+    <span>Browse by floor</span>
+    <select id="publicFloorFilter">
+      <option value="all">All floors</option>
+      <% floorSections.forEach(function(section){ %><option value="<%= section.number %>"><%= section.label %></option><% }) %>
+    </select>
+  </label>
+
+  <div class="public-floor-grid">
+    <% floorSections.forEach(function(section){ var floorRooms=rooms.filter(function(room){ return String(room.floor || '').trim().toLocaleLowerCase()===section.key.toLocaleLowerCase(); }).sort(function(a,b){ return String(a.room_number||'').localeCompare(String(b.room_number||''),undefined,{numeric:true,sensitivity:'base'}); }); %>
+      <section class="public-floor-column" data-public-floor="<%= section.number %>" aria-label="<%= section.label %> rooms and laboratories">
+        <header class="public-floor-heading">
+          <div class="public-floor-heading-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l8-2 8 2v17"/><path d="M9 21v-5h6v5M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg>
+            <div><h2><%= section.label %></h2><p>Rooms &amp; Laboratories</p></div>
+          </div>
+          <span><%= floorRooms.length %></span>
+        </header>
+        <% if(floorRooms.length){ %>
+        <div class="public-floor-scroll-controls" data-public-floor-controls="floorRooms<%= section.number %>">
+          <span>Swipe or Shift + wheel to browse</span>
+          <div>
+            <button type="button" data-public-floor-scroll="-1" data-public-floor-target="floorRooms<%= section.number %>" aria-label="Show previous spaces on <%= section.label %>" aria-controls="floorRooms<%= section.number %>">‹</button>
+            <button type="button" data-public-floor-scroll="1" data-public-floor-target="floorRooms<%= section.number %>" aria-label="Show next spaces on <%= section.label %>" aria-controls="floorRooms<%= section.number %>">›</button>
+          </div>
+        </div>
+        <% } %>
+        <div class="public-floor-room-list" id="floorRooms<%= section.number %>" tabindex="0" aria-label="<%= section.label %> rooms and laboratories">
+          <% if(!floorRooms.length){ %>
+            <p class="public-floor-empty">No spaces on this floor.</p>
+          <% } %>
+          <% floorRooms.forEach(function(r){ %>
+            <article class="public-floor-room">
+              <div class="public-lab-photo-frame">
+                <% if(r.image){ %><img class="public-lab-photo" src="<%= r.image %>" alt="<%= r.name %> photo" loading="lazy"><% } else { %><div class="public-lab-photo-placeholder" aria-hidden="true">Photo unavailable</div><% } %>
+              </div>
+              <h3 title="<%= r.name %>"><%= r.name %></h3>
+              <p class="public-floor-room-meta">Room <%= r.room_number %> · <%= r.room_type %></p>
+              <p class="public-floor-capacity">Capacity: <%= r.capacity %></p>
+              <% if(r.maintenance_start_iso && r.maintenance_start_time && !r.is_maintenance_now){ %>
+                <div class="public-maintenance-window" role="status">
+                  <strong>Upcoming maintenance</strong>
+                  <span>Scheduled <b><%= maintenanceTimingLabel(r.maintenance_start_iso,today) %></b> at <b><%= r.maintenance_start_time %></b>.</span>
+                </div>
+              <% } %>
+              <% if(r.has_reservation_tomorrow){ %>
+                <div class="public-maintenance-window public-reservation-notice" role="status">
+                  <strong>Reservation tomorrow</strong>
+                  <span>This space has a reservation tomorrow. Other time slots may still be available.</span>
+                </div>
+              <% } %>
+              <% if(r.description && !/^Google Drive source:/i.test(String(r.description).trim())){ %><p class="public-floor-description"><%= r.description %></p><% } %>
+              <div class="public-floor-room-footer">
+                <span class="public-floor-status status-<%= r.is_maintenance_now?'maintenance':r.is_reservable?'available':r.status %>"><%= r.is_maintenance_now?'Under Maintenance':r.is_reservable?'Available':r.status %></span>
+                <a href="/room.php?id=<%= r.id %>">View Details</a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% }) %>
+  </div>
+
+ </main>
+<%- include('partials/user-footer') %>

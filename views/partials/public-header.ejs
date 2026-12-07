@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page_title ? page_title + ' | CampuSlot' : 'CampuSlot' %></title>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/spacezy.css">
+<link rel="stylesheet" href="/assets/css/chatbot.css">
+<link rel="stylesheet" href="/assets/css/theme.css">
+<meta name="csrf-token" content="<%= csrf %>">
+<script src="/assets/js/csrf.js" defer></script>
+</head><body class="landing-body <%= (typeof form_action !== 'undefined' || page_title === 'Register') ? 'auth-page' : '' %> <%= typeof is_admin !== 'undefined' && is_admin ? 'admin-login-page' : '' %>">
+
+<header class="lp-header" id="lpHeader">
+  <div class="lp-header-inner">
+
+    <a class="sz-brand lp-brand" href="/index.php" aria-label="CampuSlot home">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <span class="sz-wordmark lp-brand-text">CampuSlot</span>
+    </a>
+
+    <button class="lp-hamburger" id="lpHamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+
+    <nav class="lp-nav" id="lpNav" aria-label="Public navigation">
+      <a class="lp-nav-link" data-section="home" href="/index.php">Home</a>
+      <a class="lp-nav-link" data-section="about" href="<%= (typeof form_action !== 'undefined' || page_title === 'Register') ? '/index.php#about' : '#about' %>">About</a>
+      <a class="lp-nav-link" data-section="services" href="<%= (typeof form_action !== 'undefined' || page_title === 'Register') ? '/index.php#services' : '#services' %>">Services</a>
+      <a class="lp-nav-link" data-section="how" href="<%= (typeof form_action !== 'undefined' || page_title === 'Register') ? '/index.php#how' : '#how' %>">How it works</a>
+      <a class="lp-nav-link" data-section="contact" href="<%= (typeof form_action !== 'undefined' || page_title === 'Register') ? '/index.php#contact' : '#contact' %>">Contact</a>
+    </nav>
+
+    <div class="lp-auth">
+      <a class="lp-login-link" href="/login.php">Log in</a>
+      <a class="lp-signup-link" href="/register.php">Sign up</a>
+      <a class="lp-admin-link" href="/admin/login.php">Admin</a>
+      <%- include('theme-toggle') %>
+    </div>
+
+  </div>
+</header>
+
+<main class="landing-main" style="margin:0;padding:0;overflow-x:hidden">
+<% if(typeof flash !== 'undefined' && flash && flash.success){ %><div class="alert success" style="margin:96px auto 0;max-width:1180px;padding:12px 28px"><%= flash.success %></div><% } %>
+<% if(typeof flash !== 'undefined' && flash && flash.error){ %><div class="alert error" style="margin:96px auto 0;max-width:1180px;padding:12px 28px"><%= flash.error %></div><% } %>
+<%- include('chatbot') %>
+<script src="/assets/js/spacezy.js" defer></script>

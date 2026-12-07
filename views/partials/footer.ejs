@@ -1,0 +1,79 @@
+</main>
+</div>
+</div>
+<footer class="admin-dashboard-footer"><p>CampuSlot • Room &amp; Laboratory Reservation System</p></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const nav = document.querySelector('.admin-side-nav');
+  if (!nav) return;
+
+  const groups = Array.from(nav.querySelectorAll('.admin-nav-group'));
+
+  function setGroupState(group, expanded) {
+    const trigger = group.querySelector('.admin-nav-trigger');
+    const subnav = group.querySelector('.admin-subnav');
+    if (!trigger || !subnav) return;
+    trigger.setAttribute('aria-expanded', String(expanded));
+    group.classList.toggle('collapsed', !expanded);
+    subnav.style.display = expanded ? 'flex' : 'none';
+  }
+
+  function collapseAllGroups(exceptGroup = null) {
+    groups.forEach(function (group) {
+      if (group !== exceptGroup) setGroupState(group, false);
+    });
+  }
+
+  groups.forEach(function (group) {
+    setGroupState(group, false);
+
+    const trigger = group.querySelector('.admin-nav-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      collapseAllGroups(group);
+
+      if (!isExpanded) {
+        setGroupState(group, true);
+        const firstLink = group.querySelector('.admin-subnav a');
+        if (firstLink) {
+          firstLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
+  });
+
+  nav.addEventListener('click', function (event) {
+    const subnavLink = event.target.closest('.admin-subnav-link');
+    if (subnavLink) {
+      const group = subnavLink.closest('.admin-nav-group');
+      if (group) {
+        collapseAllGroups(group);
+        setGroupState(group, true);
+      }
+      return;
+    }
+
+    const topLevelLink = event.target.closest('.admin-nav-item');
+    if (topLevelLink) {
+      collapseAllGroups();
+    }
+  });
+
+  document.querySelectorAll('.js-toggle-form').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const target = document.getElementById(this.dataset.toggleForm);
+      if (!target) return;
+      target.classList.toggle('is-open');
+      if (target.classList.contains('is-open')) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+</script>
+</body></html>

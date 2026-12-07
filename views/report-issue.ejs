@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<div class="container report-issue-page">
+  <header class="user-page-heading"><div><p class="dashboard-kicker">SUPPORT</p><h1><%= issueReport ? 'Your issue report' : 'Report an issue' %></h1><p class="uph-sub"><%= issueReport ? 'Check the latest progress on the issue you reported.' : 'Tell us what went wrong with your reservation and the team will follow up.' %></p></div></header>
+  <div class="ri-facts">
+    <div><span>Reservation</span><b><%= reservation.room_name %></b></div>
+    <div><span>Building</span><b><%= reservation.building_name %></b></div>
+    <div><span>Date</span><b><%= String(reservation.reservation_date).slice(0,10) %></b></div>
+    <div><span>Reservation no.</span><b><%= reservation.reservation_no %></b></div>
+  </div>
+  <div class="card ri-card">
+  <% if(issueReport){ %>
+    <section class="ri-report-status" aria-labelledby="issue-report-status-heading">
+      <div class="ri-report-status-heading">
+        <div><span>Issue status</span><h2 id="issue-report-status-heading"><%= String(issueReport.status).replace('_',' ') %></h2></div>
+        <span class="reservation-status-badge issue-status-badge status-<%= issueReport.status %>"><%= String(issueReport.status).replace('_',' ') %></span>
+      </div>
+      <p class="ri-report-submitted">Submitted <%= new Date(issueReport.created_at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}) %></p>
+      <div class="ri-report-description"><strong><%= issueReport.title || 'Issue reported' %></strong><p><%= issueReport.description %></p></div>
+    </section>
+    <div class="form-actions"><a href="/reservations.php" class="secondary-btn">Back to My Reservations</a></div>
+  <% } else { %>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="reservation_id" value="<%= reservation.id %>">
+    <div class="field"><label>Issue</label><textarea name="description" rows="5" required placeholder="Describe what happened..."></textarea></div>
+    <input type="hidden" name="title" value="Reservation issue">
+    <div class="field"><label>Priority</label><select name="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+    <div class="form-actions"><a href="/reservations.php" class="secondary-btn">Cancel</a><button type="submit" class="primary-btn">Submit report</button></div>
+  </form>
+  <% } %>
+  </div>
+</div>
+<%- include('partials/user-footer') %>

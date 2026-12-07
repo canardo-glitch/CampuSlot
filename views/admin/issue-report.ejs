@@ -1,0 +1,60 @@
+<%- include('../partials/admin-header') %>
+<div class="admin-management-page issue-report-detail-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">ISSUES &amp; FEEDBACK</div>
+      <h1>Issue ISS-<%= issue.id %></h1>
+      <p class="muted">Full report submitted by the user.</p>
+    </div>
+    <a class="secondary-btn" href="/admin/feedback.php?tab=issues">Back to Issues</a>
+  </div>
+
+  <section class="ad-panel">
+    <div class="ad-panel-head">
+      <div>
+        <h2><%= issue.title || 'Reservation issue' %></h2>
+        <p>Submitted <%= new Date(issue.created_at).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}) %></p>
+      </div>
+      <span class="pill pr-<%= issue.priority %>"><%= issue.priority %></span>
+    </div>
+    <dl class="issue-report-detail-grid">
+      <div><dt>Reported by</dt><dd><%= issue.user_name %></dd></div>
+      <div><dt>Email</dt><dd><%= issue.user_email %></dd></div>
+      <div><dt>Contact number</dt><dd><%= issue.user_contact || 'Not provided' %></dd></div>
+      <div><dt>Location</dt><dd><%= [issue.building_name, issue.room_name, issue.room_number ? 'Room ' + issue.room_number : ''].filter(Boolean).join(' · ') || 'No room linked' %></dd></div>
+      <div><dt>Reservation</dt><dd><%= issue.reservation_no || 'Not linked' %></dd></div>
+      <div><dt>Reservation date</dt><dd><%= issue.reservation_date ? new Date(issue.reservation_date).toLocaleDateString('en-PH',{dateStyle:'medium',timeZone:'Asia/Manila'}) : '—' %></dd></div>
+      <div><dt>Reservation time</dt><dd><%= issue.start_time && issue.end_time ? String(issue.start_time).slice(0,5) + ' – ' + String(issue.end_time).slice(0,5) : '—' %></dd></div>
+      <div><dt>Priority</dt><dd><span class="pill pr-<%= issue.priority %>"><%= issue.priority %></span></dd></div>
+      <div><dt>Status</dt><dd><span class="badge issue-status-badge status-<%= issue.status %>"><%= String(issue.status).replace('_',' ') %></span></dd></div>
+    </dl>
+    <section class="issue-report-user-message">
+      <h3>Issue reported by the user</h3>
+      <p><%= issue.description %></p>
+    </section>
+    <div class="issue-report-detail-actions">
+      <form method="post" action="/admin/feedback.php" class="inline-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="action" value="issue_status">
+        <input type="hidden" name="id" value="<%= issue.id %>">
+        <input type="hidden" name="tab" value="issues">
+        <label for="issue-status">Update status</label>
+        <select id="issue-status" name="status">
+          <option value="open" <%= issue.status === 'open' ? 'selected' : '' %>>Open</option>
+          <option value="in_progress" <%= issue.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+          <option value="resolved" <%= issue.status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+          <option value="closed" <%= issue.status === 'closed' ? 'selected' : '' %>>Closed</option>
+        </select>
+        <button type="submit" class="action-btn edit-btn">Update</button>
+      </form>
+      <form method="post" action="/admin/feedback.php" class="inline-form" onsubmit="return confirm('Delete this issue report?')">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="action" value="delete_issue">
+        <input type="hidden" name="id" value="<%= issue.id %>">
+        <input type="hidden" name="tab" value="issues">
+        <button type="submit" class="action-btn delete-btn">Delete report</button>
+      </form>
+    </div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

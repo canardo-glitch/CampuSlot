@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<%
+  function maintenanceDurationLabel(totalMinutes){
+    var remaining=Number(totalMinutes)||0;
+    var units=[['day',1440],['hour',60],['minute',1]];
+    var parts=[];
+    units.forEach(function(unit){
+      var amount=Math.floor(remaining/unit[1]);
+      if(amount){parts.push(amount+' '+unit[0]+(amount===1?'':'s'));remaining%=unit[1];}
+    });
+    return parts.join(' ')||'Less than a minute';
+  }
+%>
+<div class="container reserve-page">
+<header class="user-page-heading"><div><p class="dashboard-kicker">RESERVE</p><h1>Reserve <%= room.name %></h1><p class="uph-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><%= room.building_name %> &middot; Room <%= room.room_number %></p></div></header>
+<div class="reserve-layout">
+<div class="card reserve-form-card">
+  <h2 class="reserve-h2">Reservation details</h2>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="room_id" value="<%= room_id %>">
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" name="reservation_date" value="<%= query.date || '' %>" min="<%= today %>" required></div>
+      <div class="field"><label>Start Time</label><input type="time" name="start_time" value="<%= query.start_time || '' %>" required></div>
+      <div class="field"><label>End Time</label><input type="time" name="end_time" value="<%= query.end_time || '' %>" required></div>
+      <div class="field"><label>Number of Students / Users</label><input type="number" name="people_count" min="1" max="<%= room.capacity %>" step="1" value="<%= query.people_count || query.capacity || '' %>" required></div>
+      <div class="field"><label>Purpose</label><input name="purpose" required></div>
+      <div class="field"><label>Subject/Course</label><input name="subject_course"></div>
+      <div class="field"><label>Instructor</label><input name="instructor"></div>
+      <div class="field"><label>Department</label><input name="department"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin:20px 0 10px">
+      <label for="rulesAgreement" style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;white-space:nowrap">
+        <input id="rulesAgreement" type="checkbox" required>
+        <span>I agree to the laboratory rules and policies.</span>
+      </label>
+    </div>
+    <button class="reserve-submit">Submit reservation</button>
+  </form>
+</div>
+<aside class="reserve-aside">
+  <div class="reserve-room">
+    <% if(room.image){ %><img src="<%= room.image %>" alt="<%= room.name %> photo"><% } %>
+    <div class="reserve-room-body">
+      <h3><%= room.name %></h3>
+      <p><%= room.building_name %> &middot; Room <%= room.room_number %></p>
+      <ul>
+        <li><span>Capacity</span><b><%= room.capacity %> people</b></li>
+        <li><span>Open</span><b><%= String(room.operating_start).slice(0,5) %> &ndash; <%= String(room.operating_end).slice(0,5) %></b></li>
+      </ul>
+      <% if(room.maintenance_start_date){ %><div class="public-maintenance-window"><strong><%= room.is_maintenance_now?'Under Maintenance':'Upcoming Maintenance' %></strong><% if(!room.is_maintenance_now){ %><span>Maintenance is scheduled <b><%= maintenanceTimingLabel(room.maintenance_start_iso,today) %></b> at <b><%= room.maintenance_start_time %></b>.</span><% } %><span><b>Maintenance date:</b> <%= room.maintenance_start_date %></span><span><b>Start time:</b> <%= room.maintenance_start_time %></span><% if(room.maintenance_end_date!==room.maintenance_start_date){ %><span><b>End date:</b> <%= room.maintenance_end_date %></span><% } %><span><b>End time:</b> <%= room.maintenance_end_time %></span><span><b>Duration:</b> <%= maintenanceDurationLabel(room.maintenance_duration) %></span><small><%= room.is_maintenance_now?'This room cannot be reserved during this time.':'This room will be unavailable during this scheduled period.' %></small></div><% } %>
+      <% if(room.has_reservation_tomorrow){ %><div class="public-maintenance-window public-reservation-notice" role="status"><strong>Reservation tomorrow</strong><span>This space has a reservation tomorrow. Other time slots may still be available.</span></div><% } %>
+    </div>
+  </div>
+  <div class="reserve-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><p>Your request starts as <b>pending</b>. You will get a notification once an administrator approves it.</p></div>
+</aside>
+</div>
+</div>
+<%- include('partials/user-footer') %>

@@ -1,0 +1,1047 @@
+/* ==========================================================================
+   SPACEZY ADMIN PART - professional polish (loads after spacezy.css)
+   1 frame  2 dashboard  3 page banners  4 KPI cards  5 panels/tables/forms
+   6 buttons  7 status pills  8 billing + reports  9 reveal motion
+   ========================================================================== */
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 1. FRAME ---------- */
+.admin-dashboard-body{background:var(--sz-paper)}
+.admin-main-panel{background:
+  radial-gradient(900px 360px at 100% -60px,rgba(245,180,0,.09),transparent 70%),
+  radial-gradient(800px 380px at 0% -40px,rgba(31,76,138,.10),transparent 70%),var(--sz-paper)}
+.admin-dashboard-main{max-width:1500px;margin:0 auto;padding:26px 26px 30px}
+.admin-management-page,.admin-dashboard-shell{max-width:none}
+
+/* ---------- 2. DASHBOARD ---------- */
+.ad-page{display:flex;flex-direction:column;gap:22px}
+.ad-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:34px 38px;border-radius:28px;color:#fff;
+  background:linear-gradient(118deg,#0a172a 0%,#0f284a 58%,#1b437a 100%);box-shadow:0 30px 52px -34px rgba(10,23,42,.9)}
+.ad-hero::before{content:"";position:absolute;right:-80px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(245,180,0,.36),transparent 68%);z-index:-1}
+.ad-hero::after{content:"";position:absolute;right:260px;bottom:-90px;width:210px;height:210px;border-radius:50%;border:30px solid rgba(255,255,255,.05);z-index:-1}
+.ad-eyebrow{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--sz-gold)}
+.ad-page .ad-hero h2{margin:0;color:#fff!important;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.06;letter-spacing:-.03em}
+.ad-hero-sub{margin:10px 0 20px;color:rgba(255,255,255,.78);max-width:34em;line-height:1.6}
+.ad-search{display:flex;align-items:center;gap:8px;max-width:520px;padding:6px 6px 6px 16px;background:#fff;border-radius:16px;box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}
+.ad-search svg{width:19px;height:19px;color:var(--sz-muted);flex-shrink:0}
+.ad-search input{flex:1;min-width:0;border:0;background:transparent;height:40px;font-size:.95rem;box-shadow:none;padding:0 4px}
+.ad-search input:focus{box-shadow:none}
+.ad-search button{height:40px;padding:0 20px;border-radius:11px;background:var(--sz-forest)}
+.ad-hero-actions{display:flex;flex-direction:column;gap:10px;min-width:220px}
+.ad-hero-btn{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;font-weight:700;font-size:.92rem;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);transition:transform .2s var(--sz-ease),background .2s ease}
+.ad-hero-btn svg{width:19px;height:19px;flex-shrink:0}
+.ad-hero-btn:hover{background:rgba(255,255,255,.2);transform:translateX(4px)}
+.ad-hero-btn.gold{background:var(--sz-gold);border-color:var(--sz-gold);color:var(--sz-ink);box-shadow:0 14px 26px -14px rgba(245,180,0,.9)}
+.ad-hero-btn.gold:hover{background:#ffc61a}
+@media(max-width:760px){.ad-hero{padding:26px 22px}.ad-hero-actions{flex-direction:row;flex-wrap:wrap;min-width:0;width:100%}.ad-hero-btn{flex:1 1 150px}}
+
+.ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1180px){.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ad-kpis{grid-template-columns:1fr}}
+.ad-kpi{position:relative;display:flex;align-items:flex-start;gap:16px;padding:22px 22px 20px;background:#fff;border:1px solid var(--sz-line);border-radius:22px;box-shadow:var(--sz-shadow);text-decoration:none;color:inherit;overflow:hidden;transition:transform .25s var(--sz-ease),box-shadow .25s ease}
+.ad-kpi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--kc,var(--sz-leaf));transform:scaleX(.25);transform-origin:left;transition:transform .45s var(--sz-ease)}
+a.ad-kpi:hover,.ad-kpi:hover{transform:translateY(-5px);box-shadow:0 26px 40px -26px rgba(10,23,42,.55)}
+.ad-kpi:hover::after{transform:scaleX(1)}
+.ad-kpi-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;background:var(--kb,var(--sz-mint));color:var(--kf,var(--sz-forest));transition:transform .4s var(--sz-ease)}
+.ad-kpi:hover .ad-kpi-ico{transform:rotate(-8deg) scale(1.08)}
+.ad-kpi-ico svg{width:26px;height:26px}
+.ad-kpi p{margin:0;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--sz-muted)}
+.ad-kpi strong{display:block;margin:4px 0 2px;font-family:var(--font-display);font-size:2.3rem;line-height:1.05;letter-spacing:-.04em;color:var(--sz-ink)}
+.ad-kpi small{color:var(--sz-muted);font-size:.84rem}
+.ad-kpi>div{min-width:0;flex:1}
+.k-blue{--kc:#1f4c8a;--kb:#dfe7f3;--kf:#143159}
+.k-gold{--kc:#f5b400;--kb:#fff1c9;--kf:#8a6200}
+.k-rose{--kc:#d9534f;--kb:#fde8e6;--kf:#a23333}
+.k-teal{--kc:#1a519e;--kb:#dbe6f5;--kf:#0e3872}
+.ad-meter{height:8px;border-radius:999px;background:#e4e8ee;margin-top:12px;overflow:hidden}
+.ad-meter i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#1a519e,#2268c9);transform-origin:left;animation:adGrow 1.1s .3s var(--sz-ease) both}
+@keyframes adGrow{from{transform:scaleX(0)}to{transform:none}}
+
+.ad-row{display:grid;gap:20px}
+.ad-row-2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.ad-row-2b{grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr)}
+@media(max-width:1100px){.ad-row-2,.ad-row-2b{grid-template-columns:1fr}}
+.ad-card{background:#fff;border:1px solid var(--sz-line);border-radius:24px;padding:24px 26px;box-shadow:var(--sz-shadow);min-width:0}
+.ad-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ad-card-head h3{margin:0;font-size:1.2rem;letter-spacing:-.02em}
+.ad-card-head p{margin:3px 0 0;font-size:.84rem;color:var(--sz-muted)}
+.ad-chip{padding:6px 12px;border-radius:999px;background:var(--sz-mint-2);border:1px solid var(--sz-line);font-size:.78rem;font-weight:700;color:var(--sz-ink);white-space:nowrap}
+.ad-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.88rem;color:var(--sz-leaf);text-decoration:none;white-space:nowrap}
+.ad-link svg{width:16px;height:16px;transition:transform .2s var(--sz-ease)}
+.ad-link:hover svg{transform:translateX(4px)}
+
+/* bar chart */
+.ad-bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;align-items:end;height:250px;padding:6px 4px 0;background:
+  repeating-linear-gradient(to top,transparent 0 53px,#eaedf2 53px 54px)}
+.ad-bar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.ad-bar i{display:block;width:100%;max-width:54px;height:calc(var(--h) * 1.7px);min-height:6px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#275ca7,#143159);transform-origin:bottom;animation:adBar .9s calc(var(--i) * .08s + .15s) var(--sz-ease) both;transition:filter .2s ease,transform .2s ease}
+.ad-bar:hover i{filter:brightness(1.12) saturate(1.2);background:linear-gradient(180deg,#ffc61a,#f5a800)}
+.ad-bar b{font-family:var(--font-display);font-size:.92rem;color:var(--sz-ink);order:-1;transition:transform .2s ease}
+.ad-bar:hover b{transform:translateY(-3px)}
+.ad-bar small{font-size:.78rem;font-weight:700;color:var(--sz-muted)}
+@keyframes adBar{from{transform:scaleY(0)}to{transform:none}}
+
+/* donut */
+.ad-donut-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.ad-donut{position:relative;width:184px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:conic-gradient(#143159 0 var(--labs-end),#f5b400 var(--labs-end) var(--rooms-end),#c5cdd8 var(--rooms-end) 100%);animation:adSpin 1s var(--sz-ease) both}
+.ad-donut::before{content:"";position:absolute;inset:24px;border-radius:50%;background:#fff}
+.ad-donut div{position:relative;text-align:center}
+.ad-donut strong{display:block;font-family:var(--font-display);font-size:2rem;letter-spacing:-.04em;color:var(--sz-ink);line-height:1}
+.ad-donut span{font-size:.8rem;font-weight:700;color:var(--sz-muted)}
+@keyframes adSpin{from{transform:rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+.ad-legend{list-style:none;margin:0;padding:0;display:grid;gap:12px;min-width:170px;flex:1}
+.ad-legend li{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.ad-legend i{width:12px;height:12px;border-radius:4px;flex-shrink:0}
+.ad-legend .c1{background:#143159}.ad-legend .c2{background:#f5b400}.ad-legend .c3{background:#c5cdd8}
+.ad-legend span{flex:1;color:var(--sz-muted);font-weight:600}
+.ad-legend strong{color:var(--sz-ink)}
+
+/* calendar */
+.ad-cal-head{align-items:center;margin-bottom:14px}
+.ad-cal-head h3{flex:1;text-align:center}
+.ad-cal-head a{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--sz-mint-2);border:1px solid var(--sz-line);color:var(--sz-ink);transition:all .2s var(--sz-ease)}
+.ad-cal-head a:hover{background:var(--sz-ink);color:#fff;border-color:var(--sz-ink)}
+.ad-cal-head svg{width:18px;height:18px}
+.ad-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.ad-cal-grid .wd{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sz-muted);padding:6px 0}
+.ad-cal-grid .empty{height:40px}
+.ad-cal-grid .day{position:relative;height:40px;display:grid;place-items:center;border-radius:12px;font-size:.88rem;font-weight:700;color:var(--sz-ink);text-decoration:none;transition:background .15s ease,transform .15s var(--sz-ease)}
+.ad-cal-grid .day:hover{background:var(--sz-mint);transform:scale(1.08)}
+.ad-cal-grid .day.is-today{box-shadow:inset 0 0 0 2px var(--sz-gold)}
+.ad-cal-grid .day.is-selected{background:var(--sz-ink);color:#fff}
+.ad-cal-grid .day i{position:absolute;top:2px;right:3px;min-width:16px;height:16px;border-radius:999px;background:var(--sz-gold);color:var(--sz-ink);font-style:normal;font-size:.62rem;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.ad-schedule{margin-top:18px;padding-top:16px;border-top:1px dashed var(--sz-line)}
+.ad-schedule-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ad-schedule-head h4{margin:0;font-size:.98rem}
+.ad-schedule-head a{font-size:.84rem;font-weight:700;color:var(--sz-leaf);text-decoration:none}
+.ad-schedule-item{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;margin-bottom:8px;background:var(--sz-mint-2);border-left:4px solid var(--sz-gold);border-radius:12px;font-size:.9rem}
+.ad-schedule-item span{color:var(--sz-muted);font-weight:600;white-space:nowrap}
+.ad-empty{margin:0;padding:22px;text-align:center;color:var(--sz-muted);background:var(--sz-mint-2);border-radius:14px;font-size:.9rem}
+
+/* recent list */
+.ad-list{display:grid;gap:10px}
+.ad-row-item{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:12px 14px;border:1px solid var(--sz-line);border-radius:18px;text-decoration:none;color:inherit;background:#fff;transition:all .22s var(--sz-ease)}
+.ad-row-item:hover{border-color:var(--sz-leaf);transform:translateX(5px);box-shadow:0 14px 24px -20px rgba(10,23,42,.6)}
+.ad-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:15px;background:var(--sz-ink);color:#fff}
+.ad-date strong{font-family:var(--font-display);font-size:1.3rem;line-height:1}
+.ad-date small{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--sz-gold);margin-top:2px}
+.ad-row-main{min-width:0}
+.ad-row-main strong{display:block;color:var(--sz-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-row-main small{display:block;color:var(--sz-muted);font-size:.82rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-row-time{font-weight:700;font-size:.88rem;color:var(--sz-muted);white-space:nowrap}
+@media(max-width:700px){.ad-row-item{grid-template-columns:54px 1fr;}.ad-row-time,.ad-row-item .booking-status{grid-column:2}}
+
+/* ---------- 3. PAGE BANNERS (all other admin pages) ---------- */
+.admin-management-page>.admin-panel-topbar,.admin-management-page .reservations-page-heading,.admin-management-page .reports-heading,.admin-management-page .billing-page-heading{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin:0 0 24px;padding:28px 34px;border-radius:26px;color:#fff;background:linear-gradient(118deg,#0a172a 0%,#0f284a 58%,#1b437a 100%);box-shadow:0 26px 44px -32px rgba(10,23,42,.85)}
+.admin-management-page>.admin-panel-topbar::before,.admin-management-page .reservations-page-heading::before,.admin-management-page .reports-heading::before,.admin-management-page .billing-page-heading::before{
+  content:"";position:absolute;right:-70px;top:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,180,0,.34),transparent 68%);z-index:-1}
+.admin-management-page .admin-kicker{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sz-gold)}
+.admin-management-page>.admin-panel-topbar h1,.reservations-page-heading h1,.reports-heading h1,.billing-page-heading h1{margin:0;color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em;line-height:1.1}
+.admin-management-page>.admin-panel-topbar .muted,.reservations-page-heading .muted,.reports-heading .muted,.reports-heading p,.billing-page-heading .muted,.billing-page-heading p{color:rgba(255,255,255,.78)!important;margin:8px 0 0}
+.admin-panel-topbar .add-btn,.admin-panel-topbar .primary-btn,.admin-panel-topbar button.js-toggle-form,.reports-heading .primary-btn,.billing-page-heading .primary-btn{background:var(--sz-gold);color:var(--sz-ink);box-shadow:0 14px 26px -14px rgba(245,180,0,.9);border:0}
+.admin-panel-topbar .add-btn:hover,.admin-panel-topbar .primary-btn:hover,.admin-panel-topbar button.js-toggle-form:hover{background:#ffc61a}
+.admin-panel-topbar .secondary-btn,.reports-heading .secondary-btn,.billing-page-heading .secondary-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.admin-panel-topbar .secondary-btn:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- 4. KPI CARDS used on other admin pages ---------- */
+.reference-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:6px}
+@media(max-width:1180px){.reference-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reference-metric-grid{grid-template-columns:1fr}}
+.reference-metric-card{position:relative;min-height:0;gap:10px;padding:20px 22px 22px;background:#fff!important;color:var(--sz-ink)!important;border:1px solid var(--sz-line);border-radius:22px;box-shadow:var(--sz-shadow);overflow:hidden;text-decoration:none;filter:none!important;transition:transform .25s var(--sz-ease),box-shadow .25s ease}
+.reference-metric-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--kc);transform:scaleX(.25);transform-origin:left;transition:transform .45s var(--sz-ease)}
+.reference-metric-card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -26px rgba(10,23,42,.55)}
+.reference-metric-card:hover::after{transform:scaleX(1)}
+.reference-metric-title{display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--sz-muted)}
+.metric-symbol{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:var(--kb);color:var(--kf);font-size:1.1rem;font-weight:800;transition:transform .4s var(--sz-ease)}
+.metric-symbol svg{width:22px;height:22px}
+.reference-metric-card:hover .metric-symbol{transform:rotate(-8deg) scale(1.08)}
+.reference-metric-card strong{font-family:var(--font-display);font-size:2.3rem;line-height:1.05;letter-spacing:-.04em;color:var(--sz-ink)!important}
+.reference-metric-card small{color:var(--sz-muted)!important;font-size:.84rem}
+.metric-blue{--kc:#1f4c8a;--kb:#dfe7f3;--kf:#143159}
+.metric-amber{--kc:#f5b400;--kb:#fff1c9;--kf:#8a6200}
+.metric-rose{--kc:#d9534f;--kb:#fde8e6;--kf:#a23333}
+.metric-lilac{--kc:#1a519e;--kb:#dbe6f5;--kf:#0e3872}
+
+/* ---------- 5. PANELS / TABLES / FORMS ---------- */
+.reservation-summary-panel,.reservations-records-panel,.admin-form-panel,.billing-reference-panel,.billing-detail-panel,.report-data-section,.admin-shortcut-panel,.reports-overview-foot,.admin-management-page>.card,.admin-management-page .card{
+  background:#fff!important;color:var(--sz-text)!important;border:1px solid var(--sz-line)!important;border-radius:24px!important;box-shadow:var(--sz-shadow)!important}
+.reservation-summary-panel,.reservations-records-panel,.admin-form-panel,.billing-reference-panel,.report-data-section{padding:24px 26px;margin-bottom:22px}
+.reports-overview-heading h2,.reservations-records-heading h2{margin:0;font-size:1.25rem}
+.reports-overview-heading p,.reservations-records-heading p{margin:4px 0 0;color:var(--sz-muted);font-size:.9rem}
+.reservations-records-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.reservations-search-form{display:flex;gap:8px;flex-wrap:wrap}
+.reservations-search-form input{height:44px;min-width:260px;border-radius:12px}
+.admin-management-page .table-wrap{background:#fff;border:1px solid var(--sz-line);border-radius:20px;overflow:auto;box-shadow:none}
+.admin-management-page .table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;color:var(--sz-text)}
+.admin-management-page .table th{position:sticky;top:0;text-align:left;padding:13px 16px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sz-muted);background:var(--sz-mint-2);border-bottom:1px solid var(--sz-line);white-space:nowrap}
+.admin-management-page .table td{padding:15px 16px;border-bottom:1px solid #edf0f4;font-size:.92rem;vertical-align:middle;color:var(--sz-text);background:transparent}
+.admin-management-page .table tbody tr{transition:background .15s ease}
+.admin-management-page .table tbody tr:hover td{background:var(--sz-mint-2)}
+.admin-management-page .table tbody tr:last-child td{border-bottom:0}
+.admin-management-page .table td small,.admin-management-page .table .muted{color:var(--sz-muted)}
+.buildings-table{table-layout:fixed}
+.buildings-table th:nth-child(1),.buildings-table td:nth-child(1){width:10%}
+.buildings-table th:nth-child(2),.buildings-table td:nth-child(2){width:7%}
+.buildings-table th:nth-child(3),.buildings-table td:nth-child(3){width:22%}
+.buildings-table th:nth-child(4),.buildings-table td:nth-child(4){width:14%}
+.buildings-table th:nth-child(5),.buildings-table td:nth-child(5){width:10%}
+.buildings-table th:nth-child(6),.buildings-table td:nth-child(6){width:12%}
+.buildings-table th:nth-child(7),.buildings-table td:nth-child(7){width:25%}
+.admin-management-page .buildings-table td:last-child{vertical-align:middle}
+.admin-management-page .action-group.building-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.admin-management-page .building-actions>a,.admin-management-page .building-actions form{box-sizing:border-box;min-width:0;width:100%;margin:0}
+.admin-management-page .building-actions .action-btn{box-sizing:border-box;width:100%;min-height:38px;padding:6px 4px;white-space:normal;line-height:1.15;font-size:.74rem}
+.admin-management-page .building-actions form{display:flex}
+.admin-management-page .building-actions form button{width:100%}
+@media(max-width:820px){.buildings-table{min-width:900px}}
+
+.admin-management-page .field{display:flex;flex-direction:column;gap:6px;margin:0}
+.admin-management-page .field label{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sz-muted)}
+.admin-management-page .field input,.admin-management-page .field select,.admin-management-page .field textarea,.admin-management-page .table select,.admin-management-page .table input{border:1.5px solid var(--sz-line);border-radius:12px;background:#fff;color:var(--sz-text);padding:0 12px;height:44px;width:100%}
+.admin-management-page .field textarea{height:auto;padding:12px 14px}
+.admin-management-page .table select,.admin-management-page .table input{height:40px}
+.admin-management-page .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.admin-management-page .field.full{grid-column:1/-1}
+.admin-management-page .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.admin-form-panel{display:none}
+.admin-form-panel.is-open,.admin-form-panel.open,.admin-form-panel.show{display:block;animation:adRise .4s var(--sz-ease) both}
+@keyframes adRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- 6. BUTTONS ---------- */
+.add-btn,.primary-btn{background:var(--sz-forest);color:#fff;border-radius:12px;padding:11px 20px;font-weight:700;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.add-btn:hover,.primary-btn:hover{background:var(--sz-ink-2)}
+.secondary-btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:12px;font-weight:700;background:#e8ecf1;color:var(--sz-ink);text-decoration:none;border:0}
+.secondary-btn:hover{background:#d9dfe8}
+.action-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.action-btn,.edit-btn,.delete-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;font-size:.82rem;font-weight:700;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:all .18s var(--sz-ease);box-shadow:none}
+.action-btn,.edit-btn{background:var(--sz-mint);color:var(--sz-ink);border-color:#c5d2e5}
+.action-btn:hover,.edit-btn:hover{background:var(--sz-forest);color:#fff;border-color:var(--sz-forest);transform:translateY(-2px)}
+.delete-btn{background:#fde8e6;color:#a23333;border-color:#f6c7c2}
+.delete-btn:hover{background:#d64545;color:#fff;border-color:#d64545;transform:translateY(-2px)}
+
+/* ---------- 7. STATUS PILLS ---------- */
+.badge,.booking-status,.billing-status,.report-status,.legend-status{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.03em;text-transform:capitalize;background:#e8ecf1;color:#2d394a;border:0;white-space:nowrap}
+.booking-status::before,.billing-status::before,.report-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status-pending{background:#fff1c9!important;color:#7a5600!important}
+.status-approved,.status-available,.status-paid,.status-completed,.status-active,.status-resolved{background:#dce6f4!important;color:#0f2e5a!important}
+.status-rejected,.status-cancelled,.status-unavailable,.status-maintenance,.status-inactive,.status-overdue{background:#fde8e6!important;color:#8a1f1f!important}
+.status-under_review,.status-unpaid,.status-open,.status-in_progress{background:#e3eefc!important;color:#1d4f8a!important}
+.issue-status-badge.status-in_progress{background:#fff1c9!important;color:#7a5600!important}
+.issue-status-badge.status-resolved{background:#dce6f4!important;color:#0f2e5a!important}
+.issue-status-badge.status-closed{background:#e3eefc!important;color:#1d4f8a!important}
+
+/* ---------- 8. BILLING + REPORTS ---------- */
+.billing-summary-card{background:#fff!important;border:1px solid var(--sz-line)!important;border-left:5px solid var(--sz-leaf)!important;border-radius:20px!important;box-shadow:var(--sz-shadow)!important;color:var(--sz-ink)!important}
+.billing-summary-card span{color:var(--sz-muted)!important}
+.billing-summary-card strong{font-family:var(--font-display);color:var(--sz-ink)!important}
+.billing-summary-icon{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sz-mint);color:var(--sz-forest);font-weight:800}
+.billing-summary-icon svg{width:20px;height:20px}
+.billing-detail-list dt,.billing-detail-list span{color:var(--sz-muted)}
+.billing-detail-list dd,.billing-detail-list strong{color:var(--sz-ink)}
+.report-summary-box{background:var(--sz-mint-2)!important;border:1px solid var(--sz-line)!important;border-radius:14px!important;color:var(--sz-text)!important}
+.report-data-section h2,.report-data-section h3{color:var(--sz-ink)}
+.report-empty,.billing-empty{padding:26px;text-align:center;color:var(--sz-muted);background:var(--sz-mint-2);border-radius:14px}
+
+/* ---------- 9. REVEAL (classes added by spacezy.js) ---------- */
+.sz-reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s var(--sz-ease);transition-delay:var(--rd,0s)}
+.sz-reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sz-reveal{opacity:1;transform:none}.ad-bar i,.ad-donut,.ad-meter i{animation:none}}
+
+.ad-page .ad-hero h2{color:#fff!important}
+.ad-page h3,.ad-page h4{color:var(--sz-ink)}
+
+/* ---------- review fixes ---------- */
+.admin-management-page .admin-panel-topbar h1,.admin-management-page .reservations-page-heading h1,.admin-management-page .reports-heading h1,.admin-management-page .billing-page-heading h1,.admin-management-page header h1{color:#fff!important}
+.admin-management-page .admin-panel-topbar .muted,.admin-management-page .admin-panel-topbar p{color:rgba(255,255,255,.78)!important}
+
+/* more status names */
+.status-partially_paid,.status-refunded{background:#e3eefc!important;color:#1d4f8a!important}
+.status-failed{background:#fde8e6!important;color:#8a1f1f!important}
+.reservation-status-pending{background:#fff1c9!important;color:#7a5600!important}
+.reservation-status-approved,.reservation-status-completed{background:#dce6f4!important;color:#0f2e5a!important}
+.reservation-status-rejected,.reservation-status-cancelled{background:#fde8e6!important;color:#8a1f1f!important}
+.reservation-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;margin-right:7px}
+
+/* reservation actions */
+td.reservation-actions{display:table-cell!important;min-width:250px}
+.reservation-actions form{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0}
+.reservation-actions input[name="reason"]{height:36px!important;width:130px!important;border-radius:10px}
+.reservation-actions button{padding:8px 14px;border-radius:10px;font-size:.8rem;font-weight:800;border:1.5px solid transparent;cursor:pointer;box-shadow:none}
+.reservation-action-approve{background:#dce6f4;color:#0f2e5a;border-color:#b8cbe5}
+.reservation-action-approve:hover{background:#1f4c8a;color:#fff}
+.reservation-action-reject,.reservation-action-cancel{background:#fde8e6;color:#a23333;border-color:#f6c7c2}
+.reservation-action-reject:hover,.reservation-action-cancel:hover{background:#d64545;color:#fff}
+.reservation-action-complete{background:#fff1c9;color:#7a5600;border-color:#f2d98a}
+.reservation-action-complete:hover{background:var(--sz-gold);color:var(--sz-ink)}
+.reservations-empty{text-align:center;padding:34px!important;color:var(--sz-muted)}
+.reservations-management-page .reservations-table{width:100%;min-width:0!important;table-layout:fixed}
+.reservations-management-page .reservations-table th,
+.reservations-management-page .reservations-table td{padding:12px 10px}
+.reservations-management-page .reservations-table th:nth-child(1),
+.reservations-management-page .reservations-table td:nth-child(1){width:18%}
+.reservations-management-page .reservations-table th:nth-child(2),
+.reservations-management-page .reservations-table td:nth-child(2){width:14%}
+.reservations-management-page .reservations-table th:nth-child(3),
+.reservations-management-page .reservations-table td:nth-child(3){width:19%}
+.reservations-management-page .reservations-table th:nth-child(4),
+.reservations-management-page .reservations-table td:nth-child(4),
+.reservations-management-page .reservations-table th:nth-child(5),
+.reservations-management-page .reservations-table td:nth-child(5){width:12%}
+.reservations-management-page .reservations-table th:nth-child(6),
+.reservations-management-page .reservations-table td:nth-child(6){width:12%}
+.reservations-management-page .reservations-table th:nth-child(7),
+.reservations-management-page .reservations-table td:nth-child(7){width:13%}
+.reservations-management-page .reservations-table td:nth-child(1){overflow-wrap:anywhere}
+.reservations-management-page .reservations-table td:nth-child(4),
+.reservations-management-page .reservations-table td:nth-child(5),
+.reservations-management-page .reservations-table td:nth-child(6){white-space:nowrap}
+.reservations-management-page td.reservation-actions{min-width:0!important;white-space:normal}
+.reservations-management-page .reservation-actions form{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 4px 4px 0}
+.reservations-management-page .reservation-actions input[name="reason"]{width:100px!important;min-width:0}
+.reservations-management-page .reservation-actions button{padding:7px 9px;white-space:normal}
+@media(max-width:760px){.reservations-management-page .reservations-table{min-width:900px!important}}
+
+/* ---------- billing / forms polish ---------- */
+.admin-management-page *{text-shadow:none!important}
+.billing-reference-panel .billing-detail-panel,.billing-reference-panel .card,.report-data-section .card{box-shadow:none!important;border-radius:18px!important;background:var(--sz-mint-2)!important}
+.billing-detail-panel{padding:18px 20px}
+.admin-management-page input[type="file"]{height:auto!important;padding:9px 12px!important;background:var(--sz-mint-2)}
+.admin-management-page input[type="file"]::file-selector-button{margin-right:14px;padding:9px 16px;border:0;border-radius:10px;background:var(--sz-forest);color:#fff;font-weight:700;cursor:pointer;transition:background .2s ease}
+.admin-management-page input[type="file"]::file-selector-button:hover{background:var(--sz-ink-2)}
+.admin-management-page .muted{color:var(--sz-muted)}
+.billing-summary-card strong{font-size:1.9rem}
+.billing-page .billing-reference-panel{padding:22px 24px}
+
+/* ---------- tab strips (reports etc.) ---------- */
+.reports-nav,.admin-tabs,.feedback-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;margin:0 0 22px;background:#fff;border:1px solid var(--sz-line);border-radius:999px;box-shadow:var(--sz-shadow)}
+.reports-nav a,.admin-tabs a,.feedback-tabs a{padding:10px 18px;border-radius:999px;border:0!important;font-size:.88rem;font-weight:700;color:var(--sz-muted);text-decoration:none;background:transparent;transition:background .2s ease,color .2s ease,transform .2s var(--sz-ease)}
+.reports-nav a:hover,.admin-tabs a:hover,.feedback-tabs a:hover{background:var(--sz-mint-2);color:var(--sz-ink)}
+.reports-nav a.is-active,.admin-tabs a.is-active,.feedback-tabs a.is-active{background:var(--sz-ink)!important;color:#fff!important;box-shadow:0 10px 18px -10px rgba(10,23,42,.7)}
+
+/* ==========================================================================
+   ADMIN NAVIGATION POLISH
+   sidebar find + badges, topbar crumb/bell/user menu, in-page breadcrumbs,
+   back links, tabs, pagination
+   ========================================================================== */
+
+/* sidebar: quick find */
+.sz-find{position:relative;display:flex;align-items:center;gap:8px;margin:0 4px 6px;padding:0 10px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);transition:border-color .2s ease,background .2s ease}
+.sz-find:focus-within{border-color:var(--sz-gold);background:rgba(255,255,255,.11)}
+.sz-find svg{width:17px;height:17px;flex-shrink:0;stroke:rgba(255,255,255,.6);fill:none;stroke-width:2;stroke-linecap:round}
+.sz-find input{flex:1;min-width:0;height:100%;border:0!important;background:transparent!important;color:#fff;font-size:.88rem;box-shadow:none!important;padding:0!important;border-radius:0}
+.sz-find input::placeholder{color:rgba(255,255,255,.5)}
+.sz-find input::-webkit-search-cancel-button{display:none}
+.sz-find kbd{font-family:var(--font-body);font-size:.72rem;font-weight:800;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:1px 7px}
+.sz-find-empty{margin:18px 14px;color:rgba(255,255,255,.55);font-size:.88rem;text-align:center}
+body.sz-rail .sz-find{display:none}
+.sz-nav-link[hidden],.sz-nav-label[hidden]{display:none}
+
+/* sidebar: live badges */
+.sz-badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--sz-gold);color:var(--sz-ink);font-size:.72rem;font-weight:800;display:inline-grid;place-items:center;animation:szBadge .5s var(--sz-ease) both}
+@keyframes szBadge{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+body.sz-rail .sz-badge{position:absolute;top:7px;right:16px;min-width:0;width:10px;height:10px;padding:0;font-size:0;border:2px solid var(--sz-ink)}
+.sz-site{margin:0 0 2px;opacity:.85}
+.sz-site:hover{opacity:1}
+
+/* topbar: breadcrumb */
+.sz-crumb small{display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--sz-muted)}
+.sz-crumb small a{color:var(--sz-muted);text-decoration:none;transition:color .2s ease}
+.sz-crumb small a:hover{color:var(--sz-forest);text-decoration:underline}
+.sz-crumb small .sep{opacity:.5}
+.sz-crumb small .grp{color:var(--sz-forest)}
+
+/* topbar: bell */
+.sz-bell{position:relative;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;border:1px solid var(--sz-line);color:var(--sz-ink);transition:all .2s var(--sz-ease)}
+.sz-bell:hover{border-color:var(--sz-leaf);transform:translateY(-2px);box-shadow:0 12px 18px -14px rgba(10,23,42,.6)}
+.sz-bell svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sz-bell:hover svg{animation:szRing .6s ease}
+.sz-bell i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d64545;color:#fff;font-style:normal;font-size:.68rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--sz-paper)}
+@keyframes szRing{25%{transform:rotate(14deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(6deg)}}
+
+/* topbar: user menu */
+.sz-user-wrap{position:relative}
+button.sz-user{cursor:pointer;color:var(--sz-ink);font-family:var(--font-body);text-align:left;transition:border-color .2s ease,box-shadow .2s ease}
+button.sz-user:hover{background:#fff;border-color:var(--sz-leaf);transform:none;box-shadow:0 12px 18px -14px rgba(10,23,42,.6)}
+button.sz-user .chev{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--sz-ease)}
+button.sz-user[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.sz-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;background:#fff;border:1px solid var(--sz-line);border-radius:18px;box-shadow:0 30px 50px -24px rgba(10,23,42,.5);padding:8px;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .2s ease,transform .25s var(--sz-ease);z-index:90}
+.sz-menu.open{opacity:1;transform:none;pointer-events:auto}
+.sz-menu-head{padding:10px 12px 12px;border-bottom:1px solid var(--sz-line);margin-bottom:6px}
+.sz-menu-head strong{display:block;font-family:var(--font-display);color:var(--sz-ink)}
+.sz-menu-head small{color:var(--sz-muted);word-break:break-all}
+.sz-menu a{display:block;padding:10px 12px;border-radius:11px;color:var(--sz-text);font-weight:600;font-size:.9rem;text-decoration:none;transition:background .15s ease}
+.sz-menu a:hover{background:var(--sz-mint-2)}
+.sz-menu a.out{color:#a23333}
+.sz-menu a.out:hover{background:#fdecea}
+
+/* in-page breadcrumbs inside the banners */
+.admin-management-page .admin-kicker{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important}
+.admin-management-page .admin-kicker a{color:rgba(255,255,255,.88)!important;background:rgba(255,255,255,.12);padding:4px 12px;border-radius:999px;text-decoration:none!important;letter-spacing:.06em;transition:background .2s ease,color .2s ease,transform .2s var(--sz-ease)}
+.admin-management-page .admin-kicker a:hover{background:var(--sz-gold);color:var(--sz-ink)!important;transform:translateY(-1px)}
+.admin-management-page .admin-kicker span{color:rgba(255,255,255,.55)}
+.admin-management-page .admin-kicker span:last-child{color:var(--sz-gold)}
+
+/* back links */
+.billing-back-link,.admin-back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--sz-mint-2);border:1px solid var(--sz-line);color:var(--sz-forest);font-weight:700;font-size:.84rem;text-decoration:none;transition:all .2s var(--sz-ease)}
+.billing-back-link:hover,.admin-back:hover{background:var(--sz-ink);color:#fff;border-color:var(--sz-ink);transform:translateX(-3px)}
+
+/* tabs with icons */
+.admin-tabs a{display:inline-flex;align-items:center;gap:8px}
+.admin-tabs a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* pagination */
+.billing-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px}
+.billing-pagination a,.billing-pagination span{min-width:40px;height:40px;padding:0 12px;display:inline-grid;place-items:center;border-radius:12px;background:#fff;border:1.5px solid var(--sz-line);color:var(--sz-ink);font-weight:800;font-size:.9rem;text-decoration:none;transition:all .18s var(--sz-ease)}
+.billing-pagination a:hover{border-color:var(--sz-leaf);background:var(--sz-mint-2);transform:translateY(-2px)}
+.billing-pagination a.is-current{background:var(--sz-ink);color:#fff;border-color:var(--sz-ink);box-shadow:0 10px 18px -10px rgba(10,23,42,.7)}
+.billing-pagination .is-disabled{opacity:.4;cursor:not-allowed;background:var(--sz-mint-2)}
+
+/* shortcut / settings panels used as page headers */
+.admin-shortcut-panel{padding:26px 28px}
+.admin-shortcut-panel>h3{margin:0 0 6px;font-size:1.5rem;letter-spacing:-.02em}
+.admin-shortcut-panel>p{margin:0 0 20px;color:var(--sz-muted)}
+@media(max-width:980px){.sz-bell{width:38px;height:38px}button.sz-user .chev{display:none}}
+
+/* beat the old dark-theme input rule in style.css (higher specificity) */
+.admin-dashboard-body .sz-find input:not([type="checkbox"]):not([type="radio"]){background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;height:100%!important;padding:0!important}
+.admin-dashboard-body .ad-search input:not([type="checkbox"]):not([type="radio"]){background:transparent!important;color:var(--sz-text)!important;border:0!important;box-shadow:none!important}
+.admin-dashboard-body .sz-find input:focus,.admin-dashboard-body .sz-find input:focus-visible{outline:0!important;box-shadow:none!important;border:0!important}
+.admin-management-page .admin-panel-topbar .secondary-btn,.admin-management-page .admin-panel-topbar a.secondary-btn{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+.admin-management-page .admin-panel-topbar .secondary-btn:hover{background:rgba(255,255,255,.24)!important;transform:translateX(-3px)}
+.admin-tabs,.reports-nav{width:fit-content;max-width:100%}
+
+/* ==========================================================================
+   PAGE KIT  (Maintenance, Feedback & Issues, Billing, Reports, Notifications,
+   Announcements, Communications, Payments, System Settings)
+   ========================================================================== */
+
+.admin-management-page{display:flex;flex-direction:column;gap:0}
+.admin-management-page .ad-kpis{margin-bottom:22px}
+.ad-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ad-kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ad-kpis-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1180px){.ad-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.ad-kpis-3{grid-template-columns:1fr}}
+@media(max-width:560px){.ad-kpis-2,.ad-kpis-4{grid-template-columns:1fr}}
+
+/* panels */
+.ad-panel{background:#fff;border:1px solid var(--sz-line);border-radius:24px;padding:24px 26px;margin-bottom:22px;box-shadow:var(--sz-shadow);min-width:0}
+.ad-panel-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.ad-panel-head h2{margin:0;font-size:1.25rem;letter-spacing:-.02em;color:var(--sz-ink)}
+.ad-panel-head p{margin:3px 0 0;font-size:.86rem;color:var(--sz-muted)}
+.ad-panel-head>div:not(.ad-panel-ico){flex:1;min-width:0}
+.ad-panel-head>a,.ad-panel-head>.action-btn{margin-left:auto}
+.ad-panel-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--sz-mint);color:var(--sz-forest);flex-shrink:0}
+.ad-panel-ico svg{width:23px;height:23px}
+.ad-panel .table-wrap{border-radius:18px}
+.ad-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:1100px){.ad-two{grid-template-columns:1fr}}
+
+/* filter bars (every GET filter form in the admin) */
+.ad-filter,.admin-management-page form[method="get"]:not(.reservations-search-form):not(.ad-search):not(.billing-filter-form){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;padding:12px;background:var(--sz-mint-2);border:1px solid var(--sz-line);border-radius:18px}
+.ad-filter input,.ad-filter select,.admin-management-page form[method="get"]:not(.billing-filter-form) input:not([type="hidden"]),.admin-management-page form[method="get"]:not(.billing-filter-form) select{height:44px!important;border:1.5px solid var(--sz-line)!important;border-radius:12px!important;background:#fff!important;padding:0 14px!important;min-width:150px;width:auto;color:var(--sz-text)!important}
+.ad-filter input[type="search"],.ad-filter input[name="search"],.admin-management-page form[method="get"]:not(.billing-filter-form) input[name="search"]{flex:1 1 260px}
+.ad-filter button,.admin-management-page form[method="get"]:not(.billing-filter-form) button{height:44px;padding:0 22px;border-radius:12px}
+.ad-filter .secondary-btn{height:44px;padding:0 20px}
+.ad-toolbar{margin-bottom:6px}
+.ad-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.ad-rating{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 16px;border-radius:999px;background:#fff8e1;border:1px solid #f4e2a6}
+.ad-rating span{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a5600}
+.ad-rating strong{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-size:1.4rem;color:var(--sz-ink)}
+.ad-rating strong svg{width:22px;height:22px;fill:#f5b400;stroke:#d99a00}
+.ad-rating small{font-size:.8rem;color:var(--sz-muted);font-weight:600}
+.stars{color:#f5b400;letter-spacing:2px;font-size:1rem;white-space:nowrap}
+.stars i{color:#d9dee5;font-style:normal}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:800;text-transform:capitalize;white-space:nowrap;background:#e8ecf1;color:#2d394a}
+.pr-low{background:#e8ecf1;color:#2d394a}
+.pr-normal{background:#e3eefc;color:#1d4f8a}
+.pr-high{background:#fff1c9;color:#7a5600}
+.pr-urgent{background:#fde8e6;color:#a23333}
+.type-chip{background:var(--sz-mint);color:var(--sz-ink)}
+.role-admin{background:var(--sz-ink);color:var(--sz-gold)}
+.role-staff{background:#e3eefc;color:#1d4f8a}
+.status-read,.status-closed,.status-cancelled{background:#eef2f0!important;color:#4f5b6b!important}
+.status-unread,.status-ongoing{background:#fff1c9!important;color:#7a5600!important}
+.status-published,.status-resolved{background:#dce6f4!important;color:#0f2e5a!important}
+.status-draft{background:#fff1c9!important;color:#7a5600!important}
+.status-scheduled,.status-open,.status-in_progress{background:#e3eefc!important;color:#1d4f8a!important}
+
+/* tables: shared bits */
+.ad-empty-row{text-align:center!important;padding:38px 16px!important;color:var(--sz-muted)!important;background:transparent!important}
+.cell-preview{max-width:320px;color:var(--sz-muted);font-size:.88rem;line-height:1.5}
+.cell-muted{color:var(--sz-muted);font-size:.86rem;white-space:nowrap}
+td.amt{font-family:var(--font-display);font-weight:800;color:var(--sz-ink)}
+.inline-form{display:inline-flex;align-items:center;gap:8px;margin:0}
+.action-group form{margin:0}
+.admin-management-page .table td .action-group select{height:36px;width:auto;min-width:120px;padding:0 10px}
+.radio-row{display:flex;gap:12px;flex-wrap:wrap}
+.radio-row label{display:inline-flex!important;align-items:center;gap:9px;padding:10px 16px;border:1.5px solid var(--sz-line);border-radius:12px;background:#fff;font-size:.92rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--sz-text)!important;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.radio-row label:hover{border-color:var(--sz-leaf);background:var(--sz-mint-2)}
+.radio-row input{width:auto!important;height:auto!important;accent-color:var(--sz-forest)}
+
+/* open "add / send / create" forms */
+.admin-form-panel{padding:26px 28px!important}
+.admin-form-panel>h2{margin:0 0 18px;font-size:1.3rem;color:var(--sz-ink)!important}
+.admin-form-panel .form-actions{margin-top:22px}
+
+/* settings */
+.settings-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.settings-layout{grid-template-columns:1fr}}
+.settings-form .form-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.admin-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.admin-list li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--sz-line);border-radius:16px;background:#fff;transition:border-color .2s ease,transform .2s var(--sz-ease)}
+.admin-list li:hover{border-color:var(--sz-leaf);transform:translateX(4px)}
+.admin-list li>div{flex:1;min-width:0}
+.admin-list strong{display:block;color:var(--sz-ink)}
+.admin-list small{display:block;color:var(--sz-muted);font-size:.82rem;overflow:hidden;text-overflow:ellipsis}
+.admin-list .u-avatar{width:42px;height:42px;font-size:1rem}
+
+/* billing refinements */
+.billing-page .billing-reference-panel{background:#fff!important}
+.billing-page .billing-summary-grid,.billing-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px}
+@media(max-width:1180px){.billing-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.billing-summary-card{padding:20px 22px!important;transition:transform .25s var(--sz-ease),box-shadow .25s ease}
+.billing-summary-card:hover{transform:translateY(-4px)}
+.billing-summary-card.paid,.billing-summary-card:nth-child(2){border-left-color:#1f4c8a!important}
+.billing-summary-card:nth-child(3){border-left-color:#f5b400!important}
+.billing-summary-card:nth-child(4){border-left-color:#d9534f!important}
+.billing-method-card{border-radius:16px!important;transition:transform .2s var(--sz-ease),border-color .2s ease}
+.billing-method-card:hover{transform:translateY(-2px);border-color:var(--sz-leaf)!important}
+
+/* status colours: high-specificity copy so the old dark-theme .badge rules cannot win */
+.admin-dashboard-body .badge.status-pending,.admin-dashboard-body .booking-status.status-pending,.admin-dashboard-body .billing-status.status-pending,.admin-dashboard-body .badge.status-unread,.admin-dashboard-body .booking-status.status-unread,.admin-dashboard-body .billing-status.status-unread,.admin-dashboard-body .badge.status-ongoing,.admin-dashboard-body .booking-status.status-ongoing,.admin-dashboard-body .billing-status.status-ongoing,.admin-dashboard-body .badge.status-draft,.admin-dashboard-body .booking-status.status-draft,.admin-dashboard-body .billing-status.status-draft{background:#fff1c9!important;color:#7a5600!important}
+.admin-dashboard-body .badge.status-approved,.admin-dashboard-body .booking-status.status-approved,.admin-dashboard-body .billing-status.status-approved,.admin-dashboard-body .badge.status-available,.admin-dashboard-body .booking-status.status-available,.admin-dashboard-body .billing-status.status-available,.admin-dashboard-body .badge.status-paid,.admin-dashboard-body .booking-status.status-paid,.admin-dashboard-body .billing-status.status-paid,.admin-dashboard-body .badge.status-completed,.admin-dashboard-body .booking-status.status-completed,.admin-dashboard-body .billing-status.status-completed,.admin-dashboard-body .badge.status-active,.admin-dashboard-body .booking-status.status-active,.admin-dashboard-body .billing-status.status-active,.admin-dashboard-body .badge.status-resolved,.admin-dashboard-body .booking-status.status-resolved,.admin-dashboard-body .billing-status.status-resolved,.admin-dashboard-body .badge.status-published,.admin-dashboard-body .booking-status.status-published,.admin-dashboard-body .billing-status.status-published{background:#dce6f4!important;color:#0f2e5a!important}
+.admin-dashboard-body .badge.status-rejected,.admin-dashboard-body .booking-status.status-rejected,.admin-dashboard-body .billing-status.status-rejected,.admin-dashboard-body .badge.status-unavailable,.admin-dashboard-body .booking-status.status-unavailable,.admin-dashboard-body .billing-status.status-unavailable,.admin-dashboard-body .badge.status-maintenance,.admin-dashboard-body .booking-status.status-maintenance,.admin-dashboard-body .billing-status.status-maintenance,.admin-dashboard-body .badge.status-inactive,.admin-dashboard-body .booking-status.status-inactive,.admin-dashboard-body .billing-status.status-inactive,.admin-dashboard-body .badge.status-overdue,.admin-dashboard-body .booking-status.status-overdue,.admin-dashboard-body .billing-status.status-overdue,.admin-dashboard-body .badge.status-failed,.admin-dashboard-body .booking-status.status-failed,.admin-dashboard-body .billing-status.status-failed{background:#fde8e6!important;color:#8a1f1f!important}
+.admin-dashboard-body .badge.status-under_review,.admin-dashboard-body .booking-status.status-under_review,.admin-dashboard-body .billing-status.status-under_review,.admin-dashboard-body .badge.status-unpaid,.admin-dashboard-body .booking-status.status-unpaid,.admin-dashboard-body .billing-status.status-unpaid,.admin-dashboard-body .badge.status-open,.admin-dashboard-body .booking-status.status-open,.admin-dashboard-body .billing-status.status-open,.admin-dashboard-body .badge.status-in_progress,.admin-dashboard-body .booking-status.status-in_progress,.admin-dashboard-body .billing-status.status-in_progress,.admin-dashboard-body .badge.status-scheduled,.admin-dashboard-body .booking-status.status-scheduled,.admin-dashboard-body .billing-status.status-scheduled,.admin-dashboard-body .badge.status-partially_paid,.admin-dashboard-body .booking-status.status-partially_paid,.admin-dashboard-body .billing-status.status-partially_paid,.admin-dashboard-body .badge.status-refunded,.admin-dashboard-body .booking-status.status-refunded,.admin-dashboard-body .billing-status.status-refunded{background:#e3eefc!important;color:#1d4f8a!important}
+.admin-dashboard-body .badge.status-read,.admin-dashboard-body .booking-status.status-read,.admin-dashboard-body .billing-status.status-read,.admin-dashboard-body .badge.status-closed,.admin-dashboard-body .booking-status.status-closed,.admin-dashboard-body .billing-status.status-closed,.admin-dashboard-body .badge.status-cancelled,.admin-dashboard-body .booking-status.status-cancelled,.admin-dashboard-body .billing-status.status-cancelled{background:#eef2f0!important;color:#4f5b6b!important}
+.admin-dashboard-body .badge{font-weight:800}
+
+/* ---------- reports: document sheet ---------- */
+.report-sheet{background:#fff;border:1px solid var(--sz-line);border-radius:26px;box-shadow:var(--sz-shadow);padding:30px 32px 26px}
+.report-print-header{position:relative;padding:0 0 22px;margin-bottom:22px;border-bottom:2px dashed var(--sz-line);display:grid;gap:4px}
+.report-print-header>strong{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.05rem;letter-spacing:.16em;color:var(--sz-forest)}
+.report-print-header>strong::before{content:"";width:30px;height:30px;border-radius:9px;background:url('/assets/images/logo-mark.svg') center/cover}
+.report-print-header>span{color:var(--sz-muted);font-size:.9rem}
+.report-print-header h2{margin:10px 0 12px;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.03em;color:var(--sz-ink)}
+.report-print-header>div{display:flex;gap:10px;flex-wrap:wrap}
+.report-print-header>div span{padding:6px 14px;border-radius:999px;background:var(--sz-mint-2);border:1px solid var(--sz-line);font-size:.8rem;font-weight:700;color:var(--sz-ink)}
+.reports-filter-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;padding:18px;margin:0 0 22px;background:var(--sz-mint-2);border:1px solid var(--sz-line);border-radius:20px}
+.reports-filter-form label{display:flex;flex-direction:column;gap:6px;flex:1 1 170px;min-width:150px}
+.reports-filter-form label>span{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sz-muted)}
+.reports-filter-form input:not([type="hidden"]),.reports-filter-form select{height:44px!important;border:1.5px solid var(--sz-line)!important;border-radius:12px!important;background:#fff!important;padding:0 12px!important;width:100%;color:var(--sz-text)!important}
+.reports-filter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.reports-filter-actions .primary-btn,.reports-filter-actions .secondary-btn,.reports-filter-actions button{height:44px;padding:0 20px;border-radius:12px}
+.report-data-section h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:1.2rem;color:var(--sz-ink)}
+.report-data-section h3 span{padding:4px 12px;border-radius:999px;background:var(--sz-ink);color:var(--sz-gold);font-size:.76rem;font-weight:800;font-family:var(--font-body)}
+.report-data-section{box-shadow:none!important;border:0!important;padding:0!important;margin-bottom:0!important}
+.report-summary-box{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px;padding:16px 20px!important}
+.report-summary-box h4{margin:0 8px 0 0;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sz-muted)}
+.report-summary-box span{font-size:.9rem;color:var(--sz-muted)}
+.report-summary-box strong{color:var(--sz-ink);font-family:var(--font-display)}
+.report-empty{padding:38px!important}
+@media print{.admin-sidebar,.admin-dashboard-header,.reports-nav,.reports-filter-form,.sz-scrim{display:none!important}.report-sheet{box-shadow:none;border:0}}
+
+/* report status pills */
+.admin-dashboard-body .report-status.status-pending,.admin-dashboard-body .report-status.status-unread,.admin-dashboard-body .report-status.status-ongoing,.admin-dashboard-body .report-status.status-draft{background:#fff1c9!important;color:#7a5600!important}
+.admin-dashboard-body .report-status.status-approved,.admin-dashboard-body .report-status.status-available,.admin-dashboard-body .report-status.status-paid,.admin-dashboard-body .report-status.status-completed,.admin-dashboard-body .report-status.status-active,.admin-dashboard-body .report-status.status-resolved,.admin-dashboard-body .report-status.status-published,.admin-dashboard-body .report-status.status-reserved{background:#dce6f4!important;color:#0f2e5a!important}
+.admin-dashboard-body .report-status.status-rejected,.admin-dashboard-body .report-status.status-unavailable,.admin-dashboard-body .report-status.status-maintenance,.admin-dashboard-body .report-status.status-inactive,.admin-dashboard-body .report-status.status-overdue,.admin-dashboard-body .report-status.status-failed,.admin-dashboard-body .report-status.status-retired{background:#fde8e6!important;color:#8a1f1f!important}
+.admin-dashboard-body .report-status.status-under_review,.admin-dashboard-body .report-status.status-unpaid,.admin-dashboard-body .report-status.status-open,.admin-dashboard-body .report-status.status-in_progress,.admin-dashboard-body .report-status.status-scheduled,.admin-dashboard-body .report-status.status-partially_paid,.admin-dashboard-body .report-status.status-refunded{background:#e3eefc!important;color:#1d4f8a!important}
+.admin-dashboard-body .report-status.status-read,.admin-dashboard-body .report-status.status-closed,.admin-dashboard-body .report-status.status-cancelled{background:#eef2f0!important;color:#4f5b6b!important}
+
+/* ---------- users / misc ---------- */
+.ad-kpis-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1280px){.ad-kpis-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.ad-kpis-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ad-kpis-5 .ad-kpi{padding:18px 18px 16px;gap:12px}
+.ad-kpis-5 .ad-kpi strong{font-size:2rem}
+.ad-kpis-5 .ad-kpi-ico{width:46px;height:46px}
+.filter-field{display:flex;flex-direction:column;gap:6px;flex:1 1 260px;min-width:220px}
+.filter-field label{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sz-muted)}
+.filter-field input{flex:none!important;width:100%}
+.user-cell{display:inline-flex;align-items:center;gap:12px}
+.user-cell .u-avatar{width:36px;height:36px;font-size:.9rem}
+.users-table select{min-width:120px}
+.admin-management-page>h2{position:relative;margin:28px 0 14px;padding-left:16px;font-size:1.25rem;letter-spacing:-.02em;color:var(--sz-ink)}
+.admin-management-page>h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:var(--sz-gold)}
+
+/* ---------- building detail: rooms and laboratories ---------- */
+.building-detail-page{display:flex;flex-direction:column;gap:20px}
+.building-detail-topbar{align-items:flex-start;margin-bottom:0}
+.building-detail-topbar h1{margin:4px 0 8px}
+.building-breadcrumb{display:flex;align-items:center;gap:7px}
+.building-breadcrumb a{color:inherit;text-decoration:none}
+.building-breadcrumb a:hover{text-decoration:underline}
+.building-detail-tags{display:flex;flex-wrap:wrap;gap:7px}
+.building-detail-tags span{padding:5px 10px;border:1px solid var(--sz-line);border-radius:999px;background:var(--sz-mint-2);font-size:.72rem;font-weight:700;color:var(--sz-ink)}
+.building-detail-actions{flex-wrap:wrap;justify-content:flex-end}
+.building-detail-actions .add-btn{white-space:nowrap}
+.building-overview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.8fr);gap:16px}
+.building-cover,.building-about{height:clamp(170px,22vw,235px);overflow:hidden;border:1px solid var(--sz-line);border-radius:20px;box-shadow:var(--sz-shadow)}
+.building-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.building-cover-placeholder,.building-room-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;color:#717e90;background:repeating-linear-gradient(45deg,#f3f8f5,#f3f8f5 10px,#edf0f4 10px,#edf0f4 20px)}
+.building-cover-placeholder svg,.building-room-placeholder svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.building-cover-placeholder span,.building-room-placeholder span{font-size:.8rem;font-weight:700}
+.building-about{display:flex;flex-direction:column;justify-content:center;padding:24px 26px;background:#fff}
+.building-overline{margin-bottom:8px;font-size:.9rem;font-weight:800;color:var(--sz-ink)}
+.building-about p{margin:0;color:var(--sz-muted);font-size:.88rem;line-height:1.65;overflow-wrap:anywhere}
+.building-location{margin-top:12px;color:var(--sz-leaf);font-size:.78rem;font-weight:700}
+.building-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.building-stat-card{--building-stat-color:#1f4c8a;position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:16px;background:#fff;border:1px solid var(--sz-line);border-radius:18px;box-shadow:var(--sz-shadow);overflow:hidden}
+.building-stat-card::after{position:absolute;content:"";left:0;bottom:0;width:100%;height:3px;background:var(--building-stat-color)}
+.building-stat-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#dfe7f3;color:#143159;font-size:1.25rem;font-weight:800}
+.building-stat-card>div{display:flex;flex-direction:column;min-width:0}
+.building-stat-card small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sz-muted)}
+.building-stat-card strong{margin:1px 0;font-family:var(--font-display);font-size:1.65rem;line-height:1.1;color:var(--sz-ink)}
+.building-stat-card>div>span{overflow:hidden;color:var(--sz-muted);font-size:.68rem;text-overflow:ellipsis;white-space:nowrap}
+.stat-labs{--building-stat-color:#f5b400}
+.stat-labs .building-stat-icon{background:#fff1c9;color:#8a6200}
+.stat-available{--building-stat-color:#1a519e}
+.stat-available .building-stat-icon{background:#dbe6f5;color:#0e3872}
+.stat-capacity{--building-stat-color:#d9534f}
+.stat-capacity .building-stat-icon{background:#fde8e6;color:#a23333}
+.building-spaces-panel{padding:0 0 8px;background:transparent}
+.building-space-toolbar{position:sticky;top:76px;z-index:4;display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:8px;border:1px solid var(--sz-line);border-radius:17px;background:rgba(255,255,255,.96);box-shadow:0 8px 22px -18px rgba(10,23,42,.5);backdrop-filter:blur(12px)}
+.building-space-tabs{display:flex;gap:3px;padding:3px;border-radius:13px;background:#eef1f6}
+.building-filter{display:flex;align-items:center;gap:6px;padding:8px 11px;border:0;border-radius:10px;background:transparent;color:var(--sz-muted);font:inherit;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.building-filter span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:rgba(20,49,89,.09);font-size:.65rem}
+.building-filter.is-active{background:var(--sz-forest);color:#fff;box-shadow:0 4px 10px -5px rgba(10,23,42,.7)}
+.building-filter.is-active span{background:rgba(255,255,255,.18)}
+.building-space-search{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;height:38px;padding:0 11px;border-radius:12px;background:#f1f7f4;color:var(--sz-muted)}
+.building-space-search svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.building-space-search input{width:100%;height:100%;min-width:0;padding:0;border:0!important;outline:0;background:transparent!important;color:var(--sz-text);font:inherit;font-size:.77rem;box-shadow:none!important}
+.building-view-toggle{display:flex;gap:3px;padding:3px;border-radius:11px;background:#eef1f6}
+.building-view-toggle button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--sz-muted);font-size:1rem;cursor:pointer}
+.building-view-toggle button.is-active{background:#fff;color:var(--sz-forest);box-shadow:0 2px 6px rgba(10,23,42,.12)}
+.building-space-section{margin:0 0 22px}
+.building-floor-grid{display:grid;grid-template-columns:1fr;align-items:start;gap:16px}
+.building-floor-section{min-width:0;margin:0;padding:16px;border:1px solid var(--sz-line);border-radius:17px;background:#fff;box-shadow:var(--sz-shadow)}
+.building-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.building-section-heading>div{display:grid;grid-template-columns:30px auto auto;align-items:center;justify-content:start;gap:0 9px}
+.building-floor-section .building-section-heading{align-items:flex-start;flex-direction:column;padding-bottom:10px;border-bottom:1px solid var(--sz-line)}
+.building-floor-actions{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important}
+.building-floor-section .building-section-add{padding:6px 8px!important;font-size:.66rem!important}
+.building-floor-scroll-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 4px;color:var(--sz-muted);font-size:.75rem;font-weight:700}
+.building-floor-scroll-controls[hidden]{display:none!important}
+.building-floor-scroll-controls>div{display:flex;gap:6px}
+.building-floor-scroll-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--sz-line);border-radius:10px;background:#fff;color:var(--sz-forest);font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 3px 10px -7px rgba(10,23,42,.55);transition:background .18s ease,border-color .18s ease,opacity .18s ease}
+.building-floor-scroll-controls button:hover:not(:disabled){background:var(--sz-mint-2);border-color:var(--sz-leaf)}
+.building-floor-scroll-controls button:disabled{opacity:.38;cursor:default}
+.building-section-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#dfe7f3;color:var(--sz-forest);font-size:.95rem}
+.building-section-heading h2{margin:0;color:var(--sz-ink);font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.building-section-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--sz-forest);color:#fff;font-size:.68rem;font-weight:800}
+.building-section-title p{grid-column:2/4;margin:2px 0 0;color:var(--sz-muted);font-size:.72rem}
+.building-section-add{padding:7px 12px!important;font-size:.73rem!important}
+.building-room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.building-floor-section .building-room-grid{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;overflow-y:hidden;padding:6px 3px 15px;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9ba9bc #eaedf2;touch-action:pan-x pan-y}
+.building-floor-section .building-room-grid::-webkit-scrollbar{height:7px}
+.building-floor-section .building-room-grid::-webkit-scrollbar-track{border-radius:999px;background:#eaedf2}
+.building-floor-section .building-room-grid::-webkit-scrollbar-thumb{border-radius:999px;background:#9ba9bc}
+.building-floor-section .building-room-grid:focus-visible{outline:3px solid rgba(31,76,138,.35);outline-offset:2px}
+.building-floor-section .building-room-card{flex:0 0 clamp(250px,28%,320px);min-width:250px;scroll-snap-align:start}
+.building-room-card{min-width:0;overflow:hidden;border:1px solid var(--sz-line);border-radius:17px;background:#fff;box-shadow:var(--sz-shadow);transition:transform .2s var(--sz-ease),box-shadow .2s ease}
+.building-room-card.is-recently-saved{outline:3px solid var(--sz-gold);outline-offset:3px}
+.building-room-card:hover{transform:translateY(-3px);box-shadow:0 20px 30px -22px rgba(10,23,42,.55)}
+.building-room-card[hidden],.building-space-section[hidden]{display:none!important}
+.building-room-photo{position:relative;height:clamp(130px,15vw,170px);overflow:hidden;background:#eef4f0}
+.building-room-photo>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.building-room-card:hover .building-room-photo>img{transform:scale(1.035)}
+.building-room-number,.building-room-status{position:absolute;top:9px;padding:5px 8px;border-radius:999px;font-size:.62rem;font-weight:800;box-shadow:0 2px 8px rgba(10,23,42,.13)}
+.building-room-number{left:9px;background:rgba(10,23,42,.84);color:#fff}
+.building-room-status{right:9px;background:#dce6f4;color:#0f2e5a}
+.building-room-status.status-maintenance{background:#fff1c9;color:#7a5600}
+.building-room-status.status-unavailable{background:#fde8e6;color:#8a1f1f}
+.building-room-content{padding:12px 13px 13px}
+.building-room-content h3{overflow:hidden;margin:0 0 3px;color:var(--sz-ink);font-size:.91rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.building-room-type{display:block;color:var(--sz-leaf);font-size:.67rem;font-weight:700}
+.building-room-description{display:-webkit-box;overflow:hidden;margin:7px 0 0;color:var(--sz-muted);font-size:.72rem;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.building-room-meta{display:grid;gap:5px;margin:10px 0 12px}
+.building-room-meta span{display:flex;align-items:center;gap:7px;color:#495566;font-size:.68rem}
+.building-room-meta b{width:13px;color:var(--sz-forest);text-align:center}
+.building-room-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.building-room-actions form{margin:0}
+.building-room-actions .action-btn{display:flex;justify-content:center;width:100%;min-height:32px;padding:6px 8px;border-radius:9px;font-size:.68rem}
+.building-empty-state{display:flex;align-items:center;gap:12px;min-height:88px;padding:18px;border:1px dashed #c6ced9;border-radius:15px;background:rgba(255,255,255,.7);color:var(--sz-muted)}
+.building-empty-state>span{font-size:1.4rem;color:var(--sz-leaf)}
+.building-empty-state p,.building-filter-empty,.building-no-filter-results{margin:0;color:var(--sz-muted);font-size:.82rem}
+.building-filter-empty{padding:14px 4px}
+.building-no-filter-results{padding:20px;text-align:center}
+.building-spaces-panel.is-list-view .building-room-grid{display:flex}
+.building-spaces-panel.is-list-view .building-floor-section .building-room-card{flex-basis:clamp(420px,62%,720px);min-width:420px;display:grid;grid-template-columns:minmax(180px,34%) 1fr}
+.building-spaces-panel.is-list-view .building-room-photo{height:100%;min-height:175px}
+.building-spaces-panel.is-list-view .building-room-content{display:flex;flex-direction:column;justify-content:center;padding:16px 20px}
+.building-spaces-panel.is-list-view .building-room-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.building-spaces-panel.is-list-view .building-room-actions{max-width:280px}
+@media(max-width:1000px){.building-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.building-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.building-floor-section .building-room-card{flex-basis:clamp(250px,42%,320px)}}
+@media(max-width:700px){.building-detail-topbar{flex-direction:column}.building-detail-actions{justify-content:flex-start}.building-overview{grid-template-columns:1fr}.building-cover,.building-about{height:auto;min-height:170px}.building-cover{height:210px}.building-space-toolbar{position:static;flex-wrap:wrap}.building-space-tabs{order:0}.building-space-search{order:2;flex-basis:100%}.building-view-toggle{margin-left:auto;order:1}.building-floor-grid{grid-template-columns:1fr}.building-floor-section .building-room-card{flex-basis:82%;min-width:250px}.building-spaces-panel.is-list-view .building-floor-section .building-room-card{flex-basis:88%;min-width:300px}}
+@media(max-width:700px){.building-detail-topbar{flex-direction:column}.building-detail-actions{justify-content:flex-start}.building-overview{grid-template-columns:1fr}.building-cover,.building-about{height:auto;min-height:170px}.building-cover{height:210px}.building-space-toolbar{position:static;flex-wrap:wrap}.building-space-tabs{order:0}.building-space-search{order:2;flex-basis:100%}.building-view-toggle{margin-left:auto;order:1}.building-floor-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.building-stat-grid{gap:9px}.building-stat-card{gap:9px;padding:12px 10px}.building-stat-icon{flex-basis:34px;width:34px;height:34px}.building-stat-card strong{font-size:1.35rem}.building-stat-card>div>span{font-size:.62rem}.building-room-grid{grid-template-columns:1fr}.building-space-tabs{width:100%;justify-content:space-between}.building-filter{flex:1;justify-content:center;padding:8px 5px;font-size:.7rem}.building-space-tabs{order:0}.building-view-toggle{order:1}.building-space-search{order:2}.building-floor-section .building-room-card{flex-basis:88%;min-width:240px}.building-spaces-panel.is-list-view .building-floor-section .building-room-card{grid-template-columns:1fr;flex-basis:88%;min-width:260px}.building-spaces-panel.is-list-view .building-room-photo{height:175px}.building-spaces-panel.is-list-view .building-room-meta{grid-template-columns:1fr}.building-section-heading{align-items:flex-start}.building-section-add{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.building-room-card,.building-room-photo>img{transition:none}}
+
+/* Billing & payments reference layouts */
+.billing-page-heading .billing-heading-actions{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.billing-heading-actions .primary-btn,.billing-heading-actions .secondary-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:11px;font-size:.85rem;font-weight:800;text-decoration:none}
+.billing-heading-actions .primary-btn{background:var(--sz-gold);color:var(--sz-ink);border:1px solid var(--sz-gold)}
+.billing-heading-actions .secondary-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.billing-page .billing-summary-grid{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.billing-page .billing-summary-card{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:142px;padding:18px 20px!important;border:1px solid var(--sz-line)!important;border-left:0!important;border-radius:20px!important;box-shadow:var(--sz-shadow)!important}
+.billing-page .billing-summary-card .billing-summary-label{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--sz-muted)}
+.billing-page .billing-summary-card>strong{margin:3px 0;font-size:1.75rem;line-height:1.12}
+.billing-page .billing-summary-card>small{color:var(--sz-muted);font-size:.72rem}
+.billing-page .billing-summary-card:not(.billing-total-card){padding-left:18px!important}
+.billing-page .billing-summary-icon{width:32px;height:32px;margin-bottom:8px;border-radius:10px;font-size:.9rem}
+.billing-page .billing-summary-icon svg{width:17px;height:17px}
+.billing-page .billing-summary-card:not(.billing-total-card){overflow:hidden}
+.billing-page .billing-summary-card:not(.billing-total-card)::after{position:absolute;left:0;bottom:0;width:25%;height:4px;background:var(--billing-accent);content:""}
+.billing-page .billing-summary-card.billing-paid{--billing-accent:#16478b}
+.billing-page .billing-summary-card.billing-paid .billing-summary-icon{background:#dfe7f3;color:#163e76!important}
+.billing-page .billing-summary-card.billing-pending{--billing-accent:#f5b400}
+.billing-page .billing-summary-card.billing-pending .billing-summary-icon{background:#fff1c9;color:#9b7000!important}
+.billing-page .billing-summary-card.billing-overdue{--billing-accent:#e45a5a}
+.billing-page .billing-summary-card.billing-overdue .billing-summary-icon{background:#fde8e6;color:#b83b3b!important}
+.billing-heading-actions .primary-btn svg{width:15px;height:15px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.billing-page .billing-total-card{display:grid;grid-template-columns:minmax(0,1fr) 72px;align-items:center;gap:16px;background:linear-gradient(120deg,#0a172a,#0f2f5b)!important;color:#fff!important}
+.billing-page .billing-total-content{min-width:0}
+.billing-page .billing-total-card .billing-summary-label,.billing-page .billing-total-card .billing-summary-label span{color:var(--sz-gold)!important}
+.billing-page .billing-total-card .billing-total-content>strong,.billing-page .billing-total-card .billing-total-content>small{color:#fff!important}
+.billing-page .billing-total-card .billing-total-content>strong{display:block;margin:3px 0;font-size:1.95rem;line-height:1.12}
+.billing-page .billing-total-card .billing-total-content>small{opacity:.8}
+.billing-summary-breakdown{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:11px}
+.billing-summary-breakdown span{font-size:.65rem;color:rgba(255,255,255,.78)}
+.billing-summary-breakdown b{margin-left:4px;color:#fff}
+.billing-summary-bar{display:flex;overflow:hidden;height:5px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.14)}
+.billing-summary-bar i{display:block;height:100%}
+.billing-bar-paid{background:#286bc9}
+.billing-bar-pending{background:#f5b400}
+.billing-bar-overdue{background:#f06b68}
+.billing-paid-ring{position:relative;display:grid;place-content:center;justify-items:center;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--sz-gold) var(--paid-percent),rgba(255,255,255,.16) 0)}
+.billing-paid-ring::before{position:absolute;inset:5px;content:"";border-radius:50%;background:#102645}
+.billing-paid-ring strong,.billing-paid-ring span{position:relative;z-index:1}
+.billing-paid-ring strong{color:#fff!important;font-size:1rem;line-height:1}
+.billing-paid-ring span{margin-top:4px;color:rgba(255,255,255,.7)!important;font-size:.6rem}
+.billing-summary-breakdown span{color:rgba(255,255,255,.78)!important}
+.billing-filter-form{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(120px,.8fr)) auto;align-items:end;gap:10px;padding:12px;margin:0 0 16px;background:#eff3f8;border:1px solid var(--sz-line);border-radius:17px}
+.billing-filter-form>label{display:flex;min-width:0;flex-direction:column;gap:5px}
+.billing-filter-form>label>span{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sz-muted)}
+.billing-filter-form input:not([type=hidden]),.billing-filter-form select{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid var(--sz-line);border-radius:10px;background:#fff;color:var(--sz-ink);font:inherit;font-size:.76rem}
+.billing-filter-form .billing-search-field input{height:38px;padding-left:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23718a80' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 11px center}
+.billing-filter-actions{display:flex;align-items:center;gap:7px}
+.billing-filter-actions .primary-btn,.billing-filter-actions .secondary-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border-radius:10px;font-size:.75rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.billing-filter-actions .primary-btn{background:var(--sz-forest);color:#fff;border:1px solid var(--sz-forest)}
+.billing-filter-actions .secondary-btn{background:#fff;color:var(--sz-ink);border:1px solid var(--sz-line)}
+.billing-records-panel{padding:16px 18px 14px!important;margin-bottom:0!important}
+.billing-records-panel .billing-table-heading{margin:0 0 10px}
+.billing-records-panel .billing-table-heading>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.billing-records-panel .billing-table-heading h2{margin:0;color:var(--sz-ink);font-size:1.15rem}
+.billing-records-panel .billing-table-heading span{color:var(--sz-muted);font-size:.76rem}
+.billing-records-panel .table-wrap{border-radius:14px}
+.billing-records-panel .table{font-size:.76rem}
+.billing-records-panel .table th{padding:10px 9px;font-size:.62rem}
+.billing-records-panel .table td{padding:9px}
+.billing-records-panel .table td small{display:block;margin-top:3px;color:var(--sz-muted);font-size:.65rem}
+.billing-records-panel .billing-customer-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.billing-customer-avatar{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--sz-gold);color:var(--sz-ink);font-size:.72rem;font-weight:800}
+.billing-records-panel .billing-row-pending td:first-child{box-shadow:inset 3px 0 #f5b400}
+.billing-records-panel .billing-view-action{padding:6px 12px;font-size:.7rem}
+.billing-records-panel .billing-pagination{margin-top:10px}
+.billing-detail-heading{margin-bottom:16px!important;padding:24px 28px!important;border-radius:22px!important}
+.billing-detail-heading .billing-detail-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--sz-gold);font-size:.65rem;font-weight:800;letter-spacing:.08em}
+.billing-detail-breadcrumb a{color:rgba(255,255,255,.72);text-decoration:none}
+.billing-detail-breadcrumb a:hover{color:#fff}
+.billing-detail-heading p.muted{margin-top:6px!important;font-size:.82rem}
+.billing-detail-heading .billing-actions{position:relative;z-index:1;display:flex;align-items:center;gap:8px}
+.billing-detail-heading .billing-actions .secondary-btn,.billing-detail-heading .billing-print-button{min-height:40px;padding:0 14px;border-radius:10px;font-size:.76rem;font-weight:800;text-decoration:none}
+.billing-detail-heading .billing-actions .secondary-btn{display:inline-flex;align-items:center;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.billing-detail-heading .billing-print-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--sz-gold);color:var(--sz-ink);border:1px solid var(--sz-gold);cursor:pointer;white-space:nowrap}
+.billing-detail-heading .billing-print-button svg{width:16px;height:16px;flex:0 0 16px}
+.billing-detail-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);align-items:start;gap:14px;margin-bottom:14px}
+.billing-detail-side{display:grid;gap:12px}
+.billing-detail-page .billing-detail-panel{min-width:0;padding:18px 20px!important;border-radius:19px!important}
+.billing-detail-page .billing-detail-panel h2{margin:0 0 11px;color:var(--sz-ink);font-size:.83rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.billing-detail-page .billing-detail-list{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;margin:0}
+.billing-detail-page .billing-detail-list dt,.billing-detail-page .billing-detail-list dd{padding:8px 0;border-bottom:1px dashed var(--sz-line);font-size:.78rem}
+.billing-detail-page .billing-detail-list dt{color:var(--sz-muted)}
+.billing-detail-page .billing-detail-list dd{margin:0;color:var(--sz-ink);font-weight:700;text-align:right}
+.billing-detail-page .billing-total-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:54px;box-sizing:border-box;margin:5px 0;padding:0 13px;border-radius:11px;background:linear-gradient(110deg,#0a172a,#0f2f5b)}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-label,.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-value{padding:0!important;border:0!important;background:none!important;color:#fff}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-label{color:var(--sz-gold)!important;font-size:.62rem;font-weight:800;text-transform:uppercase}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-value{font-size:1.25rem}
+.billing-customer-profile{display:flex;align-items:center;gap:12px}
+.billing-customer-profile .billing-customer-avatar{width:42px;height:42px;flex-basis:42px;font-size:.95rem}
+.billing-customer-profile strong,.billing-customer-profile span:not(.billing-customer-avatar){display:block}
+.billing-customer-profile strong{color:var(--sz-ink);font-size:.9rem}
+.billing-customer-profile div>span{margin-top:2px;color:var(--sz-muted);font-size:.72rem;overflow-wrap:anywhere}
+.billing-payment-history{padding:18px 20px!important}
+.billing-payment-history .billing-table-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.billing-payment-history .billing-table-heading>div{display:grid;gap:3px}
+.billing-payment-history .billing-table-heading h2{margin:0;font-size:1.1rem}
+.billing-payment-history .billing-table-heading span{font-size:.75rem;color:var(--sz-muted)}
+.billing-payment-history .table{min-width:920px;font-size:.75rem}
+.billing-payment-history .table th{padding:10px 9px;font-size:.63rem}
+.billing-payment-history .table td{padding:9px}
+.billing-payment-history .table td:first-child,.billing-payment-history .table td:nth-child(5){white-space:nowrap}
+.billing-payment-history .billing-record-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:165px}
+.billing-payment-history .billing-record-actions form{margin:0}
+.billing-payment-history .billing-payment-form{display:flex;align-items:center;gap:5px}
+.billing-payment-history .billing-payment-form select{width:auto;min-width:94px;min-height:32px;padding:4px 7px;border:1px solid var(--sz-line);border-radius:8px;background:#fff;color:var(--sz-ink);font-size:.7rem}
+.billing-payment-history .billing-record-actions .primary-btn,.billing-payment-history .billing-delete-payment,.billing-payment-history .action-btn{min-height:31px;padding:5px 9px;border-radius:8px;font-size:.68rem}
+.billing-payment-history .billing-record-actions .primary-btn{background:var(--sz-forest);color:#fff;border:0;font-weight:800}
+.billing-payment-history .billing-delete-payment{background:#fde8e6;color:#a23333;border:1px solid #f6c7c2;font-weight:800;cursor:pointer}
+.billing-payment-history .billing-proof-decline{position:relative}
+.billing-payment-history .billing-proof-decline>summary{cursor:pointer;list-style:none}
+.billing-payment-history .billing-proof-decline>form{position:absolute;z-index:5;right:0;top:calc(100% + 6px);width:240px;padding:12px;background:#fff;border:1px solid var(--sz-line);border-radius:12px;box-shadow:var(--sz-shadow)}
+.billing-payment-history .billing-proof-decline label{display:grid;gap:6px;color:var(--sz-muted);font-size:.75rem}
+.billing-payment-history .billing-proof-decline textarea{width:100%;box-sizing:border-box;border:1px solid var(--sz-line);border-radius:8px;padding:8px;font:inherit}
+@media(max-width:760px){.billing-page .billing-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.billing-filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}.billing-filter-form .billing-search-field{grid-column:1/-1}.billing-filter-actions{grid-column:1/-1;justify-content:flex-end}}
+@media(max-width:760px){.billing-detail-grid{grid-template-columns:1fr}.billing-detail-side{grid-template-columns:repeat(2,minmax(0,1fr))}.billing-detail-heading{align-items:flex-start!important}.billing-detail-heading .billing-actions{flex-wrap:wrap}}
+@media(max-width:980px) and (min-width:761px){.admin-dashboard-body .admin-app-shell{display:block!important;height:auto;min-height:100vh;overflow:visible}
+.admin-dashboard-body .admin-sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;width:280px!important;height:100vh;transform:translateX(-102%)}
+.admin-dashboard-body.sz-drawer .admin-sidebar{transform:none}
+.admin-dashboard-body .admin-main-panel{display:block;width:100%;height:auto;min-height:100vh;overflow:visible}
+.admin-dashboard-body .admin-dashboard-main{width:100%;padding:18px 14px}
+.admin-dashboard-body .sz-scrim{display:none}
+.admin-dashboard-body.sz-drawer .sz-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(6,15,27,.55)}
+.billing-page .billing-summary-card:not(.billing-total-card)>strong{font-size:1rem}}
+@media(max-width:560px){.billing-page-heading .billing-heading-actions{width:100%}.billing-heading-actions>*{flex:1}.billing-page .billing-summary-grid{grid-template-columns:1fr 1fr;gap:9px}.billing-page .billing-summary-card{min-height:125px;padding:14px!important}.billing-page .billing-total-card{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 62px}.billing-page .billing-paid-ring{width:58px;height:58px}.billing-page .billing-summary-card>strong{font-size:1.35rem}.billing-page .billing-total-card .billing-total-content>strong{font-size:1.75rem}.billing-summary-breakdown{gap:7px}.billing-summary-breakdown span{font-size:.58rem}.billing-filter-form{grid-template-columns:1fr}.billing-filter-form .billing-search-field,.billing-filter-actions{grid-column:auto}.billing-filter-actions>*{flex:1}.billing-records-panel{padding:14px 12px!important}.billing-detail-heading{padding:20px!important}.billing-detail-heading .billing-actions{width:100%}.billing-detail-heading .billing-actions>*{flex:1;justify-content:center}.billing-detail-side{grid-template-columns:1fr}.billing-detail-page .billing-detail-panel{padding:15px!important}.billing-detail-page .billing-detail-list dt,.billing-detail-page .billing-detail-list dd{font-size:.72rem}.billing-payment-history{padding:14px!important}.billing-payment-history .billing-table-heading{align-items:flex-start}.billing-payment-history .billing-table-heading>span{text-align:right}}
+@media print{.billing-detail-heading .billing-actions,.billing-payment-history .billing-record-actions,.billing-detail-page .billing-feedback{display:none!important}.billing-detail-page .billing-detail-panel,.billing-payment-history{box-shadow:none!important;break-inside:avoid}.billing-detail-heading{box-shadow:none!important}}
+
+/* Match the zoomed invoice-detail reference and its compact records table. */
+.billing-detail-sheet{margin-bottom:14px;padding:20px;background:#fff;border:1px solid var(--sz-line);border-radius:22px;box-shadow:var(--sz-shadow)}
+.billing-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.billing-back-link{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--sz-line);border-radius:999px;background:#eff3f8;color:var(--sz-forest);font-size:.72rem;font-weight:800;text-decoration:none}
+.billing-back-link:hover{background:#dfe7f3}
+.billing-detail-actions{display:flex;align-items:center;gap:8px}
+.billing-detail-actions>.billing-status{padding:7px 12px;font-size:.7rem}
+.billing-detail-actions .billing-print-button{min-height:36px;padding:0 13px;border:0;border-radius:10px;background:var(--sz-gold);color:var(--sz-ink);font-size:.75rem;font-weight:800;box-shadow:0 8px 15px -10px rgba(10,23,42,.6);cursor:pointer}
+.billing-detail-sheet>h1{margin:0;color:var(--sz-ink);font-family:var(--font-display);font-size:1.45rem;line-height:1.2}
+.billing-issued-date{margin:4px 0 14px;color:var(--sz-muted);font-size:.72rem}
+.billing-payment-timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin:0;padding:14px 8px 10px;list-style:none;border:1px solid var(--sz-line);border-radius:16px;background:#eff3f8}
+.billing-payment-timeline::before{position:absolute;top:29px;left:16%;right:16%;height:2px;content:"";background:#c8d1de}
+.billing-payment-timeline.billing-stage-2::before{background:linear-gradient(to right,#16488f 0 50%,#c8d1de 50% 100%)}
+.billing-payment-timeline.billing-stage-3::before{background:#16488f}
+.billing-payment-timeline li{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;text-align:center}
+.billing-payment-timeline li>span{display:grid;place-items:center;width:32px;height:32px;border:2px solid #c8d1de;border-radius:50%;background:#fff;color:#788290;font-size:.85rem}
+.billing-payment-timeline li.is-complete>span{border-color:#16488f;background:#16488f;color:#fff}
+.billing-payment-timeline li.is-current>span{width:38px;height:38px;margin-top:-3px;border:5px solid #f7df79;background:var(--sz-gold);color:var(--sz-ink);box-shadow:0 0 0 3px rgba(245,180,0,.18)}
+.billing-payment-timeline li strong{color:var(--sz-ink);font-size:.68rem}
+.billing-payment-timeline li small{color:var(--sz-muted);font-size:.61rem}
+.billing-detail-page .billing-detail-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr);gap:12px;margin-bottom:14px}
+.billing-detail-page .billing-detail-panel{padding:15px 16px!important;border-radius:17px!important;box-shadow:none!important}
+.billing-detail-page .billing-charge-panel h2,.billing-detail-page .billing-customer-panel h2,.billing-detail-page .billing-reservation-panel h2{margin-bottom:8px;font-size:.68rem;letter-spacing:.1em}
+.billing-detail-page .billing-detail-list dt,.billing-detail-page .billing-detail-list dd{padding:7px 0;font-size:.68rem}
+.billing-detail-page .billing-total-row{min-height:54px}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-label,.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-value{padding:0!important;border:0!important;background:none!important}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-label{font-size:.62rem}
+.billing-detail-page .billing-detail-panel .billing-total-row .billing-total-value{font-size:1.25rem}
+.billing-detail-side{gap:10px}
+.billing-detail-side .billing-reservation-panel .billing-detail-list dt,.billing-detail-side .billing-reservation-panel .billing-detail-list dd{padding:6px 0;font-size:.66rem}
+.billing-detail-page .billing-customer-profile .billing-customer-avatar{width:34px;height:34px;flex-basis:34px}
+.billing-detail-page .billing-customer-profile strong{font-size:.76rem}
+.billing-detail-page .billing-customer-profile div>span{font-size:.64rem}
+.billing-detail-page .billing-payment-history{margin-bottom:20px;padding:12px 16px!important;border-radius:15px!important}
+.billing-payment-records-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.billing-payment-records-summary>span:first-child{display:grid;gap:3px}
+.billing-payment-records-summary strong{color:var(--sz-ink);font-size:.82rem}
+.billing-payment-records-summary small{color:var(--sz-muted);font-size:.65rem}
+.billing-records-toggle{display:flex;align-items:center;gap:6px;color:var(--sz-forest);font-size:.68rem;font-weight:800}
+.billing-payment-history[open] .billing-payment-records-summary{margin-bottom:12px}
+.billing-invoice-section-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#dee7f3;color:#164280;font-size:.85rem}
+.billing-records-panel .billing-table-heading>div{align-items:center;gap:10px}
+.billing-records-panel .billing-table-heading>div>div{display:grid;gap:2px}
+.billing-records-panel .table-wrap{border-radius:14px}
+.billing-records-panel .table{min-width:790px;font-size:.68rem}
+.billing-records-panel .table th{padding:9px 10px;font-size:.58rem;letter-spacing:.07em}
+.billing-records-panel .table td{padding:11px 10px;vertical-align:middle}
+.billing-records-panel .table td:nth-child(1),.billing-records-panel .table td:nth-child(5){white-space:nowrap}
+.billing-records-panel .table td:nth-child(3)>strong{display:block}
+.billing-records-panel .billing-row-pending td{background:#fff8df}
+.admin-management-page .billing-records-panel .billing-row-pending td,.admin-management-page .billing-records-panel .billing-row-pending:hover td{background:#fff8df}
+.billing-records-panel .table td:nth-child(4){min-width:104px}
+.billing-records-panel .billing-customer-cell{white-space:normal;min-width:95px}
+.billing-records-panel .billing-customer-avatar{flex-basis:24px;width:24px;height:24px;font-size:.62rem}
+.billing-method-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--sz-line);border-radius:999px;background:#fff;color:var(--sz-ink);font-size:.62rem;font-weight:800;white-space:nowrap}
+.billing-method-pill i{width:8px;height:8px;border-radius:50%;background:#198bdb}
+.billing-method-maya i{background:#104ca0}
+.billing-method-maribank i{background:#ed643e}
+.billing-method-creditcard i{background:#7950a1}
+.billing-method-debitcard i{background:#7950a1}
+.billing-records-panel .billing-status{padding:5px 9px;font-size:.62rem}
+.billing-records-panel .billing-view-action{min-height:28px;padding:5px 10px;border-radius:8px}
+.billing-status-legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--sz-line)}
+.billing-status-legend>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.billing-status-legend>div>strong{margin-right:3px;color:var(--sz-muted);font-size:.55rem;text-transform:uppercase;letter-spacing:.05em}
+.billing-legend-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:999px;font-size:.56rem;font-weight:800}
+.billing-legend-pill::before{width:5px;height:5px;border-radius:50%;background:currentColor;content:""}
+.billing-summary-breakdown .billing-breakdown-item{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.billing-summary-breakdown .billing-breakdown-item i{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%}
+.billing-summary-breakdown .billing-breakdown-paid{color:#6296df!important}
+.billing-summary-breakdown .billing-breakdown-paid i{background:#286bc9}
+.billing-summary-breakdown .billing-breakdown-pending{color:#ffd45d!important}
+.billing-summary-breakdown .billing-breakdown-pending i{background:#f5b400}
+.billing-summary-breakdown .billing-breakdown-overdue{color:#ff928c!important}
+.billing-summary-breakdown .billing-breakdown-overdue i{background:#f06b68}
+.billing-summary-breakdown .billing-breakdown-item b{margin-left:0;color:#fff!important}
+.billing-payment-history .ad-panel-head{margin-bottom:12px}
+.billing-payment-history .ad-panel-head h2{font-size:1.1rem}
+.billing-payment-history .ad-panel-head p{font-size:.75rem}
+@media(max-width:1100px) and (min-width:761px){.billing-page .billing-summary-grid{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px}.billing-page .billing-summary-card{padding-right:13px!important;padding-left:13px!important}.billing-page .billing-summary-breakdown{gap:5px 8px}.billing-page .billing-summary-breakdown span{font-size:.57rem}.billing-page .billing-filter-form{grid-template-columns:minmax(165px,1.5fr) repeat(3,minmax(100px,.8fr)) auto;gap:7px;padding:10px}.billing-page .billing-filter-actions{gap:5px}.billing-page .billing-filter-actions .primary-btn,.billing-page .billing-filter-actions .secondary-btn{padding:0 10px}}
+@media(max-width:760px){.billing-detail-page .billing-detail-grid{grid-template-columns:1fr}.billing-detail-page .billing-detail-side{grid-template-columns:repeat(2,minmax(0,1fr))}.billing-detail-page .billing-detail-sheet{padding:16px}.billing-detail-page .billing-detail-panel{padding:15px!important}}
+@media(max-width:560px){.billing-detail-page .billing-detail-toolbar{align-items:flex-start;flex-direction:column}.billing-detail-page .billing-detail-actions{width:100%;justify-content:flex-end}.billing-detail-page .billing-detail-sheet>h1{font-size:1.25rem}.billing-detail-page .billing-detail-side{grid-template-columns:1fr}.billing-detail-page .billing-payment-timeline{gap:3px;padding-right:3px;padding-left:3px}.billing-payment-timeline::before{left:18%;right:18%}.billing-payment-timeline li strong{font-size:.59rem}.billing-payment-timeline li small{font-size:.55rem}.billing-records-panel{padding:14px 12px!important}.billing-status-legend{align-items:flex-start;flex-direction:column}}
+@media print{.billing-detail-page .billing-detail-toolbar,.admin-sidebar,.admin-dashboard-header,.admin-dashboard-footer{display:none!important}.billing-detail-page .billing-detail-sheet,.billing-detail-page .billing-detail-panel{box-shadow:none!important;break-inside:avoid}}
+
+@page billing-invoice{size:landscape;margin:8mm}
+@media print{
+  .billing-detail-page{page:billing-invoice}
+  html,body.admin-dashboard-body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#121e2f!important}
+  body.admin-dashboard-body .admin-app-shell,body.admin-dashboard-body .admin-main-panel,body.admin-dashboard-body .admin-dashboard-main{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#121e2f!important;box-shadow:none!important}
+  .admin-sidebar,.sz-scrim,.admin-dashboard-header,.admin-dashboard-footer{display:none!important}
+  .billing-detail-page{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;color:#121e2f!important}
+  .billing-detail-page *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .billing-detail-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:0!important;margin:0 0 5mm!important;padding:4mm!important;border:0!important;border-radius:4mm!important;background:linear-gradient(118deg,#0a172a 0%,#0f284a 58%,#1b437a 100%)!important;color:#fff!important;box-shadow:none!important;break-inside:avoid}
+  .billing-detail-heading h1{font-size:20pt!important;line-height:1.1!important}
+  .billing-detail-heading p.muted{margin-top:2mm!important;font-size:8pt!important}
+  .billing-detail-heading h1,.billing-detail-heading p.muted{color:#fff!important}
+  .billing-detail-heading .billing-detail-breadcrumb{color:#f5b400!important}
+  .billing-detail-heading .billing-actions{display:none!important}
+  .billing-detail-page .billing-detail-grid{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr)!important;gap:4mm!important;margin:0 0 4mm!important;break-inside:avoid}
+  .billing-detail-page .billing-detail-side{display:grid!important;grid-template-columns:1fr!important;gap:3mm!important}
+  .billing-detail-page .billing-detail-panel,.billing-detail-page .billing-payment-history{min-width:0!important;margin:0!important;padding:4mm!important;border:1px solid #dfe4ec!important;border-radius:3mm!important;background:#fff!important;color:#121e2f!important;box-shadow:none!important;break-inside:avoid}
+  .billing-detail-page .billing-detail-panel h2,.billing-payment-history .ad-panel-head h2{margin-bottom:2mm!important;color:#121e2f!important}
+  .billing-detail-page .billing-detail-list dt,.billing-detail-page .billing-detail-list dd{padding:1.1mm 0!important;font-size:8pt!important;line-height:1.15!important}
+  .billing-detail-page .billing-detail-list dt{color:#525c6a!important}
+  .billing-detail-page .billing-detail-list dd{color:#121e2f!important}
+  .billing-detail-page .billing-total-row{min-height:12mm!important;margin:1.5mm 0!important;padding:0 3mm!important;border-radius:2mm!important;background:linear-gradient(110deg,#0a172a,#0f2f5b)!important}
+  .billing-detail-page .billing-detail-panel .billing-total-row .billing-total-label{color:#f5b400!important}
+  .billing-detail-page .billing-detail-panel .billing-total-row .billing-total-value{color:#fff!important}
+  .billing-detail-page .billing-status{border:1px solid currentColor!important}
+  .billing-detail-page .billing-feedback,.billing-payment-history .billing-record-actions{display:none!important}
+  .billing-payment-history .ad-panel-head{margin-bottom:2mm!important}
+  .billing-payment-history .ad-panel-head p{color:#525c6a!important}
+  .billing-payment-history .table-wrap{width:100%!important;overflow:visible!important;border:1px solid #dfe4ec!important;border-radius:3mm!important;background:#fff!important}
+  .billing-payment-history .table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;background:#fff!important}
+  .billing-payment-history .table th,.billing-payment-history .table td{padding:1.5mm!important;border-bottom:1px solid #dfe4ec!important;background:#fff!important;color:#121e2f!important;font-size:7.5pt!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  .billing-payment-history .table th{background:#eff3f8!important;font-size:6.5pt!important;text-transform:uppercase!important}
+  .billing-payment-history .table th:last-child,.billing-payment-history .table td:last-child{display:none!important}
+  .billing-payment-history .table .billing-status{background:#e6edf7!important;color:#173968!important}
+  .billing-detail-page .billing-charge-panel,.billing-detail-page .billing-customer-panel,.billing-detail-page .billing-reservation-panel{break-inside:avoid}
+}
+
+.maintenance-record-actions{align-items:center;gap:6px}
+.maintenance-record-actions form{display:flex;align-items:center;gap:5px;margin:0}
+.maintenance-record-actions form select{max-width:110px;min-height:34px;padding:5px 7px;border:1px solid var(--sz-line);border-radius:9px;background:#fff;color:var(--sz-ink);font-size:.75rem}
+.maintenance-details-dialog{width:min(640px,calc(100% - 32px));max-height:85vh;padding:26px;border:1px solid var(--sz-line);border-radius:22px;background:#fff;color:var(--sz-ink);box-shadow:0 24px 70px rgba(10,23,42,.25)}
+.maintenance-details-dialog::backdrop{background:rgba(8,17,29,.58);backdrop-filter:blur(3px)}
+.maintenance-details-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.maintenance-details-heading h2{margin:4px 0 0;font-size:1.4rem}
+.maintenance-details-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--sz-line);border-radius:50%;background:#eff3f8;color:var(--sz-ink);font-size:1.45rem;line-height:1;cursor:pointer}
+.maintenance-details-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.maintenance-details-list>div{min-width:0;padding:12px 14px;border:1px solid var(--sz-line);border-radius:13px;background:#f8fbf9}
+.maintenance-details-list>div[hidden]{display:none!important}
+.maintenance-details-list dt{margin-bottom:4px;color:var(--sz-muted);font-size:.72rem;font-weight:700}
+.maintenance-details-list dd{margin:0;overflow-wrap:anywhere;font-size:.9rem;font-weight:700;white-space:pre-wrap}
+.maintenance-details-list .maintenance-detail-description{grid-column:1/-1}
+.maintenance-details-footer{display:flex;justify-content:flex-end;margin-top:20px}
+@media(max-width:560px){.maintenance-details-dialog{padding:19px;border-radius:17px}.maintenance-details-list{grid-template-columns:1fr}.maintenance-details-list .maintenance-detail-description{grid-column:auto}}
+.admin-sidebar button.admin-nav-logout{font:inherit;text-align:left;cursor:pointer}
+.issue-action-group{display:flex;min-width:190px;flex-direction:column;align-items:flex-start;gap:8px}
+.issue-action-links{display:flex;align-items:center;gap:8px}
+.issue-action-links .inline-form{margin:0}
+.issue-status-form{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.issue-report-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.issue-report-detail-grid>div{min-width:0;padding:14px;border:1px solid var(--sz-line);border-radius:12px;background:#f8fcfb}
+.issue-report-detail-grid dt{margin-bottom:6px;color:var(--sz-muted);font-size:.78rem;font-weight:700}
+.issue-report-detail-grid dd{margin:0;color:var(--sz-ink);font-weight:700;overflow-wrap:anywhere}
+.issue-report-user-message{margin-top:20px;padding:18px;border:1px solid #f0c4b6;border-radius:14px;background:#fff7f3}
+.issue-report-user-message h3{margin:0 0 10px;color:#7d3425;font-size:1rem}
+.issue-report-user-message p{margin:0;color:#3d342f;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.issue-report-detail-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.issue-report-detail-actions .inline-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.issue-report-detail-actions label{font-weight:700}
+@media(max-width:760px){.issue-report-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.issue-action-group{min-width:170px}}
+@media(max-width:520px){.issue-report-detail-grid{grid-template-columns:minmax(0,1fr)}.issue-action-group{min-width:0}.issue-status-form{flex-wrap:wrap}}
+
+@media(max-width:600px){
+  .admin-dashboard-main{padding:18px 14px 24px}
+  .admin-header-inner{height:60px;padding:0 12px}
+  .sz-top-left{gap:9px}
+  .sz-crumb strong{font-size:1.05rem}
+  .sz-top-right{gap:7px}
+  .ad-hero,.ad-card{padding:20px 16px;border-radius:18px}
+  .admin-management-page>.admin-panel-topbar{align-items:flex-start;flex-direction:column;gap:14px}
+  .admin-management-page>.admin-panel-topbar>*{max-width:100%;min-width:0}
+  .admin-management-page>.admin-panel-topbar button,.admin-management-page>.admin-panel-topbar a{max-width:100%;white-space:normal}
+  .admin-dashboard-main .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ---------- ANDROID / SMALL-SCREEN ADMIN REFINEMENTS ---------- */
+@media(max-width:600px){
+  .admin-dashboard-body{min-width:320px}
+  .admin-dashboard-header{padding-top:env(safe-area-inset-top)}
+  .admin-header-inner{min-height:58px;height:auto;gap:8px}
+  .sz-top-left{min-width:0;gap:8px}
+  .sz-menu-btn{flex:0 0 44px;width:44px;height:44px}
+  .sz-crumb{max-width:min(48vw,220px)}
+  .sz-crumb small{font-size:.66rem}
+  .sz-crumb strong{font-size:.96rem;max-width:100%}
+  .sz-top-right{gap:5px}
+  .sz-user{min-width:42px;min-height:44px;justify-content:center}
+  .sz-user .u-avatar{width:32px;height:32px}
+  .sz-bell{width:42px;height:42px}
+  .sz-menu{position:fixed;top:calc(66px + env(safe-area-inset-top));right:10px;left:10px;max-height:calc(100svh - 82px);overflow:auto}
+  .sz-menu a,.sz-menu button{min-height:44px}
+  .admin-dashboard-main{padding:16px 12px calc(24px + env(safe-area-inset-bottom))}
+  .admin-dashboard-footer{padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+  .ad-hero{padding:21px 17px;border-radius:20px}
+  .ad-hero h1{font-size:clamp(1.6rem,7vw,2rem)}
+  .ad-hero-actions{display:grid;grid-template-columns:1fr;width:100%}
+  .ad-hero-btn{min-height:46px}
+  .admin-panel-topbar,.admin-management-page .reservations-page-heading,.admin-management-page .reports-heading,.admin-management-page .billing-page-heading{padding:20px 17px!important;border-radius:19px}
+  .admin-panel-topbar h1,.reservations-page-heading h1,.reports-heading h1,.billing-page-heading h1{font-size:clamp(1.45rem,7vw,1.9rem)!important;overflow-wrap:anywhere}
+  .admin-management-page .ad-panel,.ad-panel,.admin-form-panel,.reservation-summary-panel,.reservations-records-panel,.report-data-section,.admin-shortcut-panel{padding:16px 13px!important;border-radius:18px}
+  .admin-management-page .form-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .admin-management-page .field.full{grid-column:auto}
+  .admin-management-page .field input,.admin-management-page .field select,.admin-management-page .field textarea{font-size:16px!important;min-height:46px}
+  .admin-management-page .field textarea{min-height:100px}
+  .admin-management-page form[method="get"],.ad-filter{align-items:stretch;flex-direction:column;padding:11px}
+  .admin-management-page form[method="get"] input:not([type="hidden"]),.admin-management-page form[method="get"] select,.ad-filter input,.ad-filter select{width:100%!important;min-width:0!important;min-height:46px;font-size:16px}
+  .admin-management-page form[method="get"] button,.ad-filter button,.admin-management-page .form-actions>*{width:100%;min-height:46px;justify-content:center}
+  .admin-management-page .form-actions{display:grid;grid-template-columns:1fr}
+  .admin-management-page .table-wrap,.admin-dashboard-main .table-wrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .admin-management-page .table{min-width:640px}
+  .admin-management-page .table th,.admin-management-page .table td{padding:11px 12px}
+  .admin-management-page .table select,.admin-management-page .table input{min-height:42px;font-size:16px}
+  .admin-management-page .action-group,.admin-management-page .form-actions{gap:8px}
+  .admin-management-page .action-group>*{min-height:42px}
+  .ad-panel-head{align-items:flex-start}
+  .ad-panel-head>a,.ad-panel-head>.action-btn{margin-left:0}
+  .ad-kpis,.ad-kpis-2,.ad-kpis-4,.reference-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ad-kpis-3{grid-template-columns:1fr}
+  .billing-filter-actions>*{min-height:44px}
+}
+
+@media(max-width:380px){
+  .admin-header-inner{padding-right:9px;padding-left:9px}
+  .sz-top-right{gap:3px}
+  .sz-crumb{max-width:42vw}
+  .admin-dashboard-main{padding-right:10px;padding-left:10px}
+  .ad-kpis,.ad-kpis-2,.ad-kpis-4,.reference-metric-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+  body.admin-dashboard-body{min-height:100svh;overflow-x:hidden}
+  .admin-management-page .admin-panel-topbar .add-btn,
+  .admin-management-page .admin-panel-topbar .primary-btn,
+  .admin-management-page .admin-panel-topbar .secondary-btn,
+  .admin-management-page .form-actions button,
+  .admin-management-page .form-actions a,
+  .admin-management-page .action-group button,
+  .admin-management-page .action-group a{min-height:44px}
+  .admin-management-page .table-wrap{border-radius:14px;touch-action:pan-x pan-y}
+  .admin-management-page .table th,.admin-management-page .table td{overflow-wrap:anywhere}
+  .maintenance-details-dialog{width:calc(100% - 24px);max-height:calc(100svh - 32px)}
+}

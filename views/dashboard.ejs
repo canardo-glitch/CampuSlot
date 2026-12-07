@@ -1,0 +1,98 @@
+<%- include('partials/header') %>
+<%
+  function fmtT(v){ return String(v||'').slice(0,5); }
+  var _first = profile.name.split(/\s+/)[0];
+  var _hour = new Date().getHours();
+  var _greet = _hour < 12 ? 'Good morning' : (_hour < 18 ? 'Good afternoon' : 'Good evening');
+%>
+<div class="ud-page">
+
+  <section class="ud-hero">
+    <div class="ud-hero-copy">
+      <p class="ud-date"><%= new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}) %></p>
+      <h1><%= _greet %>, <%= _first %>.</h1>
+      <p class="ud-hero-sub">Find a free classroom or laboratory, submit reservation requests, and track your bookings, all from one place.</p>
+      <div class="ud-hero-cta">
+        <a class="sz-btn gold" href="/search.php"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Find a room or lab</a>
+        <a class="sz-btn ghost" href="/reservations.php">My reservations</a>
+      </div>
+    </div>
+    <div class="ud-hero-art" aria-hidden="true">
+      <div class="ud-mini"><i></i><i class="t"></i><i></i><i></i><i class="t"></i><i class="s"></i><i></i><i class="t"></i><i></i><i class="s"></i><i class="s"></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="ud-stats" aria-label="Summary">
+    <article class="ud-stat">
+      <span class="ud-stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span>
+      <div><p>Total reservations</p><strong data-count="<%= stats.totalReservations %>"><%= stats.totalReservations %></strong><small>All your bookings</small></div>
+    </article>
+    <article class="ud-stat accent">
+      <span class="ud-stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div><p>Upcoming</p><strong data-count="<%= stats.upcoming %>"><%= stats.upcoming %></strong><small>Pending or approved</small></div>
+    </article>
+  </section>
+
+  <div class="ud-grid">
+    <section class="ud-card ud-upcoming">
+      <div class="ud-card-head"><h2>Next reservation</h2><a href="/reservations.php">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <% if(upcoming){ var _d = new Date(upcoming.reservation_date+'T12:00:00'); %>
+        <div class="ud-ticket">
+          <div class="ud-ticket-date"><span><%= _d.toLocaleDateString('en-US',{month:'short'}) %></span><strong><%= _d.getDate() %></strong><small><%= _d.toLocaleDateString('en-US',{weekday:'short'}) %></small></div>
+          <div class="ud-ticket-body">
+            <div class="ud-ticket-top">
+              <h3><%= upcoming.room_name %><% if(upcoming.room_number){ %> <em>&middot; <%= upcoming.room_number %></em><% } %></h3>
+              <span class="reservation-status-badge status-<%= upcoming.status %>"><%= upcoming.status %></span>
+            </div>
+            <p class="ud-ticket-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-5h6v5"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01"/></svg><%= upcoming.building_name %></p>
+            <p class="ud-ticket-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><%= fmtT(upcoming.start_time) %> &ndash; <%= fmtT(upcoming.end_time) %></p>
+            <div class="ud-ticket-actions">
+              <a class="ud-btn solid" href="/reservation.php?id=<%= upcoming.id %>">View reservation</a>
+            </div>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="ud-empty">
+          <span class="ud-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span>
+          <h3>No upcoming reservations</h3>
+          <p>Find an available room or laboratory to get started.</p>
+          <a class="sz-btn gold dark" href="/search.php">Find a room or lab</a>
+        </div>
+      <% } %>
+    </section>
+
+    <aside class="ud-card ud-actions">
+      <div class="ud-card-head"><h2>Quick actions</h2></div>
+      <div class="ud-action-list">
+        <a href="/search.php"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><div><b>Find a room or lab</b><small>Check availability</small></div></a>
+        <a href="/reservations.php"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span><div><b>My reservations</b><small>Track and manage</small></div></a>
+        <a href="/notifications.php"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Notifications</b><small>Latest updates</small></div></a>
+        <a href="/profile.php"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>My profile</b><small>Account details</small></div></a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="ud-card">
+    <div class="ud-card-head"><h2>Recent reservations</h2><a href="/reservations.php">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="table-wrap">
+      <table class="ud-table">
+        <thead><tr><th>Facility</th><th>Date</th><th>Time</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead>
+        <tbody>
+          <% if(!recentReservations.length){ %>
+            <tr><td colspan="5" class="ud-table-empty">No reservations yet. <a href="/search.php">Find a room or lab</a></td></tr>
+          <% } %>
+          <% recentReservations.forEach(function(item){ %>
+            <tr>
+              <td><strong><%= item.room_name %></strong><small><%= item.building_name %></small></td>
+              <td><%= new Date(item.reservation_date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) %></td>
+              <td><%= fmtT(item.start_time) %> &ndash; <%= fmtT(item.end_time) %></td>
+              <td><span class="reservation-status-badge status-<%= item.status %>"><%= item.status %></span></td>
+              <td class="ud-table-act"><a href="/reservation.php?id=<%= item.id %>">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('partials/user-footer') %>

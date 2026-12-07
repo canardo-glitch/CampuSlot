@@ -1,0 +1,208 @@
+<%- include('partials/public-header') %>
+<div class="auth-layout auth-layout-register">
+  <section class="auth-visual" aria-label="CampuSlot room reservations">
+    <a class="auth-brand" href="/index.php" aria-label="CampuSlot home">
+      <img src="/assets/images/logo-mark.svg" alt="" width="38" height="38">
+      <span>CampuSlot</span>
+    </a>
+
+    <div class="auth-story">
+      <span class="auth-eyebrow"><span aria-hidden="true">♧</span>For students, faculty and staff</span>
+      <h1>Create your account<br>and start reserving.</h1>
+      <p>One account lets you search rooms and laboratories, reserve a space, and track every request.</p>
+      <ol class="auth-steps">
+        <li><span>1</span><div><strong>Register with your ID</strong><small>Takes less than a minute</small></div></li>
+        <li><span>2</span><div><strong>Search and reserve a room</strong><small>Pick the date, time and group size</small></div></li>
+        <li><span>3</span><div><strong>Submit your request for approval</strong><small>We notify you about every update</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="auth-main auth-main-register">
+    <div class="auth-top-actions"><%- include('partials/theme-toggle') %><a class="auth-top-link" href="/login.php">Already registered? Sign in</a></div>
+    <div class="auth-card auth-card-register">
+      <h1 class="auth-title">Create your CampuSlot account</h1>
+      <p class="auth-intro">Fields marked with <span class="auth-required">*</span> are required.</p>
+
+      <% if (flash && flash.error) { %>
+        <div class="alert error" role="alert"><%= flash.error %></div>
+      <% } %>
+
+      <form class="auth-form auth-register-form" method="post" action="/register.php">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+        <div class="auth-section-heading">About you</div>
+        <div class="form-grid">
+          <div class="field auth-field full">
+            <label for="reg_name">Full name <span class="auth-required">*</span></label>
+            <input id="reg_name" name="name" type="text" placeholder="Juan Dela Cruz" required autocomplete="name">
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_user_code">Student / employee ID <span class="auth-required">*</span></label>
+            <input id="reg_user_code" name="user_code" type="text" placeholder="2026-00123" required autocomplete="off">
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_contact">Contact number <span class="auth-required">*</span></label>
+            <input id="reg_contact" name="contact_number" type="tel" placeholder="09XX XXX XXXX" required autocomplete="tel">
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_role">User type <span class="auth-required">*</span></label>
+            <select id="reg_role" name="role" required>
+              <option value="" disabled selected>Select user type</option>
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+            </select>
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_department">Department / course <span class="auth-required">*</span></label>
+            <input id="reg_department" name="department" type="text" placeholder="BS Information Technology" required autocomplete="organization-title">
+          </div>
+        </div>
+
+        <div class="auth-section-heading">Your login</div>
+        <div class="form-grid">
+          <div class="field auth-field full">
+            <label for="reg_email">Email address <span class="auth-required">*</span></label>
+            <input id="reg_email" name="email" type="email" placeholder="juandelacruz@email.com" required autocomplete="email">
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_password">Password <span class="auth-required">*</span></label>
+            <div class="auth-input-wrap">
+              <input id="reg_password" name="password" type="password" minlength="8" placeholder="At least 8 characters" required autocomplete="new-password">
+              <button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+          </div>
+
+          <div class="field auth-field">
+            <label for="reg_confirm">Confirm password <span class="auth-required">*</span></label>
+            <div class="auth-input-wrap">
+              <input id="reg_confirm" name="confirm_password" type="password" minlength="8" placeholder="Type it again" required autocomplete="new-password">
+              <button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+          </div>
+        </div>
+        <p class="auth-password-hint">Use 8 or more characters. A mix of letters and numbers is stronger.</p>
+
+        <label class="auth-terms" for="reg_terms">
+          <input id="reg_terms" name="agree_terms" type="checkbox" required>
+          <span>I agree to the <button class="auth-policy-link" type="button" data-policy="terms">Terms &amp; Conditions</button> and <button class="auth-policy-link" type="button" data-policy="privacy">Privacy Policy</button></span>
+        </label>
+
+        <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+        <p class="auth-switch">Already have an account? <a href="/login.php">Sign in</a></p>
+      </form>
+
+      <dialog id="policyDialog" class="auth-policy-dialog" aria-labelledby="policyDialogTitle">
+        <div class="auth-policy-heading">
+          <div>
+            <p>CampuSlot Registration</p>
+            <h2 id="policyDialogTitle">Terms &amp; Conditions</h2>
+          </div>
+          <button class="auth-policy-close" type="button" aria-label="Close policy">×</button>
+        </div>
+
+        <div class="auth-policy-tabs" role="tablist" aria-label="Policy">
+          <button id="termsTab" type="button" role="tab" aria-controls="termsPolicy" aria-selected="true" data-policy-tab="terms">Terms &amp; Conditions</button>
+          <button id="privacyTab" type="button" role="tab" aria-controls="privacyPolicy" aria-selected="false" data-policy-tab="privacy">Privacy Policy</button>
+        </div>
+
+        <div class="auth-policy-content">
+          <section id="termsPolicy" role="tabpanel" aria-labelledby="termsTab" data-policy-panel="terms">
+            <h3>Account Use</h3>
+            <p>By creating a CampuSlot account, you agree to provide accurate personal and institutional information and to keep your account information and password secure.</p>
+
+            <h3>Reservations</h3>
+            <p>Reservation requests are subject to facility availability and approval. Users must follow the applicable room or laboratory rules, scheduled time, capacity limits, and cancellation or maintenance notices.</p>
+
+            <h3>Acceptable Use</h3>
+            <p>You may use CampuSlot only for legitimate room and laboratory reservations. Unauthorized access, account misuse, falsified requests, interference with the system, or damage to facilities is prohibited.</p>
+
+            <h3>Account Administration</h3>
+            <p>Administrators may approve, reject, update, or cancel reservation requests as permitted by campus operations. Campus management may deactivate accounts or remove access that violates these conditions.</p>
+
+            <h3>Updates</h3>
+            <p>These terms may be updated as system features or campus policies change. Continued use of CampuSlot after an update means you accept the revised terms.</p>
+          </section>
+
+          <section id="privacyPolicy" role="tabpanel" aria-labelledby="privacyTab" data-policy-panel="privacy" hidden>
+            <h3>Information We Collect</h3>
+            <p>CampuSlot collects information needed to operate the reservation service, including your name, student or employee ID, email address, contact number, department or course, user type, account credentials, and reservation records.</p>
+
+            <h3>How Information Is Used</h3>
+            <p>Your information is used to create and secure your account, process and manage reservations, send relevant notifications, maintain facility records, and support authorized administrative operations.</p>
+
+            <h3>Data Protection</h3>
+            <p>Passwords are stored in hashed form. Account and reservation access is limited to authorized users and system administrators. Users should not share login credentials or submit information that is not necessary for the service.</p>
+
+            <h3>Data Retention and Sharing</h3>
+            <p>Reservation and account records are retained for campus administration and operational reporting. Information is not sold or publicly disclosed; access is limited to authorized system and campus personnel for legitimate service purposes.</p>
+
+            <h3>Your Responsibility</h3>
+            <p>Do not register using another person's identity or provide false information. If you believe an account or personal record is inaccurate or unauthorized, contact an administrator through the system.</p>
+          </section>
+        </div>
+
+        <div class="auth-policy-footer">
+          <button class="auth-policy-read" type="button">I have read this</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.auth-password-toggle').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var input = button.parentElement.querySelector('input');
+    var showing = input.type === 'password';
+    input.type = showing ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(showing));
+    button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+  });
+});
+
+var policyDialog = document.getElementById('policyDialog');
+var policyDialogTitle = document.getElementById('policyDialogTitle');
+
+function showPolicy(policy) {
+  document.querySelectorAll('[data-policy-tab]').forEach(function (tab) {
+    var active = tab.dataset.policyTab === policy;
+    tab.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('[data-policy-panel]').forEach(function (panel) {
+    panel.hidden = panel.dataset.policyPanel !== policy;
+  });
+  policyDialogTitle.textContent = policy === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions';
+}
+
+document.querySelectorAll('[data-policy]').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+    showPolicy(link.dataset.policy);
+    policyDialog.showModal();
+  });
+});
+
+document.querySelectorAll('[data-policy-tab]').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    showPolicy(tab.dataset.policyTab);
+  });
+});
+
+document.querySelector('.auth-policy-close').addEventListener('click', function () {
+  policyDialog.close();
+});
+
+document.querySelector('.auth-policy-read').addEventListener('click', function () {
+  policyDialog.close();
+});
+
+policyDialog.addEventListener('click', function (event) {
+  if (event.target === policyDialog) policyDialog.close();
+});
+</script>
+<%- include('partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/admin-header') %>
+<div class="admin-management-page">
+  <div class="admin-panel-topbar">
+    <div>
+      <div class="admin-kicker">SYSTEM</div>
+      <h1>System Settings</h1>
+      <p class="muted">Configure the main system information, operating hours, and reservation rules.</p>
+    </div>
+  </div>
+
+  <div class="settings-layout">
+    <form method="post" class="ad-panel settings-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="ad-panel-head"><div class="ad-panel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><div><h2>General settings</h2><p>These values describe how the platform presents itself and how bookings behave.</p></div></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="s_name">System name</label>
+          <input id="s_name" value="<%= settings.system_name %>" name="system_name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="s_contact">Contact information</label>
+          <input id="s_contact" type="email" value="<%= settings.contact_info %>" name="contact_info" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="s_hours">Operating hours</label>
+          <input id="s_hours" value="<%= settings.operating_hours %>" name="operating_hours" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="s_rules">Reservation rules</label>
+          <input id="s_rules" value="<%= settings.reservation_rules %>" name="reservation_rules" maxlength="255" required>
+        </div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Save settings</button></div>
+    </form>
+
+    <aside class="ad-panel settings-admins">
+      <div class="ad-panel-head"><div class="ad-panel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><div><h2>Admin accounts</h2><p>People who can manage the system.</p></div></div>
+      <ul class="admin-list">
+        <% admins.forEach(a => { %>
+          <li>
+            <span class="u-avatar"><%= String(a.name || '?').trim().charAt(0).toUpperCase() %></span>
+            <div><strong><%= a.name %></strong><small><%= a.email %></small></div>
+            <span class="pill role-<%= a.role %>"><%= a.role %></span>
+          </li>
+        <% }) %>
+      </ul>
+    </aside>
+  </div>
+</div>
+<%- include('../partials/footer') %>
