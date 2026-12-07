@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CampuSlot — Room & Laboratory Reservation System
 
 ## 1. Project Overview
@@ -259,3 +260,7 @@ The original PHP page names are kept as Express URLs (`/index.php`, `/login.php`
 - Admin pages redesigned to one style: Maintenance, Feedback & Issues, Reports, Notifications, Announcements, Communications, and System Settings (banner + KPI cards + panels + filter bars + status pills).
 - Final pass: Users and Report issue pages restyled to match.
 - How It Works: four real CampuSlot screens (search, select room, reserve, confirm) in public/assets/images/how-it-works/ and views/partials/how-art.ejs.
+=======
+# CampuSlot
+Room and Laboratory Reservation System
+>>>>>>> 955d64203c3e30379b2cd98259d0a20c37126e7b
