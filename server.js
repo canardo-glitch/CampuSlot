@@ -9,6 +9,7 @@ const DB_HOST=process.env.DB_HOST||'127.0.0.1';
 const DB_USER=process.env.DB_USER||'root';
 const DB_PASS=process.env.DB_PASS||'';
 const DB_NAME=process.env.DB_NAME||'room_lab_reservation';
+const DB_PORT=Number(process.env.DB_PORT||3306);
 const crypto=require('crypto');
 if(process.env.NODE_ENV==='production'&&!process.env.SESSION_SECRET) throw new Error('SESSION_SECRET must be configured in production.');
 const sessionSecret=process.env.SESSION_SECRET||crypto.randomBytes(32).toString('hex');
