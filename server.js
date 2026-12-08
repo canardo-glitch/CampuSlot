@@ -7,6 +7,7 @@ const {addDays: addScheduleDays,buildRoomWeekSchedule,weekStartFor}=require('./r
 const {createVerificationChallenge,checkVerificationCode}=require('./registration-verification');
 const {createRegistrationEmailSender}=require('./registration-email');
 const {createDatabaseConfig}=require('./database-config');
+const {ensureBaseSchema}=require('./database-schema');
 const connectionConfig=createDatabaseConfig(process.env);
 const crypto=require('crypto');
 if(process.env.NODE_ENV==='production'&&!process.env.SESSION_SECRET) throw new Error('SESSION_SECRET must be configured in production.');
@@ -51,6 +52,7 @@ async function initializeDatabase() {
   const candidatePool=mysql.createPool(connectionConfig);
   try {
     await candidatePool.query('SELECT 1');
+    await ensureBaseSchema({dbPool:candidatePool,mysql,connectionConfig});
     return candidatePool;
   } catch (error) {
     await candidatePool.end();
@@ -78,6 +80,7 @@ async function initializeDatabase() {
 
     const readyPool = mysql.createPool(connectionConfig);
     await readyPool.query('SELECT 1');
+    await ensureBaseSchema({dbPool:readyPool,mysql,connectionConfig});
     return readyPool;
   }
 }

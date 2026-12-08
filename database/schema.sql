@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS room_lab_reservation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE room_lab_reservation;
-
 CREATE TABLE IF NOT EXISTS buildings (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,

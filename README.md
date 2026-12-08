@@ -158,7 +158,7 @@ Expected result: Maintenance information is recorded and reflected in the facili
 
 ## Database migrations: CEA-II and CAS facilities
 
-After creating the base database with `database/schema.sql`, apply these migrations in order using MySQL Workbench or the MySQL command-line client:
+After the base schema has been initialized in the configured database, apply these migrations in order using MySQL Workbench or the MySQL command-line client:
 
 1. `database/migrations/20261020_cea_ii_laboratories.sql`
 2. `database/migrations/20261020_remaining_drive_laboratories.sql`
@@ -210,7 +210,7 @@ This documentation describes the project and preparation steps; it is not a subs
 
 ## Administrator setup
 
-Copy `.env.example` to `.env` and configure either `DATABASE_URL` or `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS`. `DATABASE_URL` accepts a `mysql://` or `mariadb://` URL and takes precedence when set. For Render, use the hostname and credentials from your MySQL provider; do not use `localhost` for a separately hosted database. Set `DB_SSL_CA` to the provider CA certificate path when TLS verification requires it. Production requires a database URL or host. The server listens on Render's `PORT` and defaults to port `10000` otherwise. In development, CampuSlot generates a temporary session secret if `SESSION_SECRET` is blank; set a stable secret if browser sessions should survive server restarts. Production startup fails when it is missing. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Sessions are stored in the configured MySQL database, and the application creates and cleans up its `sessions` table at startup.
+Copy `.env.example` to `.env` and configure either `DATABASE_URL` or `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS`. `DATABASE_URL` accepts a `mysql://` or `mariadb://` URL and takes precedence when set. For Render with Railway MySQL, use Railway's public TCP Proxy URL, not its private `MYSQL_URL`. The app initializes the base schema only when the selected database is empty or contains only the `sessions` table; it will not seed a partially populated database. When importing `database/schema.sql` manually, select the intended database first—the script does not switch to a hard-coded database. Set `DB_SSL_CA` to the provider CA certificate path when TLS verification requires it. Production requires a database URL or host. The server listens on Render's `PORT` and defaults to port `10000` otherwise. In development, CampuSlot generates a temporary session secret if `SESSION_SECRET` is blank; set a stable secret if browser sessions should survive server restarts. Production startup fails when it is missing. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Sessions are stored in the configured MySQL database, and the application creates and cleans up its `sessions` table at startup.
 
 To provision an administrator on first setup, set both `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. The password must be at least 12 bytes and no more than 72 bytes. Startup creates the account only if that email is unused; it does not reset or replace an existing account's password. Remove the bootstrap credentials after provisioning. For deployments behind a reverse proxy, set `APP_ORIGIN` to the public origin, for example `https://campuslot.example`, and set `TRUST_PROXY` to the number of trusted proxy hops (commonly `1`) so secure session cookies work over HTTPS.
 
@@ -230,7 +230,7 @@ This is the PHP system converted to Node.js/Express while preserving the origina
 1. Install Node.js 20.13.0 or later (`npm run dev` uses the built-in `node --watch` mode).
 2. Copy `.env.example` to `.env` and configure the values described above.
 3. Start XAMPP MySQL.
-4. Create database `room_lab_reservation` and import `database/schema.sql`.
+4. Create database `room_lab_reservation`, select it, and import `database/schema.sql`. The schema script uses the currently selected database.
 5. Run `npm install`.
 6. Run `npm test`.
 7. Run `npm start` or `npm run dev`.
@@ -241,7 +241,7 @@ The original PHP page names are kept as Express URLs (`/index.php`, `/login.php`
 ## Troubleshooting
 
 - **Database connection fails:** Confirm MySQL is running and `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` in the local `.env` match your setup. Do not paste `.env` values into an issue or commit them.
-- **Database or tables are missing:** The startup bootstrap may create the database/schema if the MySQL account has permission. Otherwise, create `room_lab_reservation` and import `database/schema.sql` using the database administrator. Never drop or reset a database containing real data to troubleshoot startup.
+- **Database or tables are missing:** Startup creates the base schema in a new empty database (or one containing only `sessions`). For a partially populated database, verify that `DATABASE_URL` points to the intended database and import `database/schema.sql` into that database with an administrator. Never drop or reset a database containing real data to troubleshoot startup.
 - **Login or logout says request verification failed:** Reload the page and try again. If the application was restarted while `SESSION_SECRET` was blank in development, sign in again; set a stable secret to preserve browser sessions across restarts.
 - **Administrator access is unavailable:** Provision a first administrator with `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` in `.env`; the configured address must be unused and the password must be 12–72 bytes. Existing administrator passwords are not overwritten. Remove the bootstrap variables after provisioning.
 - **Production refuses to start:** Set a unique `SESSION_SECRET`. Behind a reverse proxy, configure `APP_ORIGIN` and the correct trusted proxy count in `TRUST_PROXY`; enable HTTPS.
