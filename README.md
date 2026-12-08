@@ -6,6 +6,7 @@ CampuSlot is a web-based campus room and laboratory reservation system developed
 
 ## Project documents
 
+- [Easy deployment tutorial](./EASY_DEPLOYMENT_TUTORIAL.md)
 - [Requirements and traceability](./REQUIREMENTS.md)
 - [Security verification checklist](./docs/SECURITY_CHECKLIST.md)
 - [Three-member GitHub workflow](./docs/GITHUB_WORKFLOW.md)
@@ -209,7 +210,7 @@ This documentation describes the project and preparation steps; it is not a subs
 
 ## Administrator setup
 
-Copy `.env.example` to `.env` and configure the database. In development, CampuSlot generates a temporary session secret if `SESSION_SECRET` is blank; set a stable secret if browser sessions should survive server restarts. Production startup fails when it is missing. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Sessions are stored in the configured MySQL database, and the application creates and cleans up its `sessions` table at startup.
+Copy `.env.example` to `.env` and configure either `DATABASE_URL` or `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS`. `DATABASE_URL` accepts a `mysql://` or `mariadb://` URL and takes precedence when set. For Render, use the hostname and credentials from your MySQL provider; do not use `localhost` for a separately hosted database. Set `DB_SSL_CA` to the provider CA certificate path when TLS verification requires it. Production requires a database URL or host. The server listens on Render's `PORT` and defaults to port `10000` otherwise. In development, CampuSlot generates a temporary session secret if `SESSION_SECRET` is blank; set a stable secret if browser sessions should survive server restarts. Production startup fails when it is missing. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Sessions are stored in the configured MySQL database, and the application creates and cleans up its `sessions` table at startup.
 
 To provision an administrator on first setup, set both `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. The password must be at least 12 bytes and no more than 72 bytes. Startup creates the account only if that email is unused; it does not reset or replace an existing account's password. Remove the bootstrap credentials after provisioning. For deployments behind a reverse proxy, set `APP_ORIGIN` to the public origin, for example `https://campuslot.example`, and set `TRUST_PROXY` to the number of trusted proxy hops (commonly `1`) so secure session cookies work over HTTPS.
 

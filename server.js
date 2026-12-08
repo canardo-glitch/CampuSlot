@@ -1,15 +1,13 @@
 require('dotenv').config();
-const express=require('express'); const session=require('express-session'); const mysql=require('mysql2/promise'); const bcrypt=require('bcryptjs'); const path=require('path'); const fs=require('fs'); const multer=require('multer');const {csrfProtection}=require('./csrf');const {verifyImageUpload}=require('./image-upload');const {activeSessionUser}=require('./session-auth');const {buildFloorSections,filterRoomsByMaxFloor}=require('./facility-floors');const {maintenanceTimingLabel}=require('./maintenance-notice');const {nextIsoDate}=require('./reservation-notice');const {createGoogleAuthorizationUrl,fetchGoogleProfile}=require('./google-oauth');const app=express(); const PORT=process.env.PORT||3000;
+const express=require('express'); const session=require('express-session'); const mysql=require('mysql2/promise'); const bcrypt=require('bcryptjs'); const path=require('path'); const fs=require('fs'); const multer=require('multer');const {csrfProtection}=require('./csrf');const {verifyImageUpload}=require('./image-upload');const {activeSessionUser}=require('./session-auth');const {buildFloorSections,filterRoomsByMaxFloor}=require('./facility-floors');const {maintenanceTimingLabel}=require('./maintenance-notice');const {nextIsoDate}=require('./reservation-notice');const {createGoogleAuthorizationUrl,fetchGoogleProfile}=require('./google-oauth');const app=express(); const PORT=Number(process.env.PORT||10000);
+if(!Number.isInteger(PORT)||PORT<1||PORT>65535)throw new Error('PORT must be an integer between 1 and 65535.');
 const {MysqlSessionStore}=require('./mysql-session-store');
 const {availabilityReservationPrefill,isValidAvailabilityTime,isValidIsoDate}=require('./reservation-prefill');
 const {addDays: addScheduleDays,buildRoomWeekSchedule,weekStartFor}=require('./room-week-schedule');
 const {createVerificationChallenge,checkVerificationCode}=require('./registration-verification');
 const {createRegistrationEmailSender}=require('./registration-email');
-const DB_HOST=process.env.DB_HOST||'127.0.0.1';
-const DB_USER=process.env.DB_USER||'root';
-const DB_PASS=process.env.DB_PASS||'';
-const DB_NAME=process.env.DB_NAME||'room_lab_reservation';
-const DB_PORT=Number(process.env.DB_PORT||3306);
+const {createDatabaseConfig}=require('./database-config');
+const connectionConfig=createDatabaseConfig(process.env);
 const crypto=require('crypto');
 if(process.env.NODE_ENV==='production'&&!process.env.SESSION_SECRET) throw new Error('SESSION_SECRET must be configured in production.');
 const sessionSecret=process.env.SESSION_SECRET||crypto.randomBytes(32).toString('hex');
@@ -50,26 +48,28 @@ async function ensureSessionStoreSchema(dbPool) {
 }
 
 async function initializeDatabase() {
-  const connectionConfig={host:DB_HOST,user:DB_USER,password:DB_PASS,database:DB_NAME,waitForConnections:true,connectionLimit:10};
   const candidatePool=mysql.createPool(connectionConfig);
   try {
     await candidatePool.query('SELECT 1');
     return candidatePool;
   } catch (error) {
-    if (error.code !== 'ER_BAD_DB_ERROR' && error.code !== 'ECONNREFUSED' && error.code !== 'ER_ACCESS_DENIED_ERROR') {
+    await candidatePool.end();
+    if (error.code !== 'ER_BAD_DB_ERROR') {
       throw error;
     }
 
     const bootstrapConnection = await mysql.createConnection({
-      host: DB_HOST,
-      user: DB_USER,
-      password: DB_PASS,
+      host: connectionConfig.host,
+      port: connectionConfig.port,
+      user: connectionConfig.user,
+      password: connectionConfig.password,
+      ssl: connectionConfig.ssl,
       multipleStatements: true
     });
 
     try {
-      await bootstrapConnection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
-      await bootstrapConnection.query(`USE \`${DB_NAME}\``);
+      await bootstrapConnection.query(`CREATE DATABASE IF NOT EXISTS \`${connectionConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+      await bootstrapConnection.query(`USE \`${connectionConfig.database}\``);
       const schemaSql = fs.readFileSync(path.join(__dirname, 'database', 'schema.sql'), 'utf8');
       await bootstrapConnection.query(schemaSql);
     } finally {
@@ -1891,7 +1891,9 @@ initializeDatabase()
       updateMaintenanceStatuses().catch(error=>console.error('Maintenance status update failed:',error));
     },60*1000);
     maintenanceStatusTimer.unref();
-    return app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+    return app.listen(PORT, '0.0.0.0', () => {
+      console.log(`CampuSlot server listening on 0.0.0.0:${PORT}`);
+    });
   })
   .catch(err => {
     console.error('Database initialization failed:', err);
